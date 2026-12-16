@@ -1,0 +1,167 @@
+\begin{thebibliography}{10}
+
+\bibitem{AcerbiFuscoMorini2013}
+E.~Acerbi, N.~Fusco, and M.~Morini.
+\newblock {Minimality via second variation for a nonlocal isoperimetric
+  problem}.
+\newblock {\em Communications in Mathematical Physics}, 322:515--557, 2013.
+
+\bibitem{AFP}
+L.~Ambrosio, N.~Fusco, and D.~Pallara.
+\newblock {\em {Functions of Bounded Variation and Free Discontinuity
+  Problems}}.
+\newblock Oxford Mathematical Monographs. Oxford University Press, 2000.
+
+\bibitem{BarchiesiCagnettiFusco2013}
+M.~Barchiesi, F.~Cagnetti, and N.~Fusco.
+\newblock {Stability of the Steiner symmetrization of convex sets}.
+\newblock {\em Journal of the European Mathematical Society}, 15:1245--1278,
+  2013.
+
+\bibitem{Barthe2001}
+F.~Barthe.
+\newblock {Extremal properties of central half-spaces for product measures}.
+\newblock {\em Journal of Functional Analysis}, 182:81--107, 2001.
+
+\bibitem{BartheMaurey2000}
+F.~Barthe and B.~Maurey.
+\newblock Some remarks on isoperimetry of {Gaussian} type.
+\newblock {\em Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
+  Statistiques}, 36(4):419--434, 2000.
+
+\bibitem{Bayle2004}
+V.~Bayle.
+\newblock A differential inequality for the isoperimetric profile.
+\newblock {\em International Mathematics Research Notices}, 2004(7):311--342,
+  2004.
+
+\bibitem{Blatt}
+S.~Blatt.
+\newblock On the analyticity of solutions to non-linear elliptic partial
+  differential equations.
+\newblock \href{https://arxiv.org/abs/2009.08762v2}{arXiv:2009.08762v2}, 2024.
+
+\bibitem{Bobkov1997Gauss}
+S.~G. Bobkov.
+\newblock {An isoperimetric inequality on the discrete cube, and an elementary
+  proof of the isoperimetric inequality in Gauss space}.
+\newblock {\em The Annals of Probability}, 25(1):206--214, 1997.
+
+\bibitem{Brezis2023}
+H.~Brezis.
+\newblock {Some of my favorite open problems}.
+\newblock {\em Rendiconti Lincei -- Matematica e Applicazioni}, 34(2):307--335,
+  2023.
+
+\bibitem{BrezisBruckstein2021}
+H.~Brezis and A.~Bruckstein.
+\newblock {A sharp relative isoperimetric inequality for the square}.
+\newblock {\em Comptes Rendus Math\'ematique}, 359(9):1191--1199, 2021.
+
+\bibitem{RitoreThesis}
+M.~Ritor\'e Cort\'es.
+\newblock {\em {Superficies con curvatura media constante}}.
+\newblock PhD thesis, Universidad de Granada, 1994.
+\newblock \href{https://www.ugr.es/~ritore/preprints/tesis.pdf}{Revised
+  version}.
+
+\bibitem{DengLiLiu2026}
+B.~Deng, J.~Li, and Y.~Liu.
+\newblock {Relative isoperimetry in the three-dimensional cube: Classification
+  and quantitative stability}.
+\newblock \href{https://arxiv.org/abs/2610.08644v2}{arXiv:2610.08644v2}, 2026.
+
+\bibitem{Farouki2012}
+R.~T. Farouki.
+\newblock {The Bernstein polynomial basis: A centennial retrospective}.
+\newblock {\em Computer Aided Geometric Design}, 29(6):379--419, 2012.
+
+\bibitem{Glaudo2024}
+F.~Glaudo.
+\newblock {On the isoperimetric profile of the hypercube}.
+\newblock {\em Mathematische Annalen}, 390:477--492, 2024.
+
+\bibitem{Hadwiger1972}
+H.~Hadwiger.
+\newblock {Gitterperiodische Punktmengen und Isoperimetrie}.
+\newblock {\em Monatshefte f\"ur Mathematik}, 76:410--418, 1972.
+
+\bibitem{HPRR2004}
+L.~Hauswirth, J.~P\'erez, P.~Romon, and A.~Ros.
+\newblock The periodic isoperimetric problem.
+\newblock {\em Transactions of the American Mathematical Society},
+  356(5):2025--2047, 2004.
+
+\bibitem{HHM1999}
+H.~Howards, M.~Hutchings, and F.~Morgan.
+\newblock The isoperimetric problem on surfaces.
+\newblock {\em American Mathematical Monthly}, 106(5):430--439, 1999.
+
+\bibitem{Hsiang1991}
+W.-Y. Hsiang.
+\newblock Isoperimetric regions and soap bubbles.
+\newblock In H.~B. Lawson, Jr. and K.~Tenenblat, editors, {\em Differential
+  Geometry}, volume~52 of {\em Pitman Monographs and Surveys in Pure and
+  Applied Mathematics}, pages 229--240. Longman Scientific \& Technical, 1991.
+
+\bibitem{Lasserre2001}
+J.~B. Lasserre.
+\newblock Global optimization with polynomials and the problem of moments.
+\newblock {\em SIAM Journal on Optimization}, 11(3):796--817, 2001.
+
+\bibitem{Maggi2012}
+F.~Maggi.
+\newblock {\em {Sets of Finite Perimeter and Geometric Variational Problems}},
+  volume 135 of {\em Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, 2012.
+
+\bibitem{Milman2026}
+E.~Milman.
+\newblock {Isoperimetric inequalities on slabs with applications to cubes and
+  Gaussian slabs}.
+\newblock {\em Communications on Pure and Applied Mathematics},
+  79(4):1012--1072, 2026.
+
+\bibitem{MorganJohnson2000}
+F.~Morgan and D.~L. Johnson.
+\newblock Some sharp isoperimetric theorems for {Riemannian} manifolds.
+\newblock {\em Indiana University Mathematics Journal}, 49(3):1017--1041, 2000.
+
+\bibitem{OpenAI2026Torus}
+{OpenAI}.
+\newblock The isoperimetric conjecture for the cubic flat three-torus.
+\newblock
+  \href{https://github.com/openai/math/tree/main/preprints/The-Isoperimetric-Conjecture-for-the-Cubic-Flat-Three-Torus-September-24-2026}{OpenAI
+  Math preprint, September 24}, 2026.
+
+\bibitem{RitoreRos1992}
+M.~Ritor\'e and A.~Ros.
+\newblock Stable constant mean curvature tori and the isoperimetric problem in
+  three space forms.
+\newblock {\em Commentarii Mathematici Helvetici}, 67:293--305, 1992.
+
+\bibitem{RitoreRos1996}
+M.~Ritor\'e and A.~Ros.
+\newblock The spaces of index one minimal surfaces and stable constant mean
+  curvature surfaces embedded in flat three manifolds.
+\newblock {\em Transactions of the American Mathematical Society},
+  348(1):391--410, 1996.
+
+\bibitem{Ros2005}
+A.~Ros.
+\newblock {The isoperimetric problem}.
+\newblock In {\em {Global Theory of Minimal Surfaces}}, volume~2 of {\em Clay
+  Mathematics Proceedings}, pages 175--209. American Mathematical Society,
+  2005.
+
+\bibitem{YuContact}
+L.~Yu.
+\newblock Dimension-free isoperimetry near {Gaussian} contact points.
+\newblock \href{https://arxiv.org/abs/2610.18351v3}{arXiv:2610.18351v3}, 2026.
+
+\bibitem{YuSmall}
+L.~Yu.
+\newblock Sharp small-volume isoperimetry from log-{Sobolev} inequalities.
+\newblock \href{https://arxiv.org/abs/2609.23537}{arXiv:2609.23537}, 2026.
+
+\end{thebibliography}

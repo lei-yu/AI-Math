@@ -1,0 +1,27 @@
+Python 3.13.5
+SymPy 1.14.0
+beta=0.90: S/x: lower bound ~ 0.0091226216 (depth 3), D(22)/x^1: lower bound ~ 0.0064809048 (depth 3), D(27)/x^1: lower bound ~ 0.0038211591 (depth 2)
+beta=0.93: S/x: lower bound ~ 0.000996 (depth 1), D(27)/x^1: lower bound ~ 0.000515928 (depth 2), D(30)/x^1: lower bound ~ 0.0009605424 (depth 2)
+beta=0.95: S/x: lower bound ~ 0.000996 (depth 1), D(30)/x^1: lower bound ~ 0.000380472 (depth 2), D(34)/x^1: lower bound ~ 0.0009159216 (depth 2)
+beta=0.97: S/x: lower bound ~ 0.00374224 (depth 1), D(34)/x^1: lower bound ~ 0.0004514147 (depth 5), D(36)/x^1: lower bound ~ 0.0010630192 (depth 4)
+beta=0.98: S/x: lower bound ~ 0.0024 (depth 2), D(36)/x^1: lower bound ~ 0.00038016 (depth 2), D(38)/x^1: lower bound ~ 0.00038016 (depth 2)
+beta=0.99: S/x: lower bound ~ 0.0024 (depth 1), D(38)/x^1: lower bound ~ 0.00019104 (depth 2), D(40)/x^1: lower bound ~ 0.00019104 (depth 2)
+beta=1: S/x: lower bound ~ 0.0033 (depth 1), N/x: lower bound ~ 0.0011 (depth 0), D(40)/x^2: lower bound ~ 0.00035406586 (depth 1)
+PASS: all polynomial calibration certificates.
+barrier beta=0.90, z_b=5.88, z_a=6.22: certified normalized gap lower bound ~ 0.0003683407
+barrier beta=0.93, z_b=6.22, z_a=6.28: certified normalized gap lower bound ~ 0.00075956016
+barrier beta=0.95, z_b=6.28, z_a=6.33: certified normalized gap lower bound ~ 0.0019303255
+barrier beta=0.97, z_b=6.33, z_a=6.41: certified normalized gap lower bound ~ 0.001614188
+barrier beta=0.98, z_b=6.41, z_a=6.45: certified normalized gap lower bound ~ 0.00060161732
+barrier beta=0.99, z_b=6.45, z_a=6.50: certified normalized gap lower bound ~ 0.00044516954
+barrier beta=1.00, z_b=6.50, z_a=6.57: certified normalized gap lower bound ~ 0.0016766716
+PASS: all seven Taylor/Mills-ratio barrier certificates.
+independent barrier beta=0.90, z_b=5.88, z_a=6.22: certified normalized gap lower bound ~ 0.00028623131
+independent barrier beta=0.93, z_b=6.22, z_a=6.28: certified normalized gap lower bound ~ 0.00069292266
+independent barrier beta=0.95, z_b=6.28, z_a=6.33: certified normalized gap lower bound ~ 0.0018640499
+independent barrier beta=0.97, z_b=6.33, z_a=6.41: certified normalized gap lower bound ~ 0.0015478898
+independent barrier beta=0.98, z_b=6.41, z_a=6.45: certified normalized gap lower bound ~ 0.00053779084
+independent barrier beta=0.99, z_b=6.45, z_a=6.50: certified normalized gap lower bound ~ 0.00038245444
+independent barrier beta=1.00, z_b=6.50, z_a=6.57: certified normalized gap lower bound ~ 0.00161593
+PASS: all seven independent rational Mills-ratio barrier certificates.
+PASS: all polynomial and Gaussian barrier certificates.

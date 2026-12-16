@@ -1,0 +1,101 @@
+Python 3.12.16  NumPy 2.3.5
+g++ (Debian 14.2.0-19) 14.2.0
+=== first/check_first.py ===
+mass boxes 2038
+ratio boxes 96
+length boxes 18 rounded up by 1e-6 982424
+PASS
+
+=== multislice/certify.py ===
+clipping 1836 72 K upper 155817538 L lower 192704607 margin 15072324
+clipping 2000 30 K upper 107716230 L lower 154056844 margin 39141053
+clipping 2000 56 K upper 148868001 L lower 181598911 margin 16784059
+cost1 1003 1026
+cost2 cumulative 4030 581
+PASS
+
+=== angle/check_angle.cpp ===
+nodes 18425 leaves 9213
+36 2675 6478 24 0 0
+PASS
+
+=== mid/check_middle.py ===
+fixed-point coefficients 236690 1021247 1344829
+mass boxes (300, 333334, 500000, 666667) 5034
+mass boxes (300, 250000, 666666, 750000) 55
+fixed-point coefficients 287127 1089169 1108598
+mass boxes (300, 250000, 0, 400000) 5403
+mass boxes (300, 250000, 450000, 500000) 7080
+mass boxes (300, 160000, 400000, 450000) 1786
+mass boxes (250000, 520000, 400000, 450000) 18474
+PASS
+
+=== cusp/check_cusp.py ===
+92665 Counter({('mass', 480): 19041, ('stretch', 1200): 7999, ('mass', 160): 7778, ('mass', 1200): 7767, ('stretch', 480): 2885, ('stretch', 160): 622})
+PASS
+
+=== multislice/heat_check.py ===
+Heat integral < 4971779354 units of 1e-10
+Moment boxes [91, 73, 492] total 656
+PASS
+
+=== radial/verify_radial.py ===
+29 rectangles certified. Minimum margin times 1e8 rounded down: 12104
+PASS
+
+=== cross/edges.cpp ===
+9541 4771
+0 0 230 4415 126 0 0 0
+PASS
+
+=== multislice/weighted_check.py ===
+Three degree-six polynomial checks passed.
+Visited 969 accepted 481
+PASS
+
+=== mid/endpoint_trace.cpp ===
+0 1377
+1.0 1582
+2.0 6245
+3.0 16193
+1.1 16454
+2.1 19695
+3.1 23415
+1.2 23832
+2.2 29007
+3.2 31114
+1.3 31721
+2.3 36560
+3.3 38663
+1.4 39538
+2.4 88409
+3.4 89878
+PASS
+
+=== cusp/check_last.py ===
+Small d bounds scaled by S 1154997 1123134
+11495 Counter({('stretch', 1200): 3065, ('stretch', 480): 1213, ('mass', 480): 577, ('stretch', 160): 270, ('mass', 1200): 163, ('mass', 160): 151})
+PASS
+
+=== multislice/projection.cpp ===
+row 450, exclusion nodes 0, cumulative 317
+row 464, exclusion nodes 620, cumulative 923
+row 472, exclusion nodes 1406, cumulative 1635
+row 474, exclusion nodes 1920, cumulative 2045
+row 476, exclusion nodes 2514, cumulative 2625
+row 480, exclusion nodes 3500, cumulative 3647
+row 482, exclusion nodes 4080, cumulative 4191
+row 485, exclusion nodes 4844, cumulative 5035
+row 489, exclusion nodes 5316, cumulative 5387
+row 492, exclusion nodes 6118, cumulative 6118
+PASS
+
+=== cusp/trace_control.py ===
+Counter({16: 4662, 32: 1737, 64: 1624, 128: 536, 256: 311, 8: 181, 512: 66, 4: 38, 1024: 16}) 9171
+PASS
+
+=== finalgap/last_flux.cpp ===
+q-boxes 1623, s-boxes 24205, accepted s-leaves 9902, failures 0
+PASS
+
+All 14 checks passed.

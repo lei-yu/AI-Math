@@ -1,0 +1,2753 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,topsep=3pt,itemsep=2pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Per}{\operatorname{Per}}
+\newcommand{\IG}{I_{\mathrm G}}
+\newcommand{\dd}{\,d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\gam}{\gamma}
+\newcommand{\symdiff}{\mathbin{\triangle}}
+\newcommand{\divg}{\operatorname{div}_{\gamma}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\osc}{\operatorname{ess\,osc}}
+\newcommand{\BV}{\operatorname{BV}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\usepackage{tikz}
+\definecolor{cubeink}{RGB}{18,65,98}
+\definecolor{cubesea}{RGB}{0,112,108}
+\setlength{\emergencystretch}{2em}
+\title{Relative Isoperimetry in the Four-Dimensional Cube}
+\author{Lei Yu\thanks{School of Statistics and Data Science, LPMC, KLMDASR, and LEBPS,
+Nankai University, Tianjin 300071, China. E-mail: leiyu@nankai.edu.cn.}}
+\date{}
+\hypersetup{
+ pdftitle={Relative Isoperimetry in the Four-Dimensional Cube},
+ pdfauthor={Lei Yu},
+ pdfsubject={The relative Euclidean isoperimetric profile and equality cases in dimension four},
+ pdfkeywords={isoperimetric profile, Euclidean cube, flat torus, constant mean curvature, perimeter}
+}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computer-assisted proof of the exact relative Euclidean isoperimetric profile of the four-dimensional unit cube and classify its minimizers. Up to cube symmetries and complementation, the minimizing regions are a corner ball, an eighth of a three-dimensional ball times an interval, a quarter-disk times a square, and a coordinate slab. The transitions occur at $6561/(8192\pi^2)$, $4\pi/81$, and $1/\pi$, with both adjacent families minimizing at each transition. The proof uses the three-dimensional profile and a comparison of the ratios of perimeter to the candidate powers of volume. At the middle transition, a cut followed by a dilation along a coordinate forces two vanishing face traces for any minimizer depending on all four coordinates. Rotational symmetry then reduces the problem to a radius function on a square. At the final transition, a joint perimeter estimate for two nested three-dimensional sections recovers information lost by applying the isoperimetric inequality to each section separately. We also obtain a sharp comparison for rectangular boxes. 
+\end{abstract}
+\noindent\textbf{Keywords.}
+Relative isoperimetry, continuous cube, flat torus, constant mean curvature, perimeter slicing, computer-assisted proof.\par
+\medskip
+\noindent\textbf{2020 Mathematics Subject Classification.} 49Q20, 49Q10, 53A10, 26B30.
+
+\section{Introduction}\label{sec:intro}
+How small can the surface area of a region of prescribed volume be if the region lies in a cube and only its boundary inside the cube is counted? A small ball can lower its relative perimeter by occupying a corner. As the volume grows, the region may instead extend all the way across the cube in one or more directions. In four dimensions there are three distinct volumes at which two of these constructions exchange optimality. The issue is whether another region can improve on both near such a crossing.
+
+Let $Q_n=(0,1)^n$, equipped with Lebesgue measure and the Euclidean metric. For a Borel set $E\subset Q_n$ of finite perimeter write
+\begin{equation}\label{eq:perimeter}
+ P(E;Q_n)=|D\one_E|(Q_n)
+ =\mathcal H^{n-1}(\partial^*E\cap Q_n).
+\end{equation}
+This convention excludes contributions on $\partial Q_n$. We set $P(E;Q_n)=+\infty$ for sets of infinite perimeter and define
+\begin{equation}\label{eq:definition}
+ I_n(V)=\inf\{P(E;Q_n): E\subset Q_n,\ |E|=V\},\qquad 0\le V\le1 .
+\end{equation}
+Complements give $I_n(V)=I_n(1-V)$. A product with an interval of length one preserves both volume and perimeter, so $I_{n+1}\le I_n$.
+
+\subsection{Main results}
+Put $v=\min(V,1-V)$. For $1\le k\le n$, let $\omega_k$ denote the volume of the Euclidean unit ball in $\R^k$, and write
+\begin{equation}\label{eq:branches}
+ B_k(v)=\frac{k}{2}\omega_k^{1/k}v^{1-1/k},\qquad
+ r_k(v)=2(v/\omega_k)^{1/k}\qquad(v>0).
+\end{equation}
+For $r_k(v)\le1$ define the region
+\begin{equation}\label{eq:competitor}
+ E_{n,k}(v)=\{x\in Q_n:x_1^2+\cdots+x_k^2<r_k(v)^2\}.
+\end{equation}
+It is the intersection of $Q_n$ with a tubular neighborhood of a face of codimension $k$. Its volume and relative perimeter are $2^{-k}\omega_k r_k^k=v$ and $2^{-k}k\omega_k r_k^{k-1}=B_k(v)$, respectively. This convention includes the slab $E_{n,1}(v)=\{x_1<v\}$.
+
+\begin{theorem}[The four-dimensional profile]\label{thm:main}
+For every $V\in[0,1]$,
+\begin{equation}\label{eq:profile}
+ I_4(V)=\min\left\{(8\pi^2)^{1/4}v^{3/4},\,
+ (9\pi/2)^{1/3}v^{2/3},\,\sqrt{\pi v},\,1\right\}.
+\end{equation}
+The transition volumes on $(0,1/2)$ are
+\begin{equation}\label{eq:abc}
+ a=\frac{6561}{8192\pi^2},\qquad
+ b=\frac{4\pi}{81},\qquad c=\frac1\pi.
+\end{equation}
+In particular, $I_4(V)=1$ precisely on $[1/\pi,1-1/\pi]$.
+\end{theorem}
+
+\begin{theorem}[Equality cases]\label{thm:equality}
+Let $0<V\le1/2$. Up to null sets, permutations of the coordinates and reflections $x_i\mapsto1-x_i$, all minimizers are given by Table~\ref{tab:families}. At $a,b,c$ the complete list consists of the two adjacent families. For $1/2<V<1$ take complements.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Minimizers in $Q_4$ for $0<V\le1/2$. The radii in the last column are evaluated at the upper end of each interval.}
+\label{tab:families}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Volume & Region & Perimeter & Largest radius or width\\
+\midrule
+$(0,a]$ & Corner four-ball & $B_4(V)$ & $9/(4\pi)$\\
+$[a,b]$ & Corner three-ball $\times\ Q_1$ & $B_3(V)$ & $2/3$\\
+$[b,c]$ & Quarter-disk $\times\ Q_2$ & $B_2(V)$ & $2/\pi$\\
+$[c,1/2]$ & Coordinate slab & $B_1(V)$ & $1/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The upper bound follows at once. The ratio $B_{k+1}/B_k$ is a strictly increasing power of $v$ times a constant. Equating successive terms gives \eqref{eq:abc}, and the last column of Table~\ref{tab:families} shows that each region fits inside the cube whenever the corresponding term is smallest. We write $\mathcal B(V)$ for the right side of \eqref{eq:profile}. Numerically, $(a,b,c)$ is approximately $(0.08114847,0.15514038,0.31830989)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=12.25cm,y=3.15cm, font=\small, line cap=round]
+\def\va{0.08114847}\def\vb{0.15514038}\def\vc{0.31830989}
+\def\pa{0.4532185684}\def\pb{0.69813170}
+\foreach \v/\name in {\va/a,\vb/b,\vc/c,0.5/{1/2}}{
+ \draw[black!28,densely dashed] (\v,-1.19)--(\v,1.04);
+ \node[below] at (\v,-1.19) {$\name$};
+}
+\draw[->] (0,0)--(.531,0) node[right] {$V$};
+\draw[->] (0,0)--(0,1.16) node[above] {$I_4(V)$};
+\draw[black!35,dotted] (0,1)--(\vc,1);
+\node[left] at (0,1) {$1$};
+\node[below left] at (0,0) {$0$};
+\draw[cubeink,very thick] plot[domain=0:1,samples=41] ({\va*\x^4},{\pa*\x^3});
+\draw[cubesea,very thick] plot[domain=\va:\vb,samples=37] (\x,{\pb*(\x/\vb)^(2/3)});
+\draw[cubeink,very thick] plot[domain=\vb:\vc,samples=54] (\x,{sqrt(\x/\vc)});
+\draw[cubesea,very thick] (\vc,1)--(.5,1);
+\foreach \v/\p in {\va/\pa,\vb/\pb,\vc/1}{\fill (\v,\p) circle (1.3pt);}
+\node[cubeink] at (.052,.153) {$B_4$};
+\node[cubesea] at (.117,.40) {$B_3$};
+\node[cubeink] at (.235,.69) {$B_2$};
+\node[cubesea] at (.410,.84) {$B_1$};
+\begin{scope}[yshift=-3.7485cm]
+\draw[->] (0,0)--(.531,0) node[right] {$V$};
+\draw[->] (0,0)--(0,.88) node[above left,inner sep=1pt] {$q$};
+\foreach \l/\w/\h/\name/\co in {0/\va/.75/{3/4}/cubeink,\va/\vb/.666667/{2/3}/cubesea,\vb/\vc/.5/{1/2}/cubeink,\vc/.5/0/0/cubesea}{
+ \draw[very thick,\co] (\l,\h)--(\w,\h);
+ \node[above,\co,inner sep=2pt] at ({(\l+\w)/2},\h) {$\name$};
+ \fill[\co] (\w,\h) circle (1.25pt);
+ \ifdim\l pt>0pt\fill[\co] (\l,\h) circle (1.25pt);\fi
+}
+\node[below left] at (0,0) {$0$};
+\end{scope}
+\end{tikzpicture}
+\caption{The profile on the lower half of the volume range and the normalized curvature $q=HV/P$ of its minimizers. Each open branch has constant $q$. The two dots at a transition correspond to the two minimizing families. Here $H$ is the sum of the principal curvatures.}
+\label{fig:profile}
+\end{figure}
+
+Theorem~\ref{thm:main} answers the four-dimensional case of the profile question raised by Brezis and Bruckstein \cite[Remark~2]{BrezisBruckstein2021} and Brezis \cite[Open Problem~10.1]{Brezis2023}. The equality statement requires additional work at the crossings. For instance, $I_4(c)=1$ by itself does not exclude a third type of minimizer with curvature between those of a circular cylinder and a plane.
+
+Two consequences illustrate the dependence on dimension and scale. On the flat torus $\R^4/(L\mathbb Z)^4$ with volume and perimeter normalized by $L^4$, the profile is $2I_4/L$. For a rectangular box, the number of longest sides determines exactly where the comparison with the cube is sharp.
+\begin{corollary}[Boxes with repeated longest sides]\label{cor:box}
+Let $D=\prod_{i=1}^4(0,L_i)$, $L=\max_i L_i$, and let $j$ be the number of indices with $L_i=L$. Denote by $I_D(V)$ the infimum of $P(E;D)/|D|$ under $|E|=V|D|$. Then
+\[
+ LI_D(V)\ge I_4(V).
+\]
+For $0<V<1$ equality holds precisely when $v\ge d_j$, where
+\[
+ d_4=0,\qquad d_3=a,\qquad d_2=b,\qquad d_1=c.
+\]
+In the equality range the minimizing families are the images of the cube minimizers that depend only on longest directions.
+\end{corollary}
+
+\subsection{Background and related work}\label{sec:history}
+\paragraph{From a square to a periodic problem.}
+Reflection across the sides of a square transforms a free-boundary curve into a periodic curve. The corresponding relation between the square and a flat two-torus gives a geometric explanation for the two nontrivial competitors. A disk projects to a quarter-disk at a vertex, while the region between parallel closed geodesics gives a strip. See Howards, Hutchings and Morgan \cite{HHM1999} for the surface problem and Brezis and Bruckstein \cite{BrezisBruckstein2021} for the sharp relative inequality on the square. The exact formula is $I_2(V)=\min\{\sqrt{\pi v},1\}$. In higher dimensions the same reflection principle remains valid. The difficulty lies in controlling the geometry of a periodic hypersurface of constant mean curvature.
+
+\paragraph{What is known near the endpoints?}
+Hadwiger \cite{Hadwiger1972} proved $I_n(1/2)=1$ in every dimension. Barthe and Maurey \cite[Theorem~7 and the subsequent discussion]{BartheMaurey2000} recovered this conclusion by Gaussian comparison. The small-volume result of Morgan and Johnson \cite[Theorem~4.4]{MorganJohnson2000} applies to a compact flat torus and yields the corner-ball formula for sufficiently small volumes in each fixed dimension. For the central range, the second-variation theory of Acerbi, Fusco and Morini \cite{AcerbiFuscoMorini2013} provides a local minimality criterion. Glaudo \cite[Theorem~1.1]{Glaudo2024} proved slab optimality in a neighborhood of $1/2$ in each fixed dimension. These theorems leave the endpoints of the largest such intervals to be determined.
+
+\paragraph{The three-dimensional input.}
+An early symmetry principle goes back to Hsiang \cite{Hsiang1991}. As recorded by Ritor\'e \cite[Theorem~1.19]{RitoreThesis}, an isoperimetric region on a flat three-torus with an orthogonal generating lattice admits three mutually orthogonal reflection symmetries. In the cube problem the reflections are supplied by the faces. The additional step is to show that the boundary is a graph in each direction in which the region varies. We explain that step in Lemma~\ref{lem:mono}.
+
+The periodic problem in dimension three was developed through the work of Ritor\'e and Ros \cite{RitoreRos1992,RitoreRos1996}, Hauswirth, P\'erez, Romon and Ros \cite{HPRR2004}, and Ros \cite{Ros2005}. Stability and topology place strong restrictions on surfaces in flat three-manifolds. Milman \cite[Theorems~1.2 and~1.3]{Milman2026} obtained explicit volume ranges and formulated the reduction to two transition volumes. The cubic three-torus problem was subsequently treated by OpenAI \cite{OpenAI2026Torus}. Deng, Li and Liu \cite{DengLiLiu2026} obtained the complete cube classification and quantitative stability estimates by a different analysis of the transitions. In our normalization the common profile is
+\begin{equation}\label{eq:three}
+ I_3(V)=\min\{(9\pi/2)^{1/3}v^{2/3},\sqrt{\pi v},1\}.
+\end{equation}
+We use \eqref{eq:three} for the lower bound and the equality classification in \cite[Theorem~1.1]{DengLiLiu2026} when a four-dimensional minimizer is independent of one coordinate. No quantitative stability theorem in dimension three is required.
+
+\paragraph{Fixed dimension and dimension-free bounds.}
+There is a separate reason to study the location of the transitions. The decreasing limit $I_\infty(V)=\inf_n I_n(V)$ captures information that holds in all dimensions. Glaudo \cite[Open Problem~1.1]{Glaudo2024} asked whether a neighborhood of the midpoint could be taken uniformly in $n$. Building on Bobkov's functional induction \cite{Bobkov1997Gauss} and Barthe's comparison at Gaussian contacts \cite{Barthe2001}, Yu \cite{YuContact} proved, in particular, $I_n(V)=1$ for every $n$ when $|V-1/2|\le173/2000$. In dimension four the precise half-width is $1/2-1/\pi$. The first crossing also determines exactly when a fourth coordinate decreases the value of the profile.
+\begin{equation}\label{eq:comparison3}
+ I_4(V)<I_3(V)\quad\Longleftrightarrow\quad 0<v<a.
+\end{equation}
+For the limiting profile, a logarithmic Sobolev constant determines the leading small-volume asymptotics \cite{YuSmall}. Moreover, Milman \cite[Theorem~1.6]{Milman2026} proved that the family of tubes about faces fails to describe the whole profile in every dimension $n\ge10$. One must therefore explain why the tubular candidates suffice in dimension four.
+
+\subsection{Proof idea and origins of the method}\label{sec:ideas}
+\paragraph{Why minimization of a ratio is useful.}
+Let $H$ be the sum of principal curvatures with respect to the outer normal of a minimizing region of perimeter $P$ and volume $V$. In the periodic setting, Hauswirth, P\'erez, Romon and Ros \cite{HPRR2004} compared the profile with smooth variations of its minimizers. The general differential inequality for the profile is treated by Bayle \cite{Bayle2004}. The three-dimensional transition argument of Milman \cite[Section~4.3]{Milman2026} uses this comparison together with geometric restrictions specific to surfaces. In dimension four we minimize the ratio $I_4(V)/\mathcal B(V)$. If the minimum occurs inside a branch $B_k$, then
+\[
+ q:=HV/P=1-1/k.
+\]
+At a crossing, $q$ lies between the two adjacent exponents. Thus the parts of the proof that take place away from the crossings only require estimates at a single value of $q$.
+
+\paragraph{The information carried by a coordinate.}
+For a decreasing minimizer and a direction $i$, set $\gamma_i=P^{-1}\int_\Sigma\nu_i^2\,dS$ and let $u_i(t)$ be its section volume. The translation flux of that section is
+\[
+ H u_i(t)+P(1-q-\gamma_i).
+\]
+The projection and flux estimates of \cite[proof of Proposition~17]{HPRR2004}, the section identities of \cite[Section~4]{OpenAI2026Torus}, and the Gauss-map moments of \cite[Sections~2--3]{DengLiLiu2026} are the immediate antecedents. A useful feature in four dimensions is the exact budget $\sum_i\gamma_i=1$. If the constant term of the flux vanishes, the corresponding upper face is missed. If the constant term is small and positive, a direct integral estimate deteriorates. We cut the thin part from the region and restore its volume by stretching in the same direction. The normal moment determines the leading perimeter cost of this operation. Indeed the tangential Jacobian of an axial stretch by $1+\varepsilon$ is $1+\varepsilon(1-\nu_i^2)+O(\varepsilon^2)$. This explains the appearance of the same moment in the flux and in the volume-restoring deformation.
+
+\paragraph{Why two missing faces help.}
+At $b$, a hypothetical minimizer depending on all four coordinates must miss two upper faces. Opening the two corresponding circles in the reflected torus permits rotations in a Euclidean two-plane. The normal component of a rotation is a Jacobi field. A stability argument of the same type as the coordinate-graph argument of Ritor\'e, discussed by Ros \cite{Ros2005} and used in \cite[Lemma~3.2]{OpenAI2026Torus}, makes this field vanish. The boundary is described by a radius $R$ over a square. The constant-mean-curvature equation yields a sequence of integral identities for $R$. We combine a Neumann heat estimate, polynomial inequalities for the moments, and compatible perimeter bounds on the two remaining faces.
+
+\paragraph{Why section containment matters.}
+The perimeter slicing inequality relates an $n$-dimensional problem to a square-root functional of its section volumes. This method underlies product comparisons of Ros and Barthe \cite{Ros2005,Barthe2001} and the slab analysis of Milman \cite[Proposition~2.5 and Corollary~2.8]{Milman2026}. The loss in a scalar comparison can be seen already in three dimensions. Consider a decreasing corner ball of volume just below $b$ and a quarter-cylinder of volume just above $b$. The ball cannot be contained in the cylinder. In either radial direction of the cylinder the limiting extents are $2/3$ for the ball and $4/9$ for the cylinder. Minimizers of the base problem at successive volumes thus need not form a nested family.
+
+At the cylinder--slab transition the three-torus proof \cite[Section~6]{OpenAI2026Torus} recovers a perimeter gain by using the bottom planar section to restrict the intermediate sections. Its integrated flux estimate uses a fixed multiplier. Here the sections are three-dimensional, and we allow the multiplier to depend on their volume. For the perimeter gain we start from the one-dimensional chord test of \cite[Appendix~A]{YuContact}. We apply two different tests in a common direction to two ordered sets and combine them before integration. Their order gives a lower bound for the sum of the two test functions. This is the step that allows the perimeter bound on the bottom section to improve the bound on another section.
+
+\paragraph{Structure of the proof.}
+Section~\ref{sec:tools} collects the common geometric estimates. Sections~\ref{sec:first}--\ref{sec:angle} treat the first crossing and the two interior power branches. Sections~\ref{sec:middletraces}--\ref{sec:cross} settle the middle crossing. Sections~\ref{sec:trace4}--\ref{sec:finish} address the last crossing. Section~\ref{sec:rigidity} completes the proofs, including rigidity and the box comparison. Appendices~\ref{sec:weightedge} and~\ref{sec:middle-exact} contain two independent supplementary estimates. Appendix~\ref{app:verification} explains the finite checks and how to reproduce them. The numerical inequalities concern closed parameter ranges, including the cases of equality in the perimeter bound.
+
+\section{Geometric preliminaries and the reduction to crossings}\label{sec:tools}
+
+We use the perimeter convention in \eqref{eq:perimeter}. All sets and traces are identified up to null sets. We refer to \cite{AFP,Maggi2012} for BV slicing, traces, and the area and coarea formulas. A face trace of a set is its one-sided interior trace. With respect to the coordinate $x_i$, the lower and upper faces are $x_i=0$ and $x_i=1$, respectively. A coordinate is called inactive if the set is independent of that coordinate up to a null set.
+
+\subsection{Reflection and stability}
+We give the reflection argument for arbitrary minimizers, since a rearrangement that only produces one symmetric minimizer would not suffice for Theorem~\ref{thm:equality}.
+
+\begin{lemma}[Reflection]\label{lem:reflection}
+On $\mathbb T^n_2=\R^n/(2\mathbb Z)^n$ divide both volume and perimeter by $2^n$. The resulting profile equals $I_n$. In particular, the even extension of every cube minimizer is a minimizer on this torus.
+\end{lemma}
+\begin{proof}
+It suffices to replace one interval by a circle of length two, leaving the other factors unchanged. Reflection doubles the unnormalized volume and perimeter. The traces across the two seams agree, so gluing adds no perimeter. Conversely, for a set on the product with the circle, the occupied volume in a moving semicircle is continuous in its starting point. Translation by one exchanges a semicircle with its complement. Some pair of halves therefore have equal occupied volumes. The sum of the two relative perimeters in those open halves is bounded by the original perimeter. Select the half with smaller relative perimeter. After normalization this gives the opposite profile inequality. Iterate this argument as in \cite[Remark~2.4]{Milman2026}.
+\end{proof}
+
+Existence follows by compactness and lower semicontinuity. In dimension four the regularity theorem for isoperimetric regions gives a smooth, embedded, closed boundary in the reflected torus, with constant sum of principal curvatures $H$ for the exterior unit normal $\nu$ \cite{Maggi2012,Ros2005}. We take $H>0$ on the boundary of a Euclidean ball. The boundary is real analytic by the local constant-mean-curvature graph equation and analytic elliptic regularity \cite{Blatt}. All integrals on the torus below use normalized measure, or equivalently are divided by the reflection factor. Reflection symmetry implies $\nu_i=0$ on either reflecting face perpendicular to $e_i$. Thus the intersection with such a face, when nonempty, is transverse.
+
+Write $S$ for the full reflected boundary and $\Sigma$ for its part in $Q_4$. Stability under a volume constraint gives
+\begin{equation}\label{eq:stability}
+ \mathcal Q(f,f)=\int_S(|\nabla_S f|^2-|\mathrm{II}|^2 f^2)\dd S\ge0
+ \quad\text{whenever}\quad f\in H^1(S),\quad\int_S f\dd S=0 ,
+\end{equation}
+where $\mathrm{II}$ is the second fundamental form.
+
+\begin{lemma}[Reduction for every minimizer]\label{lem:mono}
+Suppose $H>0$. After reversing some coordinates, every minimizer is decreasing in each coordinate. If $H=0$ and the profile is constant on a nontrivial interval to at least one side of the given volume, the minimizer is a coordinate slab whenever its perimeter is one.
+\end{lemma}
+\begin{proof}
+For $H>0$, the boundary $S$ is connected. Otherwise a nonzero function constant on each of two components and zero elsewhere could have mean zero and negative second variation, since $|\mathrm{II}|^2\ge H^2/3$.
+
+The coordinate-graph argument is due to Ritor\'e. See \cite[Proposition~2.3]{Ros2005} and \cite[Lemma~3.2]{OpenAI2026Torus}. We record the argument allowing inactive directions. Translations give $L\nu_i=0$, where $L=\Delta_S+|\mathrm{II}|^2$. On $S\cap\{0<x_i<1\}$ take the positive and negative parts of $\nu_i$, extending each by zero to the rest of $S$. They belong to $H^1(S)$ by the zero boundary values at the seams. Testing the Jacobi equation against the two truncations shows that each has zero quadratic form, and their cross term is zero. If both were nonzero, a nontrivial combination $f$ would have mean zero and $\mathcal Q(f,f)=0$. Polarizing \eqref{eq:stability} shows that $Lf$ is constant in the weak sense. The reflected half contains an open subset where $f=0$, so that constant is zero. Elliptic regularity and analytic continuation now give $f=0$ everywhere, a contradiction. Each $\nu_i$ has one sign in its positive half. Reverse the corresponding coordinate if needed. Since $D_i\one_E=-\nu_i\mathcal H^3\llcorner\Sigma$ in $Q_4$, BV slicing gives the desired monotonicity. A vanishing component corresponds precisely to an inactive coordinate.
+
+For the assertion with $H=0$, the parallel variation computed in \eqref{eq:parallel} below has a one-sided minimum and zero first derivative, so $\mathrm{II}=0$. Lifting to $\R^4$ gives disjoint complete affine hyperplanes, necessarily parallel. Their common normal line is invariant under each coordinate reflection. It must therefore be a coordinate line. Every sheet meeting the interior of $Q_4$ has area one, so exactly one sheet meets it. The occupied side is a slab.
+\end{proof}
+
+\subsection{Upper supports and normalized curvature}
+If $P=I_4(V)>0$, the areas of the parallel deformations of $S$, expressed as a function $A$ of enclosed volume, satisfy $A\ge I_4$ near $V$ by Lemma~\ref{lem:reflection}. At contact,
+\begin{equation}\label{eq:parallel}
+ A(V)=P,\qquad A'(V)=H,\qquad
+ P A''(V)=-\frac1P\int_S|\mathrm{II}|^2\dd S\le-H^2/3 .
+\end{equation}
+Indeed, differentiation of area with respect to volume gives the average of the sum curvature. Differentiating that average in the normal distance at a constant-mean-curvature hypersurface gives $-P^{-1}\int_S|\mathrm{II}|^2$. The derivative of volume with respect to distance is $P$.
+
+It follows that $I_4^{4/3}$ is concave. For completeness, $A^{4/3}$ has nonpositive second derivative at contact. If the profile power dipped below a chord, one could add a small strictly convex quadratic vanishing at the endpoints of the chord and still lie above the profile power at an interior point. Shifting this function down to first contact from below contradicts the upper support there. We use continuity of the profile, which follows from lower semicontinuity and the local deformations, and at the endpoints from the ball competitors. This is the smooth case of the profile differential comparison in \cite{Bayle2004}. In particular $I_4$ is concave. Complement symmetry, the supporting derivative and the bound at zero give
+\begin{equation}\label{eq:powerconcave}
+ 0\le q=HV/P\le 3/4,\qquad
+ I_4(u)\ge P(u/V)^{3/4}\quad(0\le u\le V\le1/2).
+\end{equation}
+For $V<1/2$ and $P<1$, the secant to $I_4(1/2)=1$ gives $H>0$.
+
+\begin{lemma}[Ratio test]\label{lem:ratio}
+If $I_4/\mathcal B$ has a local minimum at a smooth point of the branch $B_k$ in $(0,1/2)$, then every minimizer there satisfies $q=1-1/k$. At a crossing of $B_{k+1}$ on the left and $B_k$ on the right the necessary condition is
+\[
+ 1-1/k\le q\le 1-1/(k+1).
+\]
+For a minimum at a left or right endpoint of a restricted interval, only the corresponding one-sided inequality is required.
+\end{lemma}
+\begin{proof}
+The differentiable support $A$ touches $I_4$ from above, so $A/\mathcal B$ has a minimum at the same point. Its one-sided logarithmic derivatives are $(q-\alpha)/V$ for the pertinent exponents $\alpha$. The left derivative is nonpositive and the right derivative nonnegative.
+\end{proof}
+
+\subsection{Section identities}
+Consider a decreasing minimizer with $H>0$ and $0<V\le1/2$. Put
+\[
+ \gamma_i=\frac{1}{P}\int_\Sigma\nu_i^2\dd S,\qquad
+ d_i=1-q-\gamma_i,\qquad \sum_{i=1}^4\gamma_i=1.
+\]
+For a fixed axis drop $i$, write $u(t)$ for the volume of $E\cap\{x_i=t\}$ and $p(t)$ for its three-dimensional relative perimeter, and put $r=\sqrt{1-\nu_i^2}$. All identities at regular heights below use the two-dimensional area element on $\Sigma_t=\Sigma\cap\{x_i=t\}$. Calculations can equally be done with the other three coordinates reflected, dividing by eight.
+
+\begin{lemma}[Flux and coarea]\label{lem:flux}
+The section volume $u$ is nonincreasing and absolutely continuous. At almost every $t$ one has
+\begin{align}
+ F(u(t))&:=Hu(t)+Pd=\int_{\Sigma_t} r\dd S_2,\label{eq:first:force}\\
+ w(t)&:=-u'(t)=\int_{\Sigma_t}\frac{\nu_i}{r}\dd S_2,\qquad
+ W(t):=\int_{\Sigma_t}\frac{\nu_i^2}{r}\dd S_2.\label{eq:coareaW}
+\end{align}
+Moreover, $\int_0^1 W=P\gamma$, and at either face the relative perimeter of the trace is $F(u(t))$, using the one-sided volume. In particular,
+\begin{align}
+ d&\ge0,\qquad d=0\quad\Longleftrightarrow\quad u(1)=0,\label{eq:dzero}\\
+ u(0)-u(1)&=\int_\Sigma\nu_i\dd S\le P\sqrt\gamma.\label{eq:projection}
+\end{align}
+\end{lemma}
+\begin{proof}
+The tangential Jacobian of the height is $r$. Its zero set has zero surface measure, since $S$ is analytic and $H>0$ excludes any open planar piece. Projecting $\nu_i\,dS$ onto the height axis gives $-Du$. Coarea thus proves absolute continuity, \eqref{eq:coareaW}, and the integral of $W$. First variation with $\varphi(t)e_i$, for $\varphi$ compactly supported in $(0,1)$, gives
+\[
+ \int_\Sigma r^2\varphi'(x_i)\dd S=H\int_0^1 u(t)\varphi'(t)\dd t.
+\]
+The difference between the section integral of $r$ and $Hu$ is constant. Integrating in $t$ identifies it as $P(1-\gamma)-HV$. Transversality at each face gives a regular collar of its intersection with the boundary, or an empty collar when there is no intersection. Since $r=1$ at the face, the end value of the flux is the perimeter of the trace.
+
+Put $z=u(1)\le V$. The cylinder upper bound $P\le I_3(V)$ and concavity of $I_3$ give $Pd+Hz\ge I_3(z)\ge Pz/V$. Since $q<1$, this gives $d\ge0$ with $z=0$ when $d=0$. If $z=0$ the trace has zero perimeter, so $d=0$. Finally \eqref{eq:projection} follows from coarea and Cauchy--Schwarz.
+\end{proof}
+
+We use the notation $[t]_+=\max(t,0)$. At a regular height Cauchy--Schwarz gives
+\begin{equation}\label{eq:cs}
+ p^2\le F(F+W),\qquad w^2\le W(F+W),\qquad F+W=\int_{\Sigma_t}r^{-1}\dd S_2 .
+\end{equation}
+Consequently, if $J$ is any nonnegative lower bound on the perimeter of a section at volume $s$, then
+\begin{align}
+ W&\ge w R(u),\qquad R(s)=\sqrt{[1-(F(s)/J(s))^2]_+},\label{eq:first:mass1}\\
+ w&\ge K(p-F)\ge K(J(u)-F(u)),\qquad K=3.33.\label{eq:first:speed}
+\end{align}
+Take $R=0$ where $J=0$. The second estimate follows by integrating $\sqrt{1-r^2}/r\ge K(1-r)$, whose best constant is $\sqrt{(11+5\sqrt5)/2}$. For $J=I_3$ and $\gamma>0$, the concave function $I_3-F$ is positive at $V$ and nonpositive at the two end volumes. Its positive set is therefore crossed in full. Changing variables in \eqref{eq:first:mass1} yields
+\begin{equation}\label{eq:basicmass}
+ P\gamma\ge\int_{u(1)}^{u(0)}R(s)\dd s
+ =\int_0^1\sqrt{[1-(F(s)/I_3(s))^2]_+}\dd s.
+\end{equation}
+The first inequality also holds on subintervals with the corresponding restricted integral of $W$. In subsequent sections the normalized curvature is sometimes written $\alpha$ or $w$ and the chosen moment as $x$ or $t$. These changes are local and will be specified at each use.
+
+\subsection{How the reductions fit together}\label{sec:logic}
+We first establish $I_4(a)=B_4(a)$, which gives the whole interval $[0,a]$ by \eqref{eq:powerconcave}. The two branch estimates below prove that on $[a,b]$ and $[b,c]$ a minimum of $I_4/\mathcal B$ is attained at an endpoint. It remains to rule out a minimum below one at $b$ or $c$. At either endpoint we work with the weaker inequality $P\le\mathcal B(V)$ and assume dependence on all four coordinates. Keeping equality in this hypothesis also gives the endpoint rigidity needed later. The independent estimate in Appendix~\ref{sec:middle-exact} can be used to separate the middle and final transitions, but is unnecessary for this reduction.
+
+\section{The corner-ball range}\label{sec:first}
+The first crossing is the only one at which a genuine four-dimensional ball competes. The main estimate will force any minimizer using all four directions to miss every upper face.
+
+\begin{proposition}\label{prop:first}
+For $0\le V\le a$, $I_4(V)=B_4(V)$, with the continuous value at zero. At $V=a$ every decreasing minimizer either is independent of some coordinate or agrees with the corner ball $E_{4,4}(a)$.
+\end{proposition}
+
+\subsection{The first crossing}
+Throughout this section put
+\[
+ v=a=\frac{6561}{8192\pi^2},\qquad
+ M=\frac{729}{512\pi}=B_4(v)=B_3(v),\qquad
+ \rho=\frac vM=\frac9{16\pi}.
+\]
+A corner ball of radius $4\rho<1$ realizes the upper bound at $v$.
+By \eqref{eq:powerconcave}, it suffices to prove $I_4(v)\ge M$.
+Let $P=I_4(v)=\lambda M$ with $0<\lambda\le1$. Since $P<1$, we have $H>0$ and may work with a decreasing minimizer by Lemma~\ref{lem:mono}. Write $\alpha=Hv/P$. We have
+\begin{equation}\label{eq:first:concave}
+ 0\le\alpha\le\tfrac34,\qquad I_4(s)\ge P(s/v)^{3/4}\qquad(0\le s\le v).
+\end{equation}
+From \eqref{eq:three}, for $0\le z\le(7/5)^3$,
+\begin{equation}\label{eq:first:j}
+ j(z):=I_3(vz)/M=\min\{z^{2/3},d\sqrt z\},\qquad d=4\sqrt{2\pi}/9>1.114.
+\end{equation}
+Here the letter $d$ denotes a coefficient of the profile. We write $C$ for the constant $d_i$ of the flux.
+
+Choose a coordinate minimizing $x=\gamma_i\le1/4$. If $x=0$, the set is cylindrical and $P\ge I_3(v)=M$. Suppose $x>0$. Then $C=1-\alpha-x\ge0$. If $C=0$, necessarily $\alpha=3/4$ and all four moments equal $1/4$. By \eqref{eq:dzero} all upper traces vanish. Reflect across the four lower faces and extend by zero outside $(-1,1)^4$. The resulting Euclidean set has volume $16v$ and perimeter $16P$. Euclidean isoperimetry gives $P\ge M$, with equality only for a ball. Its center is the origin by reflection symmetry.
+
+It remains to rule out $x>0$ and $C>0$, including when $\lambda=1$. The flux at section volume $s$ is $F(s)=Hs+PC$. As $F(v)=P(1-x)<I_3(v)$, we can apply \eqref{eq:basicmass}, substitute $s=vz$, and use $\lambda\le1$ in the integrand to obtain
+\begin{equation}
+ \lambda x\ge \rho \int_0^{(7/5)^3}
+ \sqrt{\left[1-\left(\frac{1-x+\alpha(z-1)}{j(z)}\right)^2\right]_+}\,d z.
+ \label{eq:first:mass}
+\end{equation}
+
+\subsection{Eliminating the small moments}
+
+Suppose first $0<x\le 0.0003$. For $|h|\le 1/10$,
+$f=j(1+h)=(1+h)^{2/3}$ satisfies
+$f\ge1+2h/3-kh^2$ by Taylor's theorem with $k=0.128$.
+For $g=1-x+\alpha h$,
+$(f+g)/f^2\ge1.75$ by $f\le 1+1/15$ and $g\ge0.9247$.
+Put $\eta=\sqrt{x/k}$, $\delta=2/3-\alpha$ and let $y$ be
+$\delta/(2k)$ clipped to $[-\eta,\eta]$. On $[y-\eta,y+\eta]\subset[-1/10,1/10]$
+we have
+\[
+ f-g\ge x+\delta h-kh^2\ge x-k(h-y)^2.
+\]
+The second inequality follows from
+$(\delta-2ky)h+ky^2\ge0$, since clipping forces the sign of $h$ on the
+interval. Thus \eqref{eq:first:mass} implies
+$\lambda x\ge \rho(\pi/2)\sqrt{1.75/k}\,x>x$, a contradiction.
+
+For the remaining parameters the checks \texttt{check\_mass()} and
+\texttt{check\_ratio()} detailed below show that \eqref{eq:first:mass} requires
+\begin{equation}
+ x\ge0.22,\qquad C\le0.08,\qquad\alpha\ge0.67,\qquad
+ \lambda>0.95.\label{eq:first:box}
+\end{equation}
+
+\subsection{A cut at the thin end}
+
+Set $k_0=3/5$, $s=k_0 C v$ and $B=41/20$. In the range
+\eqref{eq:first:box} the length check below proves
+$j(z)>C+\alpha z$ on $[k_0 C,B]$. Thus $u$ crosses $s$ strictly and the
+part with $u\le s$ has length $L$. Let $m$ denote the volume of that
+tail and $P_T$ the surface area lost in removing it. We have
+$m\le sL$, $P_T\ge PC L+Hm$ by \eqref{eq:first:force} and coarea.
+Cutting off the tail and using \eqref{eq:first:concave} gives
+\[
+ P-P_T+s\ge P(1-m/v)^{3/4}.
+\]
+This holds by approximation by regular cuts if necessary. As
+$m/v\le0.048$, $1-(1-m/v)^{3/4}\le0.76m/v$. Consequently
+\begin{equation}
+ L\le \frac{\rho k_0}{\lambda(1-k_0(0.76-\alpha))}
+ \le \frac{0.1791 k_0}{0.95(1-0.09 k_0)}=:L_*.
+ \label{eq:first:tail}
+\end{equation}
+On the rest of the interval integrate $1=u/(Bv)+(1-u/(Bv))$, dropping
+the negative part of the second term. By \eqref{eq:first:speed} and
+$\lambda\le1$ this yields
+\begin{equation}
+ 1\le L_*+\frac1B+
+ \frac{\rho}K\int_{k_0 C}^B
+ \frac{1-z/B}{j(z)-C-\alpha z}\,d z.
+ \label{eq:first:width}
+\end{equation}
+The right-hand side is bounded above by $0.982424$ in the length check.
+This contradicts the preceding lower bound and proves Proposition~\ref{prop:first}.\hfill$\square$
+
+\subsection{Reproducible rational bounds}
+
+All decimal constants are terminating rationals. Only
+$3.1415<\pi<3.1416$ is needed to check $0.179<\rho<0.1791$ and
+$d>1.114$. The following estimates are certified by \texttt{check\_first.py}.
+
+\paragraph{Mass.}
+Use a parameter box $x\in[l,h]$, $\alpha\in[a,b]$. The numerator in
+\eqref{eq:first:mass} is at most
+$1-l+w(z-1)$, where $w=a$ for $z<1$ and $w=b$ otherwise.
+Make the substitution $z=t^3$ and use $d_0=1.114$ instead of $d$.
+The quotient for this upper numerator and lower denominator is the maximum
+of the four convex functions
+\[
+ (1-l-w)t^{-2}+wt,\qquad
+ \big((1-l-w)t^{-3/2}+wt^{3/2}\big)/d_0,\qquad w\in\{a,b\}.
+\]
+In particular the square root in \eqref{eq:first:mass}, with these conservative
+replacements, is concave on every subinterval where the quotient is at most
+one, because $\sqrt{1-y^2}$ is concave and decreasing on $[0,1]$.
+Use the mesh $t=m/N$, $N=600$, $1\le m\le 840$.
+At each node round the denominator multiplied by $N^3$ down to an integer,
+round the quotient up to a multiple of $10^{-6}$ and clip at one, then
+round the square root down to a multiple of $10^{-6}$. Write $R_m$ for
+the resulting lower bound. Where both endpoint bounds are positive, the
+linear interpolant gives the lower contribution
+\[
+ \frac{(6m^2+4m+1)R_m+(6m^2+8m+3)R_{m+1}}{4N^3}
+\]
+after integrating against $3t^2\,d t$. Otherwise use zero.
+
+The first check bisects $[0.0003,0.25]\times[0,0.75]$ on a
+$10^{-6}$ grid, stopping when the box lies in $l\ge0.22$, $l+a\ge0.92$
+or when $0.179$ times the lower integral exceeds $h$. The latter test
+succeeds on 2038 terminal boxes. This proves the first two inequalities
+in \eqref{eq:first:box}, and $\alpha=1-C-x\ge0.67$ follows.
+The second check covers $[0.22,0.25]\times[0.67,0.75]$ with 96 squares
+of side $0.005$. In every case $0.179$ times the lower integral exceeds
+$0.95h$. All integer operations use arbitrary precision. Run the script with
+\texttt{python3 check\_first.py} using Python 3.8 or newer.
+\paragraph{Length.}
+Use the 18 intervals $[l,h]$ for $C$ with endpoints
+$0,0.001,0.002,0.005,0.010,\ldots,0.080$. A convex upper bound for
+$C+\alpha z$ on each interval is
+\[
+ q_*(z)=
+ \begin{cases}
+ 0.75z+h & h\le0.03,\\
+ 0.78z+\max\{l(1-z),h(1-z)\}&h>0.03.
+ \end{cases}
+\]
+The second bound uses $\alpha+C=1-x\le0.78$.
+When $l>0$ extend the integral down to $X=k_0l$.
+For $l=0$ set $X=k_0h$ and bound the contribution on $[k_0 C,X]$
+to the integral in \eqref{eq:first:width}, including its prefactor, by
+\[
+ \frac{3(0.1791)y}{K(1-(0.75+1/k_0)y)},\qquad y=0.085\ge X^{1/3}.
+\]
+Indeed $j(z)=z^{2/3}$ there and $C\le z/k_0$.
+
+On each of 1000 equal subintervals of $[X,B]$ the denominator is
+bounded below by the smaller endpoint value of the concave function
+$\min(z^{2/3},1.114\sqrt z)-q_*(z)$, rounding the minimum of the powers
+down at precision $10^{-11}$. The script verifies positivity, uses the
+left endpoint for $1-z/B$, replaces $\rho$ by $0.1791$, and rounds each
+contribution upward at precision $10^{-11}$. The resulting maximum upper
+bound for the right-hand side of \eqref{eq:first:width}, rounded upward to
+$10^{-6}$, is $0.982424$.
+
+\section{Reduction on the three-dimensional ball branch}
+\label{sec:branch-three}
+Let $a=6561/(8192\pi^2)$, $b=4\pi/81$, and
+$J(V)=(9\pi/2)^{1/3}V^{2/3}$. The following reduction
+does not presume a solution at $b$.
+
+\begin{proposition}[The exponent $2/3$]\label{prop:third}
+Suppose $a\le V\le b$ and a decreasing minimizer has
+perimeter $P\le J(V)$ and curvature $HV/P=2/3$.
+Then the set is independent of some coordinate, and $P=J(V)$.
+Consequently
+\[
+ \frac{I_4(V)}{J(V)}\ge
+ \min\left\{\frac{I_4(a)}{J(a)},\frac{I_4(b)}{J(b)}\right\}
+ \qquad(a\le V\le b).
+\]
+\end{proposition}
+In particular the sharp inequalities at $a$ and $b$ imply the entire
+three-dimensional ball branch. Indeed, an interior ratio minimum below
+one forces $H=2P/(3V)$ by differentiating the smooth upper support
+at that minimum.
+
+\subsection{Reduction to two scalar estimates}
+Use Section~\ref{sec:tools}. For a coordinate $i$, write
+\[
+ \gamma_i=P^{-1}\int_\Sigma\nu_i^2\,dA,\qquad
+ d_i=\tfrac13-\gamma_i.
+\]
+A zero $\gamma_i$ suffices by slicing and $I_3(V)=J(V)$. Otherwise all
+four are positive. In the direction $i$ let $u(t)$ denote the decreasing
+section volume. The flux is $F(u)=Hu+Pd_i$. At the two end faces it equals
+the relative section perimeter. Since $u(1)\le V$,
+\[
+ Pd_i\ge I_3(u(1))-Hu(1)\ge \frac{P}{3V}u(1)\ge0.
+\]
+Thus $0<\gamma_i\le1/3$. As $\sum_i\gamma_i=1$, some direction
+has $1/6\le\gamma_i<1/3$. Indeed there can be at most two entries
+equal to $1/3$, and the average of the remaining entries is at least
+$1/6$. Fix that direction and abbreviate $\gamma_i=\gamma$,
+$d_i=d$, $D=Pd$. Then $0<d\le1/6$.
+
+Introduce
+\[
+ \tau=V/J(V)\in[9/(16\pi),2/9],\quad
+ \lambda=P/J(V)\le1,\quad \delta=D/J(V)=\lambda d.
+\]
+For $0\le x\le3$ we have $Vx\le1/2$, so
+\[
+ B_\tau(x)=\frac{I_3(Vx)}{J(V)}
+ =\min\left\{x^{2/3},\sqrt{\frac{2x}{9\tau}},
+                      \frac{2}{9\pi\tau^2}\right\}.
+\]
+Put $R(z)=\sqrt{[1-z^2]_+}$ for $z\ge0$.
+The coarea estimate \eqref{eq:basicmass} gives
+\begin{equation}
+ \gamma\ \ge\ \tau\int_0^3 R\left(\frac{d+2x/3}{B_\tau(x)}\right)dx .
+ \label{eq:b3cost}
+\end{equation}
+In fact the support of the positive integrand is contained in
+$[u(1)/V,u(0)/V]$, by concavity, the end-face inequalities, and
+$F(V)<I_3(V)$. We also used $\lambda\le1$ to decrease the lower bound.
+Values of ratios at zero are interpreted by limits throughout.
+
+Define $d_*=0.072$ if $\tau\le0.204$, and $d_*=0.056$ otherwise.
+The first scalar estimate below rules out \eqref{eq:b3cost} for
+$d\ge d_*$. For $d<d_*$ we use a cut followed by a stretch, which
+preserves the volume exactly.
+
+\subsection{A volume-preserving comparison}
+Set $U=3\delta/2$. We have
+$B_\tau(x)>\delta+2x/3$ for $U\le x\le2$. At $U$ this follows from
+$U^{2/3}>2\delta$ and at $2$ from
+$B_\tau(2)\ge\sqrt2>0.072+4/3$. Concavity gives the assertion
+between the endpoints. Thus $u$ crosses $VU$ and $2V$. Choose $t$
+with $u(t)=VU$, and set $\ell=1-t$. All calculations with a cut can
+equivalently be made by approaching from regular heights. Section
+volumes are continuous here, since the reflected analytic CMC boundary
+with $H>0$ has no open planar piece.
+
+For $r=\sqrt{1-\nu_i^2}$ we have
+$\sqrt{1-r^2}/r\ge3.33(1-r)$ on $(0,1]$, by minimizing
+$(1+r)/(r^2(1-r))$ at $(\sqrt5-1)/2$. Consequently
+$-u'\ge3.33(I_3(u)-F(u))$ almost everywhere on the crossing interval.
+Using $\int_0^t u\le V$ and integrating the positive part of
+$1-u/(2V)$ on $[0,t]$ yields
+\begin{equation}
+ \ell\ge L:=\frac12-\frac{\tau}{3.33}
+ \int_U^2\frac{1-x/2}{B_\tau(x)-\delta-2x/3}\,dx .
+ \label{eq:b3height}
+\end{equation}
+
+Let $y=V^{-1}\int_t^1 u$, so $y\le U\ell$. Let $A$ be the original
+relative boundary area above the cut, and set $Z=A-u(t)$ and
+$C=HyV+D\ell$. By flux, the integral of $1-\nu_i^2$ on that boundary
+is $C$. The restricted coarea estimate for $\nu_i^2$ gives
+\[
+ C-Z\le DK,\qquad
+ K=\tau\int_0^{3/2}\left[1-
+ R\left(\delta^{1/3}\frac{1+2z/3}{z^{2/3}}\right)\right]dz .
+\]
+Indeed $A-C\ge\int_0^{VU}R(F(s)/I_3(s))\,ds$ by the end-face
+condition. Substitute $s=V\delta z$, use $B_\tau(\delta z)=(\delta z)^{2/3}$
+and increase $2\lambda z/3$ to $2z/3$.
+
+Discard the part above the cut and stretch the rest by $1/(1-y)$
+in this coordinate. It fits because $y\le\ell$. Before the stretch,
+area equals $P-Z$, and the integral of $\nu_i^2$ equals
+$P\gamma-Z+C$, including the new face. The tangential
+Jacobian of the stretch at a normal $\nu$ is
+$(1-y)^{-1}\sqrt{1-(2y-y^2)\nu_i^2}$. The cut face is still
+inside the cube since $y\le U\ell<\ell$. Comparing with the
+minimizer and using $\sqrt{1-z}\le1-z/2$ gives
+\[
+ P(1-y)\le P-Z-(y-y^2/2)(P\gamma-Z+C).
+\]
+Rearranging,
+\[
+ D(\ell-y)\le\tfrac12P\gamma y^2+
+ (1-y+y^2/2)(C-Z).
+\]
+Since $y\le3\delta\ell/2$, $\gamma\le1/3$ and $\delta\le d$,
+\begin{equation}
+ (1-3\delta/2)\ell-3\delta\ell^2/8\le K .
+ \label{eq:b3stretch}
+\end{equation}
+The left hand side increases on $[0,1]$. The next bounds contradict
+\eqref{eq:b3stretch}.
+
+\subsection{Integer checks}
+The companion Python 3 script \texttt{certify.py} uses unbounded
+integer arithmetic. In the cost estimate it covers
+$0.179\le\tau\le2/9$, $d_*\le d\le1/6$ by recursive bisection,
+with a separate initial rectangle on each side of $0.204$.
+For a rectangle, use its lower $\tau$ in the prefactor and its
+upper $\tau,d$ in the integrand, with $\pi$ increased to $355/113$.
+On each interval of length $1/1500$ take the smaller of the endpoint
+values. This is a lower bound because every positive superlevel set of
+the integrand is an interval by concavity of $B_\tau$.
+The resulting bound exceeds $1/3$ minus the lower $d$ in every
+accepted rectangle. The run visited 4030 rectangles, including internal
+nodes, and the least certified excess was $581\cdot10^{-9}$.
+
+For the cut estimate it suffices to check the following table. The
+displayed bounds are rounded outwards.
+\[
+\begin{array}{c|c|r|r}
+ \text{upper }\tau&\delta\text{ range}& L\text{ lower}&K\text{ upper}\\ \hline
+ 0.204 &[0,0.072]&0.19270&0.15582\\
+ 2/9 &[0,0.030]&0.15405&0.10772\\
+ 2/9 &[0.030,0.056]&0.18159&0.14887
+\end{array}
+\]
+For $K$, the integrand decreases in $z$ and increases in $\delta$,
+so a left sum with step $1/2000$ suffices. For $L$ subdivide $\delta$
+in steps of $0.001$ and use the upper $\tau$. On $[1,2]$ the constant
+branch of $B_\tau$ is inactive, and endpoint bounds on each term of
+the quotient on intervals of length $1/2000$ suffice.
+On $[U,1]$ use $x=z^3$. The integrand becomes
+\[
+ \frac{3(1-z^3/2)}{1-2z/3-\delta/z^2}.
+\]
+Partition $[0,1]$ in steps of $1/2000$, omit intervals lying entirely
+below the possible lower limit, and use $\delta/z^2\le2z/3$ in
+addition to the individual interval bounds.
+All divisions for upper bounds are rounded up and all root lower
+bounds are rounded down with scale $10^9$. This proves the two
+scalar estimates and Proposition~\ref{prop:third}.\hfill$\square$
+
+\section{Reduction on the circular cylinder branch}
+\label{sec:angle}
+Write $b=4\pi/81$, $c=1/\pi$ and $U=\sqrt{\pi V}$ for $V\in[b,c]$.
+\begin{proposition}[The exponent $1/2$]\label{prop:second}
+A decreasing minimizer of perimeter $P\le U$ with $HV/P=1/2$
+must be a cylinder in some coordinate. In particular $P=U$. Consequently
+\begin{equation}\label{eq:angleconclusion}
+ \min_{a_1\le V\le a_2}\frac{I_4(V)}{\sqrt{\pi V}}=
+ \min_{V\in\{a_1,a_2\}}\frac{I_4(V)}{\sqrt{\pi V}}
+ \qquad (b\le a_1<a_2\le c).
+\end{equation}
+\end{proposition}
+Indeed a minimum less than one in the interior forces $HV/P=1/2$
+at that volume, and the cylinder conclusion contradicts the three-dimensional
+profile. If the minimum equals one the formula is automatic.
+
+\subsection{A weighted section estimate}
+Take a direction minimizing $x=P^{-1}\int_\Sigma\nu_i^2\,dA$, and
+suppose $0<x\le1/4$. In this section $a$ denotes a scaled end volume. Put
+\[
+ \begin{gathered}
+ z=u/V,\qquad a=u(1)/V,\quad B=u(0)/V,\\
+ Q(z)=(1+z)/2-x,\quad j(z)=I_3(Vz)/U,\quad \rho=V/U=U/\pi.
+ \end{gathered}
+\]
+Here $F=PQ(z)$ in \eqref{eq:first:force}. The endpoint inequalities and
+concavity show that the interval $[a,B]$ contains the set where $j>Q$,
+since $Q(1)<j(1)$. Projection and Cauchy--Schwarz give
+\[
+ V(B-a)=\int_\Sigma\nu_i\,dA\le P\sqrt{x},
+ \qquad B-a\le\sqrt{x}/\rho.
+\]
+Define
+\[
+ R(z)=\sqrt{[1-(Q(z)/j(z))^2]_+},\qquad
+ G(r,t)=\inf_{r\le y\le1,\ y>0}
+       \{y+(1/y-y)t\}\quad (0\le r\le1,\ t\ge0),
+\]
+with $R=0$ at zeros of $j$. The function $G$ is nondecreasing in each
+argument, concave in $t$, and
+\[
+ G(r,t)=
+ \begin{cases}
+  1 & t\ge1/2,\\
+  2\sqrt{t(1-t)} & 0\le t<1/2,\quad (1-t)r^2\le t,\\
+  (1-t)r+t/r & \text{otherwise}.
+ \end{cases}
+\]
+For every affine $\psi\ge0$ on $[a,B]$,
+\begin{equation}\label{eq:angle}
+ x+\psi(1)\ \ge\ \rho\int_a^B
+ G\left(R(z),\frac{\psi(z)}{Q(z)}\right)\,dz .
+\end{equation}
+To prove this, use $W,w$ from \eqref{eq:coareaW} and \eqref{eq:cs}. At levels with $w>0$ set $y=\sqrt{W/(F+W)}$. Then
+$y\ge R(z)$, $w\le y(F+W)$, and
+\[
+ W+P\psi(z)\ge
+ w\left(y+(1/y-y)\frac{\psi(z)}{Q(z)}\right).
+\]
+The lower bound by $wG$ also holds when $w=0$. Integrate in height,
+use $\int_0^1\psi(z(t))\,dt=\psi(1)$ and $V/P\ge\rho$.
+This proves \eqref{eq:angle}. Its derivation uses only the affine
+flux, a lower bound for the section perimeter and the chosen
+moment. Thus it applies also with another active direction, another
+affine $Q$ or an improved lower bound for $j$. At a zero of $Q$ on
+an endpoint, the value of the integrand may be assigned by a limit.
+
+\subsection{Small normal moment}
+Let $e=\sqrt{x}\le1/10$. Take $\sigma=1$ if $U\le0.84$ and
+$\sigma=-1$ otherwise. In the variable $Y=\sigma(z-1)/e$, the actual
+range has left endpoint $-d\le0$ and contains $[0,h]$ with
+$h=2\sqrt2+2\sigma e$. Indeed $j(z)=\sqrt z$ on the segment
+$0\le Y\le h$, because $(2\pi/9)^2\le U^2z\le1$ there.
+Solving $\sqrt z=Q(z)$ gives $z=(1\pm\sqrt{2}e)^2$.
+Thus $d+h\le1/\rho\le 4.5$.
+Choose $k=4/5$ and $\psi=k e^2(Y+d)$. On $[-d,h]$ use
+the following simultaneous bounds.
+\[
+\begin{array}{c|ccc}
+ & h\ge h_0 & Q\le m &\rho\ge\rho_0\\\hline
+ \sigma=1,\ e\le0.05 &2.82&1.08&2/9\\
+ \sigma=1,\ e\ge0.05 &2.92&1.16&2/9\\
+ \sigma=-1 &2.62&1.19&0.267
+\end{array}
+\]
+They follow from $Q=1-e^2+\sigma eY/2$ and the bounds on $d,h$.
+Put $r=k/m$. Since $0\le re^2(Y+d)\le0.045r<1/2$,
+\eqref{eq:angle} with $G(0,re^2(Y+d))$, integrated only from
+$-d$ to $h$, implies
+\[
+ 1+kd\ge L(d+h_0)^{3/2},\qquad
+ L=\tfrac43\rho_0\sqrt{r(1-0.045r)} .
+\]
+For all three rows direct rational calculation gives
+$kh_0-1-4k^3/(27L^2)>0$. This contradicts the preceding inequality
+by minimizing $Ls^{3/2}-ks$ over $s\ge0$.
+
+\subsection{Larger normal moment}
+The remaining compact rectangle
+$0.6981\le U\le1$, $0.01\le x\le0.25$ is excluded by the integer
+certificate \texttt{check\_angle.cpp}. We describe the tests so
+that the computation can be reproduced independently.
+On a box $[u_0,u_1]\times[x_0,x_1]$ use
+\[
+ j_0(z)=\min\{(u_0z^2/0.6982)^{1/3},\sqrt z,1/u_1\},\qquad
+ Q_0(z)=(1+z)/2-x_0.
+\]
+These satisfy $j\ge j_0$ and $Q\le Q_0$ for
+$0\le z\le\min(3,2.1415/u_1^2)$, since $Vz\le1-1/\pi$.
+Bisection gives $l\le1\le h$ with $j_0>Q_0$ at both ends.
+Thus $[l,h]\subset[a,B]$. If
+$D=(3.1416/u_0)\sqrt{x_1}-(h-l)$ is negative, projection excludes
+the box. Otherwise take either
+\[
+ f(z)=z-l,\quad d=l-a\in[0,\min(l,D)],\qquad\text{or}\qquad
+ f(z)=h-z,\quad d=B-h\in[0,D].
+\]
+Here $D$ may be replaced by any upper bound. Test
+$\psi=k(f+d)$ with $k\ge0$, which is nonnegative throughout $[a,B]$.
+Dropping the integral outside $[l,h]$ in \eqref{eq:angle} gives
+\[
+ x_1+k(f(1)+d)\ge\frac{u_0}{3.1416}\int_l^h
+ G\left(\sqrt{1-(Q_0/j_0)^2},\frac{k(f(z)+d)}{Q_0(z)}\right)\,dz .
+\]
+The right side minus the left side is concave in $d$. Strict positivity
+at both ends of the stated $d$ interval suffices.
+
+Use meshes of 64 to 2048 cells. On each cell the minimum of the
+first argument occurs at an endpoint, since $j_0$ is concave and
+$Q_0$ is positive affine. Bound the second argument from below by
+using the smaller endpoint value of $f$ and the larger value of $Q_0$.
+The code scales by $10^7$, rounds $j_0$ and the integrand down, and
+rounds $Q_0$, $D$ and the left side up. Square and cube root estimates
+are corrected by integer comparisons. All products beyond signed
+64-bit range are formed in signed 128-bit arithmetic.
+Failed tests cause subdivision or explicit failure.
+The run visits 18425 boxes and certifies 9213 leaves, of which
+36 pass by projection, 2675 with $k=0$ and 6502 with $k>0$.
+This proves Proposition~\ref{prop:second}.\hfill$\square$
+
+\section{At least two vanishing upper traces at the middle transition}
+\label{sec:middletraces}
+
+Put $V=4\pi/81$, $A=I_3(V)=2\pi/9$ and $\tau=V/A=2/9$.
+\begin{proposition}[Two vanishing traces]\label{prop:two}
+Suppose a decreasing minimizer with perimeter $P=\lambda A\le A$
+has $q=HV/P\in[1/2,2/3]$. Then at least two upper coordinate faces have zero trace.
+More precisely, every axis with $\gamma_i\ge q/3$ has $d_i=0$.
+\end{proposition}
+
+The bounds on $q$ follow from Lemma~\ref{lem:ratio} when the ratio has a
+minimum at $b$. In this section we quantify the cost of retaining a
+positive but small trace in a direction with substantial normal moment.
+
+For a fixed coordinate let $u(t)$ denote the section volume and set
+\[
+ \begin{gathered}
+ \gamma=P^{-1}\int_\Sigma\nu_i^2\,dS,\qquad d=1-q-\gamma,
+ \qquad Q(x)=d+qx,\\
+ B(x)=I_3(Vx)/A=\min\{x^{2/3},\sqrt{x},9/(2\pi)\}
+ \end{gathered}
+\]
+where the formula for $B$ holds for $0\le x\le(3/2)^3$.
+The section flux equals $P Q(u/V)$. At the upper face,
+$x=u(1)/V\le1$, so $P(d+qx)\ge A x$. Thus $d\ge0$,
+and $d=0$ forces an empty upper trace. We will show
+\begin{equation}\label{eq:middle-gap}
+ \gamma\ge q/3\quad\Longrightarrow\quad d=0.
+\end{equation}
+Indeed the largest of the four moments is at least $1/4>q/3$.
+After it is identified with $1-q$, the remaining three moments
+sum to $q$, proving the assertion by another application of
+\eqref{eq:middle-gap}.
+
+\subsection{A weighted bound on the time to reach a cut}
+
+Assume $\gamma\ge q/3$ and $d>0$.
+Write $\alpha(x)=Q(x)/B(x)$ and $R(x)=\sqrt{[1-\alpha(x)^2]_+}$.
+Equations \eqref{eq:first:force} and \eqref{eq:basicmass} give
+\begin{equation}\label{eq:cuspD}
+ D:=\tau\int_0^{(3/2)^3} R(x)\,dx\le \lambda\gamma .
+\end{equation}
+As there, the endpoint flux inequalities and concavity ensure that
+the support of $R$ lies between the endpoint volumes in units of $V$.
+All expressions at zero are understood by limits.
+
+Take $0<U<1<M$ such that $R>0$ on $[U,M]$. Cut at a height $t_0$
+with $u(t_0)=VU$. Write $\ell=1-t_0$ and
+$y=V^{-1}\int_{t_0}^1 u(t)\,dt$, so $0\le y\le U\ell$.
+Let $h(x)=1-x/M$ on $[U,M]$ and zero elsewhere.
+We use $\theta=1/4$. Suppose
+\begin{equation}\label{eq:cuspcond}
+ \theta h(x)(\alpha(x)^2+\alpha(x)-1)_+
+     \le Q(x)R(x)^2\quad (U\le x\le M).
+\end{equation}
+Define
+\[
+ G=\tau\int_U^M \frac{h(x)\alpha(x)^2}{Q(x)R(x)}\,dx .
+\]
+If $\theta G\le D$, then
+\begin{equation}\label{eq:cuspheight}
+ \ell\ge L+y/M,\qquad
+ L=1-1/M-G-(\gamma-D)/\theta .
+\end{equation}
+
+To prove this, fix a section with $x=u(t)/V\in[U,M]$.
+Set $r=\sqrt{1-\nu_i^2}$, $\eta=\theta h(x)/Q(x)$,
+$e=\eta/R^2$ and $m=1+\eta+e$.
+The angular inequality
+\begin{equation}\label{eq:cusppoint}
+ 1-r^2-\eta r^2+m(r^2-\alpha r)
+ \ge \left(R-\frac{\eta\alpha^2}{R}\right)\sqrt{1-r^2}
+\end{equation}
+holds for $0\le r\le1$. In fact, divide the left side by
+$\sqrt{1-r^2}$ for $r<1$. Its derivative has the sign of
+$N(r)=(1+2e)r-er^3-m\alpha$.
+This polynomial is concave on $[0,1]$, has $N(0)<0$,
+$N(\alpha)=0$, and
+$N(1)=(1-\alpha)(1+e(1-\alpha-\alpha^2))\ge0$
+by \eqref{eq:cuspcond}. It follows that the minimum occurs at $r=\alpha$.
+Continuity gives the endpoint.
+
+Upon integration over the boundary, the term with coefficient $m$
+contributes at most zero by coarea, since its section contribution is
+$m(PQ-\alpha p)$ where $p\ge A B$ is the section perimeter.
+The term $\eta r^2$ integrates to
+$P\theta\int h(u(t)/V)\,dt$ by the flux identity.
+Use the ordinary coarea lower bound on $\nu_i^2$ outside $[U,M]$
+and change variables on the right of \eqref{eq:cusppoint}.
+This gives
+\[
+ \lambda\gamma-\lambda\theta\int_0^1 h(u(t)/V)\,dt
+ \ge D-\theta G .
+\]
+Since $\lambda\le1$ and $D-\theta G\ge0$, the time integral
+is at most $G+(\gamma-D)/\theta$.
+On $[0,t_0]$ the inequality $1\le u(t)/(VM)+h(u(t)/V)$
+holds. Integration proves \eqref{eq:cuspheight}.
+
+\subsection{Elimination of the remaining parameters}
+
+Let $Z$ be the perimeter above the cut less $u(t_0)$, and
+$C=HVy+Pd\ell$. The stretch comparison in
+Section~\ref{sec:branch-three}, which uses only the flux and the area
+formula, yields
+\begin{equation}\label{eq:cuspstretch}
+ Pd(\ell-y)\le \tfrac12P\gamma y^2+
+        (1-y+y^2/2)(C-Z),\qquad
+ C-Z\le V\int_0^U(1-R(x))\,dx .
+\end{equation}
+The last inequality follows by applying the coarea lower bound
+to $\nu_i^2$ above the cut.
+
+For $0<d\le0.056$, take $\delta=\lambda d$ and $U=3\delta/2$.
+The small-$\delta$ estimates in Section~\ref{sec:branch-three}
+hold without change with $q\le2/3$. Indeed the normalized flux
+$\delta+\lambda qx$ is bounded by $\delta+2x/3$
+in both the speed estimate and the integral for $C-Z$, where
+one uses the actual flux before replacing it by this bound.
+These bounds also ensure that the cut and the level $2V$ are crossed.
+Thus the last two rows of the table there apply to $\ell$ and
+$(C-Z)/(Pd)$. The only change in the stretch comparison is that now
+$\gamma\le1/2$. Hence
+\[
+ (1-3\delta/2)\ell-9\delta\ell^2/16\le (C-Z)/(Pd)
+\]
+whenever $C-Z\ge0$. If $C-Z<0$, \eqref{eq:cuspstretch} would force the
+positive left side of the last display to be negative. The displayed left side increases for
+$0\le\ell\le1$ and exceeds the corresponding tabulated upper
+bound in both rows.
+
+It remains to consider $0.056\le d\le1-4q/3$.
+Choose
+\[
+ U=1.38d,\qquad M=(1.42-d)/q,\qquad
+ k=\frac{\gamma}{D}\cdot\frac{\tau}{d}
+     \int_0^U(1-R(x))\,dx.
+\]
+By \eqref{eq:cuspD}, $(C-Z)/(Pd)\le k$.
+The finite estimates below give either $D>\gamma$ or
+\eqref{eq:cuspcond}, $R>0$ on $[U,M]$, $\theta G\le D$,
+$L>0$, $M\ge2$, and, writing $E=L/(1-U/M)$, all of
+\begin{align}
+ &k\le1/2,\qquad 1-U-\gamma U^2/d>0,\notag\\
+ &E(1-U)-\gamma U^2 E^2/(2d)
+              -k(1-UE+U^2E^2/2)>0 .\label{eq:cuspcheck}
+\end{align}
+Note that $E\le1$ since $L\le1-1/M$ and $U<1$.
+For fixed $\ell$ the expression
+\[
+ \ell-y-\gamma y^2/(2d)-k(1-y+y^2/2)
+\]
+decreases in $y$, whose upper bound is
+$\min(U\ell,M(\ell-L))$. Before the crossing at $\ell=E$,
+the expression at this upper bound is nonincreasing, since
+$1-M(1-k)\le0$. After the crossing it is increasing by
+$1-U-\gamma U^2/d>0$. Its positive minimum in \eqref{eq:cuspcheck}
+contradicts \eqref{eq:cuspstretch}.
+
+\subsection{Verification of the finite estimates}
+
+The companion script \texttt{check\_cusp.py} subdivides the rectangle
+$1/2\le q\le2/3$, $0.056\le d\le1/3$, discarding boxes wholly
+above $3d+4q=3$. It uses outward integer bounds with scale $10^7$.
+Write $x=z^3$. The ratio $\alpha(z^3)$ is the maximum of the three
+convex functions
+\[
+ d/z^2+qz,\qquad d/z^{3/2}+qz^{3/2},\qquad
+ (2\pi/9)(d+qz^3).
+\]
+Thus $R(z^3)$ is concave on its positive interval.
+At mesh points $z=i/N$ on $[0,3/2]$ use the upper $q,d$ of the
+box and $\pi\le355/113$ to bound $R$ from below.
+Integrate the linear interpolant against $3z^2$ on mesh intervals
+with positive endpoint bounds, using zero elsewhere.
+This yields the lower bound on $D$.
+It also bounds the integral of $R$ up to $U$ at the upper
+$q,d$ of the box, using the smaller endpoint value on a final
+partial interval. These upper parameters suffice for the integral
+divided by $d$ in $k$, since substituting $x=dt$ gives the ratio
+$d^{1/3}(1+qt)/t^{2/3}$ on $[0,1.38]$.
+
+On mesh intervals meeting the possible range $[U,M]$ use the
+larger endpoint upper bound on $\alpha$ in \eqref{eq:cuspcond},
+and bound $h$ above and $Q$ below at the left endpoint.
+For $G$, the function $\alpha/\sqrt{1-\alpha^2}$ is convex
+in $z$ wherever $\alpha<1$. The script uses a trapezoidal upper
+bound for this factor, multiplied by the left endpoint upper bound
+for $h$ and the right endpoint upper bound for the nondecreasing
+factor $z^2/B(z^3)$. Extra parts of the end intervals are retained
+with these nonnegative weights. Finally \eqref{eq:cuspcheck} uses a
+lower bound on $E$ in the increasing expression, with the linear and
+quadratic losses rounded up and the final factor bounded above using
+the lower bound on $UE$.
+The only floating point operation proposes a square root,
+whose lower bound is verified by integer squaring. The largest
+vectorized sum for $G$ is bounded by
+$1800\cdot 2\cdot24\cdot10^{14}$, within signed 64-bit range,
+by the explicit cutoffs in the script. The other vectorized sums
+are bounded by $4(1800)^3\cdot10^7$. The scalar comparisons use
+unbounded Python integers.
+The run visited $92665$ boxes including internal nodes. It accepted
+$34586$ boxes by the mass estimate and $11506$ by the stretch test.
+This proves \eqref{eq:middle-gap} and Proposition~\ref{prop:two}.\hfill$\square$
+
+\section{Rotational symmetry and the radial graph}
+\label{sec:heatdual}
+
+\begin{proposition}[Small and moderate curvature]\label{prop:rad}
+Consider a decreasing minimizer at $V=4\pi/81$ with
+$P\le 2\pi/9$ and $1/2\le w=HV/P\le 2/3$. Suppose exactly two
+of the upper-face traces have zero volume, in directions denoted by
+$z_1,z_2$. Write $x=(x_1,x_2)$ for the other pair of coordinates.
+Put $h=4H/9$, and let $U$ be the area of the projection of the region onto the $x$-square. If $h\le1.28$ or $U\ge0.80$, the region is a quarter-disk of radius $4/9$ times the unit square.
+\end{proposition}
+
+We first prove this for $h\le1.13$ by estimating the gradient of a
+Neumann potential. For the remaining cases we use integral identities
+satisfied by the radius of each disk.
+
+\subsection{Rotations and graph identities}
+Reflect to the flat torus of side two as above, writing $\Sigma$ for
+the full boundary on this torus. Since $H>0$, the boundary is connected.
+Otherwise a nonzero test function constant on each component with
+total integral zero would have strictly negative second variation.
+The vanishing traces give positive separation from the two upper
+$z$-faces. Indeed, every boundary point on such a face would be
+transverse by reflection, and would force positive trace.
+We can thus work in $\mathbb T^2\times\mathbb R^2$ by opening both
+$z$-circles along those faces, where $\mathbb T=\mathbb R/(2\mathbb Z)$.
+
+We now use the stability mechanism of Lemma~\ref{lem:mono} with a
+rotation in the opened plane. The infinitesimal rotation
+$F=-z_2\nu_{z_1}+z_1\nu_{z_2}$ on $\Sigma$ is a Jacobi field,
+since rotations preserve the curvature equation. It is odd under each
+of the two reflections. Restrict $F$ to $z_1>0$ and extend by zero,
+obtaining an $H^1$ function $G$ of mean zero by the second reflection.
+Testing the Jacobi equation with $G$ gives
+\[
+ Q(G,G)=0,\qquad Q(f,g)=\int_\Sigma
+   (\langle\nabla_\Sigma f,\nabla_\Sigma g\rangle
+                  -|\mathrm{II}|^2fg)\,dA .
+\]
+By stability and polarization, $Q(G,g)=0$ for all mean-zero $g$.
+Thus the distributional Jacobi operator of $G$ is constant. It
+vanishes on $z_1<0$, so is zero everywhere. Elliptic regularity and
+analytic continuation give $G=0$, and hence $F=0$.
+The rotation field is tangent to $\Sigma$, and the region is rotationally
+invariant in $z$.
+
+Consequently the decreasing region has sections $|z|<R(x)$, with
+$0\le R<1$. Let $\Omega=\{R>0\}$ in the original unit $x$-square.
+For $r=|z|>0$ the outward radial component $e$ of the normal is
+nonnegative and satisfies
+\[
+ \Delta_\Sigma e+(|\mathrm{II}|^2-r^{-2})e=0.
+\]
+This follows from the translation Jacobi fields
+$e\cos\theta,e\sin\theta$ in the $z$-plane. By the strong maximum
+principle $e>0$ on $r>0$, since on a component with $e\equiv0$ the
+outgoing radial rays would stay in the compact boundary indefinitely.
+Thus $R$ is smooth on $\Omega$. At $r=0$ the normal belongs to the
+$x$-plane by rotational symmetry, so the boundary cuts that plane
+transversely. The boundary of the support in the reflected base
+is smooth when nonempty, $R$ tends continuously to zero there, and
+$\nabla R/\sqrt{1+|\nabla R|^2}$ tends to the inward normal of
+the support. Here continuity also follows directly by compactness
+and the strict radial graph property away from the axis. The extension
+of $R$ by zero is in $W^{1,1}$, as can be seen by slicing along the
+two base coordinates, using monotonicity, smoothness on the positive
+intervals, and continuity at their endpoints.
+
+Set
+\[
+\begin{gathered}
+ a=4/9,\quad X=R/a,\quad
+ y=\sqrt{1+|\nabla R|^2}=1/e,\quad
+ U=|\Omega|,\\ m=\int_\Omega X,\quad
+ p=\frac{P}{\pi a/2}\le1,\quad h=aH=2pw\le4/3 .
+\end{gathered}
+\]
+Then $0\le X\le9/4$, and all integrals in the following display are
+over $\Omega$ with ordinary area measure.
+\begin{equation}
+\begin{gathered}
+ \int X^2=1,\qquad \int Xy=p,\qquad \int y=hm,\qquad
+ \int X/y=2p-h,\\
+ \int\frac{1}{Xy}=hU-a\,\mathrm{Per}(\Omega;(0,1)^2)
+ \le hU-0.787\sqrt{1-U}.
+\end{gathered}
+\label{eq:radmom}
+\end{equation}
+The first two are the volume and area formulas. The graph equation is
+\[
+ \operatorname{div}(\nabla R/y)=\frac{1}{Ry}-H .
+\]
+Testing with $R$ and $R^2$ yields the next two identities. Integration
+over the support gives the last one. These integrations can be made
+in the reflected base with its normalized area, first keeping a
+positive distance from the smooth support boundary and then passing
+to the limit. The boundary flux tends to minus the support perimeter.
+The two upper $x$-traces have positive volume, so the support contains
+relative neighborhoods of both lower edges of the square by monotonicity.
+The complement can be reflected about the upper edges and extended by
+zero into the plane. Planar isoperimetry gives
+$\mathrm{Per}(\Omega;(0,1)^2)\ge\sqrt{\pi(1-U)}$, and
+$a\sqrt\pi>0.787$.
+
+\subsection{A gradient bound on the base}
+Use $X=0$ outside the support. Put $s=\sqrt{1-m^2}$ and
+let $f$ solve $-\Delta f=X-m$ with Neumann boundary conditions
+and zero mean on the unit square.
+We use
+\begin{equation}
+ \|\nabla f\|_2\le s/\pi,\qquad
+ \|\nabla f\|_\infty\le c(m):=0.18+0.5s .
+ \label{eq:radheat}
+\end{equation}
+The first bound follows from integration by parts and Poincar\'e's inequality. For the second, use
+$f=\int_0^\infty e^{t\Delta}(X-m)\,dt$ on the evenly reflected
+two-torus. For $0<t<1/50$, subtract the midpoint $9/8$ from $X$
+and use the Euclidean heat kernel against the periodic extension.
+Its derivative in any unit direction has $L^1$ norm
+$1/\sqrt{\pi t}$. This gives at most $(9/4)/\sqrt{50\pi}<0.18$
+after integration. For $t\ge1/50$, put $r=\exp(-\pi^2t)$.
+By Cauchy--Schwarz on Fourier coefficients, in each unit direction
+the derivative is bounded by
+$\pi s r\sqrt{A(r)B(r)}$, where
+\[
+ A(r)=1+2\sum_{j\ge1}r^{2j^2},\qquad
+ B(r)=2\sum_{j\ge1}j^2 r^{2j^2-2}.
+\]
+Indeed, by sign symmetry the mixed entry of the matrix of squared
+derivative norms vanishes and its diagonal entries coincide.
+Since $e^{-\pi^2/50}<0.822$, the tail is bounded by
+\[
+ \frac{s}{\pi}\int_0^{0.822}\sqrt{A(r)B(r)}\,dr<0.5s
+ \quad(s>0).
+\]
+The last numerical inequality follows by the right endpoint sum on
+200 equal intervals. In each series the terms with $j\ge10$
+sum to less than $10^{-12}$ by a geometric majorant with ratio $1/2$.
+These checks are included in \texttt{heat\_check.py}.
+
+For any $b\ge0$ with $bc(m)<1$,
+pair the vectors $(1,a\nabla X)$ and
+$(\sqrt{1-b^2|\nabla f|^2},b\nabla f)$. The latter has norm one.
+Integration by parts gives $\int\nabla f\cdot\nabla X=1-m^2$,
+using the full square. The identity follows also by heat regularization
+since the gradient in \eqref{eq:radheat} is the uniform limit of
+the corresponding smooth gradients. Hence
+\begin{equation}
+ hm-U\ge C_b(m)(1-m^2),\qquad
+ C_b(m)=ab-\frac{b^2}{\pi^2(1+\sqrt{1-b^2c(m)^2})}.
+ \label{eq:radfenchel}
+\end{equation}
+Here $\int_{(0,1)^2}\sqrt{1+a^2|\nabla X|^2}=hm+1-U$.
+
+\subsection{Exclusion for \texorpdfstring{$h\le1.13$}{h at most 1.13}}
+By Cauchy--Schwarz and \eqref{eq:radmom},
+\[
+ m^2\le p(2p-h)\le2-h,\qquad
+ 0.787\sqrt{1-U}\le hU-U^2 .
+\]
+In particular $h\ge1$ since $U\sqrt{1-U}<0.787$.
+For $h\le1.13$ the second inequality gives $U>0.95$.
+Indeed $(1-t)(0.13+t)/\sqrt t$ is decreasing on $(0,1)$
+and is below $0.787$ at $t=0.05$.
+Thus $m\ge U/h>0.84$, and $C_2(m)>0.6$.
+
+If $t=1-U\le0.005$, then
+$h-1\ge0.787\sqrt t-t\ge10t$.
+Using $h\sqrt{2-h}\le1+(h-1)/2$ yields
+\[
+ hm-U\le0.6(h-1)\le0.6(1-m^2).
+\]
+Equation \eqref{eq:radfenchel} implies $m=1$, so $X=1$
+almost everywhere. This argument also covers the full support
+case for $h>1.13$. Indeed $U=1$ gives $m\ge1/h\ge3/4$, so
+$c(m)<0.511$ and $C_{7/4}(m)>1/2$. Moreover $hm-1\le(1-m^2)/2$.
+
+For $0.95\le U\le0.995$, set
+\[
+ V_0=1-m^2/U,\quad
+ v_1=2-h-m^2,\quad v_2=hU-0.787\sqrt{1-U}-U^2 .
+\]
+A weighted variance estimate gives
+\begin{equation}
+ V_0^2\le
+ \left(\sqrt{v_1}+\frac{m}{U}\sqrt{v_2}\right)^2
+ \left(\frac94 V_0+(1-m)\left(\frac94-\frac mU\right)^2\right).
+ \label{eq:radvariance}
+\end{equation}
+To see this, let $A=Xy$, $B=1/y$ on $\Omega$. In $L^2(A\,dx)$
+the squared norms of $B-m/p$ and $1/A-U/p$ are
+$2p-h-m^2/p\le v_1$ and
+$\int_\Omega 1/A-U^2/p\le v_2$.
+Taking their linear combination gives
+$\|(X-m/U)/A\|_{L^2(A\,dx)}\le\sqrt{v_1}+(m/U)\sqrt{v_2}$.
+Pair this function with $X-m/U$, obtaining $V_0$.
+Bound the squared norm of the latter by writing $A=X+(A-X)$,
+using $X\le9/4$, $\int_\Omega (A-X)\le1-m$,
+and $0<m/U\le1/\sqrt U<9/8$.
+
+The remaining two-variable check in \texttt{heat\_check.py} uses
+rational interval bounds on $0.84\le m\le1$, $0.95\le U\le0.995$.
+On $m\in[l,r]$, $U\in[u,v]$ set
+\[
+ h_0=\max\{1,(u+C(l)(1-r^2))/r\},\qquad
+ h_1=\min\{1.13,2-l^2\},
+\]
+where $C(l)$ uses $b=2$ in \eqref{eq:radfenchel}, taking the
+maximum with the value at $b=9/4$ if $l\ge0.9$. Each admissible
+coefficient increases with $m$. Thus $h_0\le h\le h_1$.
+Discard a box if $h_0>h_1$ or $l^2>v$.
+Use $2-h_0-l^2$ and $h_1v-0.787\sqrt{1-v}-u^2$ as upper
+bounds for $v_1,v_2$. A negative upper bound rules out the box.
+Finally bound $V_0$ between $\max(0,1-r^2/u)$ and $1-l^2/v$,
+and $m/U$ between $l/v$ and $r/u$ to test \eqref{eq:radvariance}.
+Bisect the longer side of any unresolved box.
+The three tests exclude respectively $91$, $73$, and $492$ boxes,
+using square roots rounded outwards at scale $10^{10}$.
+This proves the claimed exclusion.
+
+
+\subsection{A polynomial moment inequality for the radial graph}
+\label{sec:radpol}
+We retain the hypotheses on the volume, perimeter, normalized curvature and face traces in Proposition~\ref{prop:rad}. We exclude the following ranges of $(h,U)$.
+\begin{align*}
+ &1.13\le h\le 1.28,\\
+ &1.28\le h\le 4/3,\qquad U\ge0.80,\\
+ &1.28\le h\le1.29,\qquad U\le0.72 .
+\end{align*}
+In fact the estimates in \eqref{eq:radmom} give
+$0.787\sqrt{1-U}\le U(h-U)\le4/9$,
+so $U>0.68$. Put $z=hX=HR$. By positivity of both upper $x$-traces,
+the complement of $\Omega$ is a corner region in the
+base square when nonempty. Its relative perimeter is at least
+$\sqrt{\pi(1-U)}$ as in Section~\ref{sec:heatdual}. Hence,
+with all integrals in this subsection taken over $\Omega$,
+\[
+ 0<z\le 9h/4,\qquad
+ \int z^2=h^2,\qquad \int z y=hp\le h,\qquad
+ \int \frac1{zy}
+ \le U-\frac{0.78775}{h}\sqrt{1-U}.
+\]
+Here $4\sqrt\pi/9>0.78775$.
+In addition, for every integer $k\ge1$,
+\begin{equation}
+ \int z^{k-1}\left(ky-\frac{k-1}{y}-z\right)=0.
+ \label{eq:allradmoments}
+\end{equation}
+Indeed, multiply $1/(Ry)-\operatorname{div}(\nabla R/y)=H$ by $R^k$
+and integrate. The Neumann condition applies at the cube faces, and
+$R^k$ vanishes at the remaining boundary. Equivalently use
+$(R^k-\varepsilon^k)_+$ as test function and pass to the limit,
+using $\int y<\infty$. Now $|\nabla R|^2/y=y-1/y$ gives the identity.
+
+Regard the pushforward of area on $\Omega$ under $(z,1/y)$ as an
+unknown positive measure. Equation~\eqref{eq:allradmoments} imposes
+linear conditions on its moments after a change of weight. This is
+the dual approach to a moment problem, cf.\ \cite{Lasserre2001}.
+Here it suffices to display rational linear combinations that are
+pointwise nonnegative. The sign verification uses the positive
+Bernstein basis on subintervals, a standard range bound for polynomials
+\cite{Farouki2012}.
+For each rectangle $[l,r]\times[u,v]$ of possible $(h,U)$,
+the file \texttt{radial\_duals.json} gives $\alpha,\beta,\mu,c_1,\ldots,c_d$,
+with $\beta,\mu\ge0$, such that for $0\le z\le9r/4$, $0\le t\le1$,
+\begin{align}
+ z^2-\alpha zt-\beta z^3t+\mu t^2
+ -\sum_{k=1}^{d}c_k z^k\big(k-(k-1)t^2-zt\big)\ge0.
+ \label{eq:radpoly}
+\end{align}
+Substitute $t=1/y$, divide by $zt>0$, and integrate.
+By \eqref{eq:allradmoments}, writing $m_0=(l+r)/2$,
+\[
+ 0\ge hp-h\ge
+ (\alpha-\mu)U+\frac{0.78775\mu}{r}\sqrt{1-U}
+ +\beta(2m_0 h-m_0^2)-h.
+\]
+The final expression is affine in $h$ and concave in $U$.
+It is strictly positive at all four corners of each certified rectangle.
+This contradiction proves the exclusion.
+
+\paragraph{Checking the inequalities.}
+The script \texttt{verify\_radial.py} checks coverage and positivity
+for 29 rectangles using integer arithmetic. Every corner test gives a
+strict lower bound greater than $0.000121$. Each row of the data file lists $l,r,u,v$
+scaled by $10^4$, a subdivision count $N$, and the coefficients
+$\alpha,\beta,\mu,c_1,\ldots,c_d$ scaled by $10^{12}$.
+For the four corner tests the square root is rounded down to a multiple
+of $10^{-12}$. For \eqref{eq:radpoly} put
+$z=9r(i+s)/(4N)$ with $0\le i<N$ integral and $0\le s\le1$.
+Expand in the Bernstein basis of degree $n=d+1$ in $s$.
+For the term $(i+s)^k$ its coefficient at index $j$ equals
+\[
+ \sum_{b=0}^{\min(j,k)}
+   \binom{k}{b}i^{k-b}\frac{\binom{j}{b}}{\binom{n}{b}}.
+\]
+The Bernstein coefficients of the entire left side are quadratics
+in $t$. Each is nonnegative on $[0,1]$ by testing the endpoints
+and any interior minimum. Nonnegativity of the Bernstein basis proves
+\eqref{eq:radpoly}. A linear program was used to search for the
+coefficients. Only the rational verification of the resulting
+inequalities enters the proof.
+
+Together these estimates prove Proposition~\ref{prop:rad}.\hfill$\square$
+
+\section{Coupling the two remaining coordinates}
+\label{sec:cross}
+\begin{proposition}[The crossing at $b$]\label{prop:b}
+Let $b=4\pi/81$ and $A=2\pi/9$. If a decreasing minimizer at $b$
+has $P\le A$ and $q=Hb/P\in[1/2,2/3]$, it is independent of at
+least one coordinate. Consequently $P=A$.
+\end{proposition}
+Suppose to the contrary that all four coordinates are active.
+The case $q=2/3$ is excluded by Section~\ref{sec:branch-three}.
+By Section~\ref{sec:middletraces} at least two upper traces vanish.
+Each such direction has normal moment $1-q$, by the flux identity,
+so there are exactly two since $3(1-q)>1$. Apply
+Proposition~\ref{prop:rad}. It remains to exclude
+$h=2qP/A>1.28$, $U<0.80$. In particular
+\[
+ 0.64<q<2/3,\qquad
+ q-1/2\le\gamma_1<q/3,\qquad
+ \gamma_2=2q-1-\gamma_1>0 ,
+\]
+where $\gamma_1\ge\gamma_2$ are the two remaining moments.
+The strict upper bound follows from \eqref{eq:middle-gap}.
+
+\subsection{A perimeter bound with a prescribed edge trace}
+Use remaining coordinates $x_1,x_2$ and write
+$w(x_1,x_2)=\pi R(x_1,x_2)^2/(4b)$, so $\int w=1$.
+The corner value $w(1,1)$ is zero, since $U<1$.
+Write $M_1^2=w(1,0)$ and $M_2^2=w(0,1)$.
+Consider a three-dimensional section at fixed $x_i$ with volume
+$bz$ and relative perimeter $p$. Its disk areas divided by $b$
+are nonincreasing in the other coordinate, with minimum $a^2$
+and maximum $d^2$. Here $a$ is the minimum normalized radius in this slice, and $0\le a\le M_j$ for the other coordinate $j\ne i$.
+The chord bound with the disk perimeter $A\sqrt z$ gives
+\begin{equation}\label{eq:crossch}
+ \frac pA\ge\frac{z+ad}{a+d}+\frac4{27}(d-a)^2 .
+\end{equation}
+Indeed the graph area, or the relative perimeter slicing inequality,
+gives the chord term plus $b/A$ times
+\[
+ \int_{a^2}^{d^2}
+ \frac{\sqrt{(x-a^2)(d^2-x)}}{(a+d)\sqrt x}\,dx
+ \ \ge\ \frac23(d-a)^2.
+\]
+To check this last bound set $\sqrt x=a+(d-a)t$.
+After division by $(d-a)^2$ the integrand is
+$2\sqrt{t(1-t)}\sqrt{(\sqrt x+a)(\sqrt x+d)}/(a+d)$.
+For fixed $t$ this is concave in $a/(a+d)\in[0,1/2]$ by concavity
+of the geometric mean. The endpoint integrals are $2/3$ and
+$\pi/4$. The constant and empty cases follow directly.
+These estimates hold on the end faces as well.
+
+For $M\ge M_j$ and $z\in[0,2]$ we obtain $p/A\ge J_M(z)$, where
+\begin{align*}
+ J_M(z)&=\min\{z^{2/3},F_M(z)\},\\
+ F_M(z)&=\begin{cases}
+  \sqrt z,&z\le M^2,\\
+  \displaystyle\inf_{s\ge2M}
+  \left(M+\frac{z-M^2}{s}+\frac4{27}(s-2M)^2\right),&z>M^2 .
+ \end{cases}
+\end{align*}
+For the proof set $s=a+d$. The right side of \eqref{eq:crossch} is
+\[
+ \frac zs+\frac s4+\left(\frac4{27}-\frac1{4s}\right)(d-a)^2.
+\]
+If the coefficient is negative use $d-a\le s$ to get at least
+$z/s+4s^2/27\ge z^{2/3}$. Otherwise $d-a\ge(s-2M)_+$.
+For $s\le2M$ and $z>M^2$, the first two terms are bounded below
+by their value at $2M$. This proves the estimate, also using
+$z/s+s/4\ge\sqrt z$ for $z\le M^2$.
+The function $F_M$ is concave, since it is an infimum of affine
+functions above $M^2$ and joins the square root there with the same
+slope $1/(2M)$ for $M>0$. The same split at $s=27/16$ shows that
+$J_M(z)\ge\min(z^{2/3},\sqrt z)$, so using the universal bound
+at mesh points preserves lower bounds on $J_M$.
+\par
+At the upper face $x_i=1$, put $r=\int_0^1 w|_{x_i=1}$.
+The minimum and maximum in \eqref{eq:crossch} are $0,M_i^2$.
+The end-face identity implies
+\begin{equation}\label{eq:crossM}
+ \frac r{M_i}+\frac4{27}M_i^2\le Q(r),\qquad
+ Q(z)=1-\gamma_i+q(z-1).
+\end{equation}
+In particular $M_i<1.5$. The left side at $1.5$ is
+$2r/3+1/3>Q(r)$, since $r\le1$, $q\le2/3$ and
+$1-q-\gamma_i<1/3$ (use $\gamma_i>2q-1-q/3$).
+It is increasing thereafter.
+
+\subsection{Propagation from one edge to the other}
+Use the normalized slice volume $z$ in direction $i$, with range
+$[r,S]$. For any $0<l<1<H_0\le2$ on which
+$Q(z)<\min(z^{2/3},\sqrt z)$ throughout $[l,H_0]$, we have
+$r\le l$, $S\ge H_0$ by the endpoint argument. Use $\rho=b/A=2/9$,
+$k=0.035$, $\psi(z)=k(S-z)$ in \eqref{eq:angle}, now with
+$x=\gamma_i$ and this section's $Q$.
+On $[l,H_0]$ replace $R$ by
+$R_M=\sqrt{[1-(Q/J_M)^2]_+}$. Write
+\[
+ D=\sqrt{\gamma_i}/\rho-(H_0-l),\quad d=S-H_0\in[0,D],\qquad
+ g=G(0,k(H_0-l)/Q(l)).
+\]
+If $D<0$ the projection estimate already excludes this case.
+Define the concave function
+\[
+ B(t)=\rho\int_l^{H_0}
+ G\left(R_M(z),\frac{k(H_0-z+t)}{Q(z)}\right)dz
+       -\gamma_i-k(H_0-1+t).
+\]
+The lower omitted interval contributes at least $\rho g(l-r)$.
+On the upper omitted interval use
+$v=\min(1/2,kD/Q(H_0+D))$ and $0\le S-z\le d\le D$.
+The second argument of $G$ is at least $v(S-z)/D$.
+Its integral times $\rho$ is therefore at least
+$C(d/D)^{3/2}$ with $C=4\rho D\sqrt{v(1-v)}/3$.
+Consequently, for $D>0$,
+\begin{equation}\label{eq:crossL}
+ 0\ge\rho g(l-r)+L,\qquad
+ L=\min_{0\le t\le1}
+ \{(1-t)B(0)+tB(D)+Ct^{3/2}\}.
+\end{equation}
+For $D=0$ take $L=B(0)$. A positive $L$ gives a contradiction.
+Otherwise $r\ge r_0=\max(0,l+L/(\rho g))$. This improves the
+bound on $M_i$ through \eqref{eq:crossM}. If $m\le1.5$ satisfies
+\[
+ 8m^3\ge27r_0,\qquad r_0/m+4m^2/27>Q(r_0),
+\]
+then $M_i<m$. Indeed $1/M_i>q$, so \eqref{eq:crossM} holds
+with $r_0$ replacing $r$, and its left side increases beyond $m$.
+
+\paragraph{Integer verification.}
+The program \texttt{edges.cpp} bisects boxes in $(q,\gamma_1)$ on
+$[0.64,0.6666667]\times[0.14,0.2222223]$, clipping to the
+stated moment bounds. For each box use the interval for $\gamma_2$
+obtained from the sum and the ordering. Start with $M=2$ and test
+axes $1,2,1,2$ in order, using the upper bound on $M_i$ just proved
+as $M$ for the other axis. Each box must be excluded by one of these
+tests, or is subdivided.
+
+In a box use the upper moment bound in the projection and in the
+subtraction in $B$, and a pointwise upper bound $Q_+$ formed with
+the lower moment and the lower or upper $q$ according as $z\le1$
+or $z>1$. This is a continuous piecewise affine bound before node rounding. Bisection locates inner endpoints $l,H_0$ using the universal
+bound. The code takes an upper bound for $D$, which preserves all
+estimates by the same proof. On each of 256 to 32768 cells the
+minimum of the first argument of $G$ is bounded from below using
+both endpoints by concavity of $J_M$ and convexity of $Q_+$.
+The second argument uses the right endpoint.
+Thus one obtains lower bounds for both $B(0)$ and $B(D)$.
+For $Z=B(0)-B(D)$ evaluated with these bounds, the minimum in
+\eqref{eq:crossL} is $B(0)$ if $Z\le0$, $B(D)+C$ if
+$2Z\ge3C$ and $Z>0$, and $B(0)-4Z^3/(27C^2)$ otherwise.
+Use a lower bound on $C$ throughout.
+
+For $z>M^2$, the profile computation bisects the equation
+$8s^2(s-2M)=27(z-M^2)$ starting on $[2M,2M+3]$.
+At its upper endpoint $s_+$ after 13 steps, replace the reciprocal
+by its tangent and minimize the resulting quadratic over the real line.
+This gives the lower estimate
+\[
+ M+\frac{z-M^2}{s_+}
+    +u(s_+-2M)-\frac{27}{16}u^2,
+ \qquad u=\frac{z-M^2}{s_+^2}.
+\]
+The code also uses the universal bound at mesh points.
+All computations use scale $10^7$, rounding lower bounds down and
+upper bounds up. The run visits 9541 boxes, excluding 230, 4415
+and 126 leaves on passes two, three and four, respectively.
+This rules out the last possibility for an active minimizer and proves
+Proposition~\ref{prop:b}. An alternative proof of the large curvature
+step is given in Appendix~\ref{sec:weightedge}.\hfill$\square$
+
+\section{Flux and trace estimates at the final transition}
+\label{sec:trace4}
+\begin{proposition}[The crossing at $c$]\label{prop:c}
+Suppose $I_4(x)/\sqrt{\pi x}$ is minimized on $[b,c]$ at $V=c=1/\pi$.
+Every decreasing minimizer at $V$ with positive curvature is
+independent of a coordinate. Consequently, in this case $I_4(c)=1$.
+\end{proposition}
+
+If $I_4(c)<1$, every minimizer has $H>0$ by the secant bound of Section~\ref{sec:tools}. An inactive direction would then give $I_4(c)\ge I_3(c)=1$. Thus it suffices to prove the first assertion. The proof occupies Sections~\ref{sec:trace4}--\ref{sec:finish}.
+Fix a decreasing minimizer $E$ with $H>0$ and suppose every coordinate is active.
+Write $A=P=I_4(c)\le1$, $h=H>0$. By Lemma~\ref{lem:ratio},
+$0<q=hV/A\le1/2$. We retain the non-strict lower bound $q\ge0$ in
+the finite estimates. Crucially, no strict deficit $A<1$ is needed.
+
+\subsection{Normalized flux}
+Write $p=3.14159265<\pi$, $z=\min(x,1-x)$, and set
+\[
+ J_2(x)=\min(1,\sqrt{pz}),\qquad
+ J(x)=\min\bigl(J_2(x),(9pz^2/2)^{1/3}\bigr).
+\]
+These are concave lower bounds on the two- and three-dimensional
+profiles, respectively, by the known square profile and the theorem
+of Deng, Li and Liu \cite{DengLiLiu2026}.
+
+For each axis $i$ let
+\[
+ \begin{gathered}
+ q=hV/A,\qquad t_i=A^{-1}\int_{\Sigma}\nu_i^2\,dS,\\
+ f_i(y)=|E\cap\{x_i=y\}|_3,\quad
+ r_i=f_i(1-),\quad s_i=f_i(0+),
+ \end{gathered}
+\]
+where $\Sigma$ is the boundary inside the cube and $\nu$ is its
+exterior unit normal. Then $\sum_i t_i=1$ and $0<t_i<1$.
+Temporarily dropping $i$, write
+\[
+ F(x)=1-t+q(x/V-1),\qquad \phi(x)=A F(x).
+\]
+The flux identity of Lemma~\ref{lem:flux} reads
+$\int_{\Sigma\cap\{x_i=y\}}\alpha\dd S_2=\phi(f(y))$, where
+$\alpha=\sqrt{1-\nu_i^2}$. In particular,
+\begin{equation}\label{eq:tr4ends}
+ J(r)\le F(r),\qquad J(s)\le F(s),\qquad
+ s-r=\int_\Sigma\nu_i\,dS\le A\sqrt{t}\le\sqrt t .
+\end{equation}
+Here $r<V<s$, since otherwise $f$ would be constant and $E$ a
+cylinder in this direction. Since $I_3(r)\ge r/V$ and $I_3(r)\le F(r)$,
+\[
+ t\le (1-q)(1-r/V),\qquad 0\le q\le 1-t.
+\]
+
+
+In fact $t\ge0.99$ is impossible. For $d=1-t\le0.01$ we have
+$F(r)\le d$, $F(s)\le d/V$ and $s\ge V$. For $0\le c\le0.032$,
+$J(x)\le c$ implies $\min(x,1-x)\le c^{3/2}/\sqrt{9p/2}$ by the
+small-volume branch. Consequently
+\[
+ d/2\le 1-\sqrt{1-d}\le r+1-s
+ \le \frac{1+V^{-3/2}}{\sqrt{9p/2}}d^{3/2}<d/2 .
+\]
+
+\subsection{An integrated flux inequality}
+For $1/2\le\lambda\le1$ put $D_\lambda=\sqrt{2-1/\lambda}$,
+$\ell_\lambda=2\sqrt{\lambda(1-\lambda)}$ and
+\[
+ G_\lambda(X)=
+ \begin{cases}
+ (1-\lambda X^2)/\sqrt{1-X^2},&0\le X<D_\lambda,\\
+ \ell_\lambda,&X\ge D_\lambda.
+ \end{cases}
+\]
+This is a nonincreasing minorant of the first expression on $[0,1)$.
+We use a variable-parameter form of the integrated flux estimate in
+\cite[Lemma~6.1]{OpenAI2026Torus}, where the parameter is fixed at
+$0.98$. The function $G_\lambda(X)$ is precisely
+$G(\sqrt{[1-X^2]_+},1-\lambda)$ from Section~\ref{sec:angle}.
+For clarity we give the section-level argument, which permits a
+volume-dependent multiplier. For every axis we have
+\begin{equation}\label{eq:tr4integrated}
+ 1-\lambda(1-t)\ge
+ \int_r^s G_\lambda\bigl(F(x)/J(x)\bigr)\,dx .
+\end{equation}
+Indeed, on a regular section of positive perimeter $P_y$, use
+the normalized area measure on its two-dimensional boundary.
+The mean of $\alpha$ is
+$m=\phi(f(y))/P_y$. For $C\in[0,1]$ the function
+\[
+ X\longmapsto X^{-1}-\lambda X-C\sqrt{1-X^2}/X
+\]
+is convex on $(0,1]$. After multiplication by $X^3$, its second
+derivative is $2-C(2-3X^2)/(1-X^2)^{3/2}\ge0$.
+Take $C=G_\lambda(m)$. Jensen's inequality gives a nonnegative
+integral of this function of $\alpha$. Since
+$m\le F(f(y))/J(f(y))$, replacing $C$ by
+$G_\lambda(F(f(y))/J(f(y)))$ preserves the conclusion.
+Integrating in $y$ and using coarea gives the desired estimate with
+left side $A[1-\lambda(1-t)]$. To detail the change of variables,
+$-Df$ is the pushforward of $\nu_i\,dS$. On $\{\alpha>0\}$ its
+density is the section integral of $\nu_i/\alpha$. On
+$\{\alpha=0\}$ the entire area is available to pay for the singular
+part, since $0\le G_\lambda\le1$ and $1-\lambda\alpha^2=1$ there.
+The monotone change of variables follows by composing $f$ with the
+primitive of the integrand in \eqref{eq:tr4integrated}, whose
+Lipschitz constant is at most one. This also handles empty sections.
+
+\paragraph{Affine refinement.}
+For any $Z\ge s$ and $b_0\ge0$ choose on each section the multiplier
+\[
+ \lambda(x)=\max\{1/2,\,1-b_0(Z-x)/F(x)\},\qquad r\le x\le s,
+\]
+with value $1/2$ at a zero of $F$. Since
+$\lambda(x)F(x)\ge F(x)-b_0(Z-x)$, the identical Jensen argument
+with this choice gives
+\begin{equation}\label{eq:tr4aff}
+ t+b_0(Z-V)\ge \int_r^s G_{\lambda(x)}(F(x)/J(x))\,dx .
+\end{equation}
+In fact, the integrated left side before estimating is
+$A-\int_0^1\lambda(f(y))\phi(f(y))\,dy$, bounded by
+$A[t+b_0(Z-V)]$. This refinement will be used to bound the upper trace volumes.
+
+
+\subsection{Perimeter slicing and chord estimates}
+The following BV slicing estimate is the Euclidean product case of
+the comparison used in \cite[Proposition~3.4]{BarchiesiCagnettiFusco2013}
+and \cite[Proposition~2.5]{Milman2026}. We include the measure
+argument because a weighted version will be needed.
+For a decreasing set of finite perimeter in a product of cubes,
+let $w(y)$ be its section volume and $p(y)$ the relative
+perimeter of a section perpendicular to a given axis.
+In the original cube let $n$ denote the normal component in that
+axis. The vector measure $(\sqrt{1-n^2},n)\,dS$ on the reduced
+boundary has total variation equal to the perimeter.
+Its projection onto the axis is $(p(y)\,dy,-Dw)$ by BV slicing
+and integration by parts. Total variation does not increase under
+projection. Thus the perimeter is at least
+\[
+ \int_0^1\sqrt{p(y)^2+|w'(y)|^2}\,dy+|D^s w|((0,1)).
+\]
+The same argument works when the second component is multiplied by
+a fixed nonnegative constant. For nondecreasing sets one may first
+reverse the coordinates.
+
+\paragraph{A chord inequality for the bottom trace.}
+We apply the scalar-product estimate from the chord criterion
+in \cite[Appendix~A]{YuContact}. Here we retain the endpoint
+values as geometric constraints instead of optimizing over them.
+Let $B_i$ be the bottom trace at $x_i=0$ of the decreasing set $E$.
+Suppose $0.47\le |B_i|\le0.64$. Write
+$u=|B_i|$, $P_B=\operatorname{Per}(B_i;(0,1)^3)$, and choose a
+direction $j$ with $\int\nu_j^2\,dS\ge P_B/3$ for its boundary
+measure. Let $l,m$ be the essential infimum and supremum of its
+section areas along $j$, and let $L$ be the chord of $J_2$ on
+$[l,m]$. Then $l\le u\le m$, and
+\begin{align}
+ m-l&=\int|\nu_j|\,dS\ge P_B/3\ge1/3,\qquad
+ L(u)\le\sqrt{2/3}\,P_B,\label{eq:tr4ch1}\\
+ P_B&\ge L(u)+\int_l^m\sqrt{1-(L(x)/J_2(x))^2}\,dx .
+ \label{eq:tr4ch2}
+\end{align}
+Indeed $P_B\ge J(u)=1$. For the chord bound integrate the square
+profile over the sections and apply Cauchy--Schwarz to
+$\int\sqrt{1-\nu_j^2}\,dS$. For \eqref{eq:tr4ch2}, if $w(y)$ is the
+section-area function, the perimeter slicing inequality bounds $P_B$
+from below by
+$\int_0^1\sqrt{J_2(w)^2+|w'|^2}\,dy+|D^s w|((0,1))$.
+Pair $(J_2(w),|w'|)$ with
+$(L(w)/J_2(w),\sqrt{1-(L(w)/J_2(w))^2})$ and use monotonicity,
+taking the vector $(1,0)$ at a zero of $J_2(w)$,
+with the same primitive argument as above. 
+
+\paragraph{Conventions for all trace checks.}
+For a box $q\in[q_-,q_+]$, $t\in[t_-,t_+]$, the pointwise upper
+bound $F_+$ takes $t=t_-$ and uses $q_-$ below $V$, $q_+$ above
+$V$. On an inner interval $[R,S]\subset[r,s]$, use the larger endpoint
+ratio $F_+/J$ on each mesh cell. This is an upper bound since
+$F_+$ is convex and $J$ is positive concave on that interval.
+Use the corresponding lower sum $C_\lambda$ for
+\eqref{eq:tr4integrated}. If $e=(R-r)+(s-S)$, then
+\[
+ e\le\sqrt{t_+}-(S-R),\qquad
+ \ell_\lambda e\le1-\lambda(1-t_+)-C_\lambda .
+\]
+A negative right side excludes the box. Otherwise any resulting
+upper bound $e_+$ gives $r\ge R-e_+$ and $s\le S+e_+$.
+For the affine refinement use that $G_\lambda(X)$ is nonincreasing
+in $\lambda$ and in $X$. The first assertion follows by taking the
+infimum of $(1-\lambda y^2)/\sqrt{1-y^2}$ over $0\le y\le X$, $y<1$.
+An upper bound on $\lambda(x)$ uses the right endpoint of each cell
+and the upper bound for $F$ there.
+
+For the plane estimate, suppose $u\in[U,H_0]$, $P_B\le P_0$,
+$l\in[a_0,a_1]$, $m\in[b_0,b_1]$.
+Restrict $u$ to $[U,H_0]\cap[a_0,b_1]$. Discard an empty intersection
+or $b_1-a_0<1/3$. The outer chord on $[a_0,b_1]$ bounds $L$ below,
+so its smaller value at the two ends of the allowed volume interval
+bounds $L(u)$ below. The chord on $[a_1,b_0]$, when nonempty,
+bounds $L$ above there. Using this inner chord in the integral over
+$[a_1,b_0]$ gives a lower bound for the integral in
+\eqref{eq:tr4ch2}. On each mesh cell use the smaller endpoint value
+of the integrand.
+
+The checks use scale $10^8$ unless otherwise indicated.
+Square roots are corrected by integer comparisons and cube roots
+can be computed by integer bisection. Upper ratios use a rounded-up
+numerator and a rounded-down denominator. Lower sums are rounded
+down. The programs subdivide any uncertified box or fail explicitly
+if their subdivision limit is reached.
+
+\section{Restrictions at the cylinder--slab transition}
+\label{sec:endpointtrace}
+We continue under the contradiction hypothesis of
+Proposition~\ref{prop:c}. We first force one moment to be large,
+then show that the corresponding upper trace vanishes.
+
+\begin{lemma}[Bounds for the largest moment]\label{lem:largest}
+If all four coordinates are active under these hypotheses, then
+\begin{equation}
+ q>0.33,\qquad T:=\max_i t_i>0.43 .
+ \label{eq:endpointtrace}
+\end{equation}
+\end{lemma}
+We already know $0<t_i\le1-q$ and $t_i<0.99$ for every $i$.
+
+\paragraph{Five bounds on the bottom trace.}
+The certificate \texttt{endpoint\_trace.cpp} first rules out
+$0\le q\le0.33$, $0.43\le t\le0.99$ by the integrated estimate.
+It remains to rule out $1/4\le T\le0.43$ for all $q\in[0,1/2]$.
+Choose an axis $i$ attaining $T$, and denote the perimeter of the bottom
+trace $B_i$ by $P_i$. For each row of the table the certificate yields
+$r_j\ge L$ for all $j$, and
+\[
+ (s_i,P_i)\in [0.47,H]\times[0,P_0]
+ \quad\text{for at least one pair }(H,P_0)\text{ in that row}.
+\]
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+range of $T$ & $L$ & pairs $(H,P_0)$ \\
+\hline
+$[0.25,0.30]$ & $0.030$ & $(0.585,1.059),\ (0.630,1.045)$ \\
+$[0.30,0.35]$ & $0.016$ & $(0.600,1.047),\ (0.630,1.034)$ \\
+$[0.35,0.39]$ & $0.008$ & $(0.630,1.032)$ \\
+$[0.39,0.41]$ & $0.005$ & $(0.640,1.024)$ \\
+$[0.41,0.43]$ & $0.002$ & $(0.640,1.018)$ \\
+\hline
+\end{tabular}
+\end{center}
+Each of the three upper face areas of $B_i$ is at least $L$ by
+monotonicity. We show the resulting three-dimensional conditions are
+inconsistent using a strengthened chord bound.
+
+\paragraph{A scaled chord bound.}
+Use the axis with largest normal moment on $B_i$, as for
+\eqref{eq:tr4ch1}. Denote its normal component in absolute value
+by $y$, the section endpoints by $l,m$ with $l\ge L$, and the
+chord by $C$. Set
+\[
+ D=\int_l^m\sqrt{1-(C(z)/J_2(z))^2}\,dz.
+\]
+For $0\le w\le1$,
+$\sqrt{1-y^2+w^2y^2}\le1-(1-w^2)y^2/2$.
+Integrating and applying the same slicing proof as for
+\eqref{eq:tr4ch2} with the normal component multiplied by $w$ gives
+\[
+ C(s_i)+wD\le (1-(1-w^2)/6)P_i\le (1-(1-w^2)/6)P_0.
+\]
+Taking $w=\min(1,3D/P_0)$ yields the necessary inequality
+\begin{equation}
+ C(s_i)+D-P_0+\frac{(P_0-3D)_+^2}{6P_0}\le0 .
+ \label{eq:endpointplane}
+\end{equation}
+The expression on the left is nondecreasing in $D$. The certificate
+contradicts \eqref{eq:tr4ch1} or \eqref{eq:endpointplane} on every
+listed rectangle, proving \eqref{eq:endpointtrace}.
+
+\paragraph{Verification details.}
+The code uses the integer scaling, mesh and lower sums from
+Section~\ref{sec:trace4}. It bounds $1/\pi$ below by $0.31830988$ and
+$\pi$ above by $3.14159266$ when forming the upper bound on
+$F(z)=1-t+q(\pi z-1)$. In test 0 the parameter box is the first one
+specified above. For each row $T\in[T_0,T_1]$, tests 1 and 2 cover,
+respectively, the boxes
+$[0,1/2]\times[0,T_1]$ and $[0,1/2]\times[T_0,T_1]$ in $(q,t)$.
+All tests discard boxes with $q+t>1$ throughout.
+Test 1 may first use $r\ge V-\sqrt t$.
+To find the inner endpoints $R,S$, bisection starts from
+$0.31831$ on the mesh $10^{-5}$. When used, the selected endpoints
+are checked to satisfy $J>F_+$. They lie in $[r,s]$ by concavity
+of the actual profile $I_3$, because $I_3(V)>F(V)$ and
+$I_3(r)\le F(r)$, $I_3(s)\le F(s)$.
+
+The constant multiplier tests give the bound
+$(R-r)+(s-S)\le e_+$ as before. Test 2 uses this directly, with
+$P_i\le F_+(S+e_+)$ in the direction $t=T$.
+Test 1 seeks $r\ge L$. In addition to the direct estimates, when
+$L<R$ it may assume $r<L$ and use the sharper upper bound
+\[
+ s\le Z:=S+e_+-(R-L).
+\]
+If $Z<S$ the box is excluded. Otherwise apply \eqref{eq:tr4aff}
+with this $Z$, retaining the integral on $[L,R]$ as well as $[R,S]$.
+The contribution of $[L,R]$ is at least
+$(R-L)G_{\lambda_*}(1)$, where
+\[
+ \lambda_*=\max\{1/2,1-b_0(Z-R)/F_+(R)\}.
+\]
+Indeed $\lambda_*$ bounds the variable multiplier from above there,
+and $G_\lambda(1)$ is the minimum of $G_\lambda$.
+This extra contribution is included in the lower sum.
+
+Test 3 checks the planar inequalities using the interval
+$[L,H]\times[0.47,1]$ for $(l,m)$ and the same inner and outer
+chords as in Section~\ref{sec:trace4}. It uses the scaled
+bound \eqref{eq:endpointplane} in place of \eqref{eq:tr4ch2}.
+Running all tests in order visits $89878$ boxes including subdivisions.
+
+
+\subsection{A large normal moment at the last transition}
+\label{sec:lastcut}
+
+Suppose the ratio of the isoperimetric profile to the proposed
+profile on $[4\pi/81,1/\pi]$ is minimal at $V=1/\pi$.
+Let $P=\lambda\le1$ and $q=HV/P$. In the notation of
+Section~\ref{sec:middletraces}, we prove
+\begin{equation}\label{eq:lastcut}
+ 0.33\le q\le1/2,\quad \gamma\ge0.427
+ \quad\Longrightarrow\quad d=1-q-\gamma=0.
+\end{equation}
+The endpoint flux shows again that $d\ge0$, with zero upper trace
+when $d=0$. Suppose $d>0$. All the coarea and weighted height
+arguments in Section~\ref{sec:middletraces} apply with
+\[
+ A=1,\quad \tau=1/\pi,\qquad
+ B(x)=\min\{(9/(2\pi))^{1/3}x^{2/3},\sqrt{x},1\}
+ \quad(0\le x\le1.28^3).
+\]
+In \eqref{eq:cuspD} we only integrate up to $1.28^3$,
+retaining a valid lower bound even if the positive interval extends
+beyond that point.
+
+For $d\ge0.03$ use
+\[
+ U=1.24d,\quad M=\min(2.06,(0.99-d)/q),\quad
+ \theta=0.65,\qquad
+ k=\frac{\gamma\tau}{dD}\int_0^U(1-R(x))\,dx .
+\]
+The same definitions of $L$, $G$ and $E=L/(1-U/M)$ are used.
+Since $U<0.302$, we have $V(1-y)\ge V(1-U)>4\pi/81$.
+The part below the cut has volume $V(1-y)$ and perimeter
+$P-Z$. The minimum ratio assumption gives
+$P-Z\ge P\sqrt{1-y}$. Hence, by the upper bound on $C-Z$
+in \eqref{eq:cuspstretch},
+\[
+ \ell-\frac{1-\sqrt{1-y}-qy}{d}\le k .
+\]
+For fixed $\ell$ the left side is nonincreasing in $y$.
+Use $y\le\min(U\ell,M(\ell-L))$. For $L\le\ell\le E$ the
+resulting expression is concave in $\ell$ and hence minimized at
+one endpoint. For $E\le\ell\le1$ it increases, since its derivative
+is at least $1-1.24(1/(2\sqrt{1-U})-q)>0$.
+Thus it suffices to check
+\[
+ \min\left(L,E-\frac{1-\sqrt{1-UE}-qUE}{d}\right)>k.
+\]
+The script \texttt{check\_last.py} checks this, along with
+\eqref{eq:cuspcond}, $R>0$ on $[U,M]$, $\theta G\le D$,
+$M>1$ and $L>0$, or alternatively $D>\gamma$.
+It covers $0.33\le q\le0.5$, $0.03\le d\le0.243$,
+$q+d\le0.573$. The integer bounds of Section~\ref{sec:middletraces}
+apply verbatim, using $1.127$ for the lower cubic coefficient
+and $0.3183098<1/\pi<0.3183100$.
+The last expression uses the lower bound on $E$ in the increasing
+function, then the upper $U$, lower $q$ and lower $d$ in the loss.
+The run visits $11495$ boxes and accepts $891$ by the mass test
+and $4548$ by the cut comparison.
+
+For $d\le0.03$, put $\delta=\lambda d$,
+$U=1.3\delta$ and $M=1.89$. Use the speed estimate
+\eqref{eq:first:speed} and the actual normalized flux
+$\delta+\lambda qx\le\delta+x/2$. As in
+Section~\ref{sec:branch-three},
+\begin{align*}
+ \ell &\ge1-1/M-\frac{\tau}{3.33}\int_U^M
+             \frac{1-x/M}{B(x)-\delta-x/2}\,dx,\\
+ \frac{C-Z}{Pd}&\le\tau\int_0^{1.3}
+ \left(1-\sqrt{\left[1-\left(\frac{0.311(1+t/2)}
+ {1.127t^{2/3}}\right)^2\right]_+}\right)dt <0.113.
+\end{align*}
+The second line uses $x=\delta t$ and $\delta^{1/3}<0.311$.
+The first denominator is positive on the stated interval, so
+the cut and the level $VM$ are crossed.
+The height bound exceeds $0.115$ for $\delta\le0.001$ and
+$0.138$ for $0.001\le\delta\le0.03$. The stretch inequality
+\eqref{eq:cuspstretch}, $y\le1.3\delta\ell$ and $\gamma\le0.67$
+would give
+\[
+ (1-1.3\delta)\ell-0.67(1.3)^2\delta\ell^2/2\le0.113,
+\]
+impossible in either range.
+
+The function \texttt{small()} checks the elementary integral
+bounds with mesh $10^{-4}$. For the first use $x=z^3$, bound
+$B(z^3)/z^2$ below by
+$\min(1.127,z^{-1/2},z^{-2})$ at the right endpoint and
+$\delta/z^2$ above by the smaller of the upper estimates on
+$\delta/z^2$ and $z/1.3$. Subdivide $\delta$ in steps
+$10^{-5},10^{-4},10^{-3}$ up to $0.0001,0.001,0.03$ respectively.
+For the second use a left sum on the decreasing integrand.
+
+
+\paragraph{The unique missing face.}
+By \eqref{eq:endpointtrace} choose $i$ with $t_i=T>0.43$.
+Equation~\eqref{eq:lastcut} gives $t_i=1-q$ and $r_i=0$.
+The other moments are positive and sum to $q\le1/2$.
+If any were at least $0.427$, it too would equal $1-q\ge1/2$,
+which is impossible. A second vanishing trace would likewise
+force its moment to be $1-q$ by the face flux identity.
+Hence exactly one upper trace vanishes. We bound projections of
+the three positive traces before estimating sections in direction $i$.
+
+
+\subsection{Projections of the three positive upper traces}
+\label{sec:projfinal}
+
+\begin{lemma}[Projection bounds]\label{lem:projection}
+At $V=1/\pi$ let a decreasing minimizer have perimeter $P\le1$,
+$q=HV/P\in[0.45,1/2]$, and a single direction $i$ with vanishing
+upper trace, whose normal moment is $1-q$. Assume the other three
+normal moments are at most $0.427$. Write $\Omega$ for the bottom
+trace normal to $i$. The maximum section area $M$ of the complement
+of $\Omega$ along any of its three axes satisfies
+\[
+\begin{array}{c|ccccc}
+ q &[0.45,0.464]&[0.464,0.472]&[0.472,0.48]&[0.48,0.485]&[0.485,0.492]\\ \hline
+ M\le &0.99&0.95&0.93&0.91&0.89
+\end{array}
+\]
+and $q\ge0.492$ is impossible.
+\end{lemma}
+
+\paragraph{An upper trace projected along the missing axis.}
+Fix $j\ne i$. Write $t=P^{-1}\int_\Sigma\nu_j^2\,dA$ and
+$F(x)=1-q-t+\pi qx$. Let $r,s$ denote the upper and lower
+trace volumes in this direction. The upper trace $A_j$ has
+perimeter at most $F(r)$ by the flux identity. Its section areas in
+direction $i$ range from zero to some $m>0$. Moreover
+$m\le1-M$ for the choice of axis $j$ in the statement.
+Indeed, by monotonicity, the sections of $A_j$ in direction $i$
+are contained up to null sets in the upper $j$-trace of $\Omega$.
+This is the inequality
+$\sup_{x_i}\inf_{x_j}\mathbf1_E\le\inf_{x_j}\sup_{x_i}\mathbf1_E$
+for the monotone representative, with endpoints understood as
+one-sided limits. The vanishing lower endpoint follows from the vanishing upper
+$i$-trace of the original region.
+
+Suppose $m\le m_0\le0.11$. Apply the chord slicing bound to $A_j$
+in direction $i$. Since the square profile on $[0,m]$ is
+$\sqrt{\pi z}$, the chord has slope $\sqrt{\pi/m}$, giving
+\[
+ 1-q-t+\pi qr\ge r\sqrt{\pi/m}
+ +\int_0^m\sqrt{1-z/m}\,dz=r\sqrt{\pi/m}+2m/3 .
+\]
+The right side decreases for $0<m\le m_0$ if
+$r\ge 4m_0/(3\sqrt{\pi/m_0})$. Thus a sufficient condition
+for $m\ge m_0$ is
+\begin{equation}\label{eq:projgoal}
+ r\ge L:=\max\left\{\frac{4m_0}{3\sqrt{\pi/m_0}},
+   \frac{1-q-t-2m_0/3}{\sqrt{\pi/m_0}-\pi q}\right\}.
+\end{equation}
+Indeed the decrease is strict on the open interval, so $m<m_0$
+would contradict the preceding inequality.
+
+\paragraph{An affine multiplier with the endpoint left free.}
+Write $J(x)=I_3(x)$ and
+\[
+ \mathcal G(X,a)=\inf_{\sqrt{[1-X^2]_+}\le y\le1,\ y>0}
+       \{y+a(1/y-y)\}.
+\]
+It is nonincreasing in $X$, nondecreasing and concave in $a\ge0$,
+and is identically one when $a\ge1/2$. For $0\le a\le1/2$,
+$\mathcal G(X,a)\ge\mathcal G(1,a)=2\sqrt{a(1-a)}$.
+The estimate \eqref{eq:angle}, in absolute volumes, gives for $b\ge0$
+\[
+ t+b(s-V)\ge\int_r^s
+ \mathcal G\left(\frac{F(x)}{J(x)},\frac{b(s-x)}{F(x)}\right)dx .
+\]
+Indeed the same coarea argument applies with affine weight $b(s-x)$
+and flux $P F(x)$ since $P\le1$. Here $F(x)>0$.
+
+Choose $R<S$ satisfying $J>F$ at both endpoints.
+Then $[R,S]\subset[r,s]$ by concavity and the two trace conditions.
+Projection gives $s-r\le\sqrt t$, so $0\le d=s-S\le D$ with
+$D=\sqrt t-(S-R)$, or any larger upper bound.
+The case $D<0$ is already excluded.
+When proving \eqref{eq:projgoal} assume $r<L$ and set
+$\delta=(R-L)_+$. For an unconditional exclusion set $\delta=0$.
+Define
+\begin{align*}
+ A(d)={}&\int_R^S\mathcal G\left(\frac{F(x)}{J(x)},
+                     \frac{b(S+d-x)}{F(x)}\right)dx-t-b(S+d-V)\\
+ &\quad+\delta\mathcal G\left(1,\frac{b(S-R)}{F(R)}\right).
+\end{align*}
+The last term is a lower bound for the integral over $[r,R]$.
+For $D>0$ put
+\[
+ a_* = \min\{1/2,bD/F(S+D)\},\qquad
+ C=\tfrac23D\mathcal G(1,a_*).
+\]
+On $[S,S+d]$ the clipped second argument is at least
+$a_*(S+d-x)/D$. Hence the remaining integral is at least
+$C(d/D)^{3/2}$ by integrating
+$2\sqrt{a_*(1-a_*)}\sqrt{(S+d-x)/D}$.
+The concavity of $A(d)$ implies, with $u=d/D$,
+\[
+ 0\ge (1-u)A(0)+uA(D)+C u^{3/2}.
+\]
+For $D=0$ or $b=0$ use only $A(0)\le0$.
+If lower bounds $l,e,c$ for $A(0),A(D),C$ have $l>0$ and
+$e>0$, the displayed inequality is impossible. For $l>0\ge e$,
+put $v=l-e$. When $2v\ge3c$, the minimum with these lower bounds
+is $e+c$. Otherwise its positivity is equivalent to
+$27lc^2>4v^3$.
+
+\paragraph{Finite checks.}
+The script \texttt{projection.cpp} verifies the following table.
+All entries except the last column are in units of $10^{-3}$.
+In each row with a forbidden interval, the unconditional exclusion
+applies for $a\le t\le b_1$. Since the three moments sum to $q$
+and $427+2a$ is less than the lower endpoint for $q$, at least
+two moments exceed $b_1$. Each is thus bounded by the upper
+endpoint for $q$ minus $b_1$. In the last row two such moments
+already exceed $q$. In every other row the script verifies
+\eqref{eq:projgoal} for $0\le t\le T$.
+\[
+\begin{array}{c|c|r|r|r}
+ q&[a,b_1]&T&m_0&\text{cumulative nodes}\\ \hline
+ {}[450,464]&--&427&10&317\\
+ {}[464,472]&[17,138]&334&50&923\\
+ {}[472,474]&[11,166]&308&70&1635\\
+ {}[474,476]&[11,171]&305&70&2045\\
+ {}[476,480]&[9,179]&301&70&2625\\
+ {}[480,482]&[6,196]&286&90&3647\\
+ {}[482,485]&[5,203]&282&90&4191\\
+ {}[485,489]&[4,219]&270&110&5035\\
+ {}[489,492]&[4,231]&261&110&5387\\
+ {}[492,500]&[10,251]&--&--&6118
+\end{array}
+\]
+
+For completeness the code uses scale $10^8$ and
+$3.14159265<\pi<3.14159266$. On each parameter box use the
+lower $q,t$ in the numerator of \eqref{eq:projgoal}, the upper
+$q$ in its denominator, and round $L$ up. The test
+$r\ge V-\sqrt t$ sometimes suffices. Otherwise find $R,S$ by
+bisection on the mesh $10^{-6}$, using the lower profile with
+$\pi$ decreased and checking strict positivity of $J-F$.
+Use the lower $t$ and the larger of the two endpoint choices of
+$q$ with $\pi$ increased for upper bounds on $F$. Round the
+projection slack $D$ up and use $r\ge R-D$ when sufficient.
+To bound the integrals from below, subdivide $[R,S]$ into
+$120$ to $60000$ cells, or fewer on short intervals. On each cell
+the maximum of $F/J$ occurs at an endpoint and the second argument
+is minimized at the right endpoint. Round the first argument up
+and the second down, clipping the latter at $1/2$. For
+$(1-a)X^2<1-2a$ evaluate
+$\mathcal G=(1-(1-a)X^2)/\sqrt{1-X^2}$ with the numerator
+rounded down and denominator up. Otherwise use $2\sqrt{a(1-a)}$
+rounded down. Use $0.31830988$ for the lower bound on $V$ in
+the subtracted term. All root guesses are corrected by integer
+comparisons. Unresolved boxes are bisected on the longer side.
+The program uses signed 128-bit intermediates for the larger
+products and should be run without arguments.
+
+\section{Perimeter improvement for nested sections}\label{sec:pairs}
+The next estimates concern arbitrary monotone subsets of $Q_3$. The two sets play different roles. We know an upper bound on the perimeter of the larger set from the face flux. We need a lower bound on the perimeter of the smaller set in the integral \eqref{eq:endgame} below.
+These sets will be the bottom trace and an intermediate section of the four-dimensional minimizer. On the range of interest, $I_3(x)=1$.
+The goal is to force an improvement over one by using containment.
+
+\subsection{A quantitative estimate for nearly minimal sections}
+\label{sec:tracecontrol}
+
+\begin{lemma}[Endpoints of a nearly minimizing section]\label{lem:control}
+Suppose $Y$ is a coordinatewise decreasing subset of the unit
+three-cube of volume $u=1-x$, where $1/2\le x\le0.675$,
+with relative perimeter $P_Y\le1+g$ and
+$0\le g\le\min(0.04,0.97(0.675-x))$.
+Choose any axis $j$ for which
+$\int\nu_j^2\,dS\ge P_Y/3$.
+Write $l,m$ for the essential infimum and supremum of the
+section areas in that direction. Then
+\begin{equation}\label{eq:tracectl}
+ 3.5l+1-m\le C g^2,\qquad
+ (C,g_{\max})=(7,0.030),\ (8,0.035),\ (9,0.040)
+\end{equation}
+whenever $g\le g_{\max}$ in the indicated pair.
+For increasing sets the same result holds after reflecting all axes.
+\end{lemma}
+
+Indeed $P_Y\ge I_3(u)=1$ and $m-l=\int |\nu_j|\,dS\ge P_Y/3\ge1/3$.
+For the square profile lower bound $J$ and its chord $L$ on
+$[l,m]$, use the notation
+\[
+ J(t)=\min(1,\sqrt{3.1415926\min(t,1-t)}),\qquad
+ D=\int_l^m\sqrt{1-(L(t)/J(t))^2}\,dt.
+\]
+For $0\le h\le1$ we claim
+\[
+ (5+h^2)P_Y/6\ge L(u)+hD .
+\]
+In fact $1-(1-h^2)\nu_j^2/2\ge
+\sqrt{1-\nu_j^2+h^2\nu_j^2}$ by squaring.
+Integrating over the reduced boundary gives the left bound.
+The weighted slicing inequality for the right side is obtained
+by projecting $(\sqrt{1-\nu_j^2},h\nu_j)dS$ onto the $j$th
+coordinate and taking total variation. For the section-area
+function $f$ this gives
+$\int\sqrt{J(f)^2+h^2|f'|^2}+h|D^sf|$ as a lower bound.
+Pair the two entries $J(f),h|f'|$ with
+$L(f)/J(f),\sqrt{1-(L(f)/J(f))^2}$, using $(1,0)$ at a zero
+of $J$. Composing $f$ with the $1$-Lipschitz primitive of the
+second entry handles the singular derivative and yields the claim.
+Choosing $h=\min(3D,1)$ and using $(5+h^2)g/6\le g$, we get
+\begin{equation}\label{eq:tracetestnew}
+ L(u)-1-g+D+(1-3D)_+^2/6\le0 .
+\end{equation}
+
+Write $c=1-m$. If $\max(l,c)\le10^{-5}$,
+let $X=J(l)$ and $Z=J(c)$.
+Then $L(u)\ge0.88\sqrt l+0.57\sqrt c$.
+Using $J(t)^2\ge2\min(t,1-t)$ and
+$L(t)\le ((1-t)X+tZ)/(1-l-c)$ gives
+\[
+ 1-D\le l+c+
+ \frac{X^2(\log(1/l)+1/8)+Z^2(\log(1/c)+1/8)}
+ {(1-l-c)^2}\le0.13(\sqrt l+\sqrt c).
+\]
+The first inequality uses $1-\sqrt{1-w^2}\le w^2$
+and the second follows by monotonicity of
+$\sqrt t\log(1/t)$ on this range. Zero terms are interpreted by limits.
+Failure of any desired bound would imply
+$g\le\sqrt{(3.5l+c)/7}\le0.708\sqrt l+0.378\sqrt c$,
+contradicting \eqref{eq:tracetestnew}.
+
+For the other parameters the program \texttt{trace\_control.py}
+uses bisection with scale $3\cdot10^{12}$. On a box
+$[a,b]\times[d,e]$ for $(l,c)$, discard $a+d>2/3$
+and intersect each upper bound with the necessary constraint
+$l+c\le2/3$. In a counterexample $g$ is at most
+\[
+ G=\max_{(C,g_{\max})}
+      \min\{g_{\max},\sqrt{(3.5b+e)/C}\}.
+\]
+By concavity the outer chord on $[a,1-d]$ bounds $L(u)$ below.
+Subtract $g$ and minimize this affine function over
+$0\le g\le G$, $0.325+g/0.97\le u\le1/2$
+by evaluating at the vertices. The code rounds $G$ up.
+The absolute slope of the chord is at most three, and both
+interpolation weights have absolute value at most three
+even at vertex arguments outside the chord interval.
+Thus the subtractions of three and six last-place units
+cover the rounded argument and endpoint values, respectively.
+
+The inner chord on $[b,1-e]$, if nonempty, gives a lower bound on $D$
+by integrating only over this inner interval, with that chord in
+place of $L$. On each mesh interval let $j_0,j_1$ denote the
+endpoint values of $J$ and $s_0,s_1$ lower bounds on the
+corresponding integrand values. A lower bound on the interval
+average is
+\[
+ \min(s_0,s_1)+
+ \frac{|s_0-s_1|\min(j_0,j_1)}{2\max(j_0,j_1)}.
+\]
+Indeed, replace $J$ in the denominator by its linear interpolant.
+The resulting ratio is a weighted mean of its endpoint values,
+with weights proportional to the usual interpolation weights
+times $j_0,j_1$. Concavity of $w\mapsto\sqrt{1-w^2}$ gives the
+bound upon integration. At a zero endpoint use zero for the
+corresponding integrand bound. All divisions for lower estimates
+are rounded down. The function $D+(1-3D)_+^2/6$ is nondecreasing.
+The program verifies strict positivity in \eqref{eq:tracetestnew}
+on all retained boxes, proving \eqref{eq:tracectl}.
+
+
+\subsection{A coupled calibration for nested three-dimensional sections}
+\label{sec:nested3}
+
+Let $H\subset B\subset(0,1)^3$ be decreasing sets of finite relative
+perimeter. Write $x=|H|$, $D=B^c$ and $Y=H^c$, so that $D\subset Y$.
+Use $U\le|D|$, $P(D)\le p_D$, and $1/2\le x\le0.675$.
+In this subsection $H$ denotes a section, independently of the earlier curvature notation.
+One may reflect all three coordinates to make $D$ and $Y$ decreasing.
+Assume the largest section area of $D$ in every direction is at most
+$M_{\max}$, with the default value $M_{\max}=1$. In what follows
+$J_2(z)=\min(1,\sqrt{3.1415926\min(z,1-z)})$.
+
+\paragraph{The endpoint input.}
+Fix $0<g\le\min(0.04,0.97(0.675-x))$. Suppose $P(H)<1+g$.
+Choose a direction $j$ on the reduced boundary of $Y$ with
+$\int\nu_j^2\,dS\ge P(Y)/3$. Let $[l,m]$ and $[d,M]$ be the ranges
+between the essential extreme section areas of $Y$ and $D$,
+respectively, in this direction. Then $d\le l$, and the endpoint
+estimate \eqref{eq:tracectl} gives
+\begin{equation}\label{eq:nestedend}
+ 3.5l+1-m\le C(g)g^2.
+\end{equation}
+Here $C(g)$ equals $7$ for $g\le0.03$, $8$ for
+$0.03<g\le0.035$, and $9$ for $0.035<g\le0.04$.
+We explain how to use this estimate to rule out $P(H)<1+g$.
+
+\paragraph{Two tests.}
+For $0<\theta\le5/2$ and $b,k\ge0$ define
+\[
+ a_Y(v)=\min\{kv,b(1-v)\},\quad
+ a_D(u)=\max\{ku,((1+\theta)ku+b u-b)/\theta\}.
+\]
+Take $0\le a_Y\le J_2$ on $[0,1]$ and $0\le a_D\le J_2$ on
+$[0,M]$. For all $0\le u\le v\le1$,
+\begin{equation}\label{eq:nestedpoint}
+ a_Y(v)+\theta a_D(u)\ge -bv+((1+\theta)k+b)u.
+\end{equation}
+There is a simple way to derive the second test from the first.
+Fix $u$ and require \eqref{eq:nestedpoint} for every $v\in[u,1]$.
+The smallest possible value of $\theta a_D(u)$ is
+\[
+ ((1+\theta)k+b)u-\min_{v\in[u,1]}\{bv+a_Y(v)\}
+ =((1+\theta)k+b)u-\min\{(k+b)u,b\}.
+\]
+The equality follows since $bv+a_Y(v)=\min\{(k+b)v,b\}$ is
+nondecreasing. This gives the stated maximum of two affine functions.
+For this fixed $a_Y$, minimizing $a_D$ subject to \eqref{eq:nestedpoint}
+maximizes the vertical component of the corresponding test vector.
+
+For an admissible test $a$ on $[0,z]$ write
+\[
+ W(a,z)=\int_0^z\sqrt{1-(a(y)/J_2(y))^2}\,dy.
+\]
+If the section areas $w$ of a decreasing set $E$ range from
+$\alpha$ to $\omega$, the same BV slicing and scalar product
+argument as for a chord gives
+\[
+ P(E)\ge \int_0^1 a(w(t))\,dt+W(a,\omega)-W(a,\alpha).
+\]
+Indeed the horizontal component of the unit test vector is
+$a(w)/J_2(w)$ and its nonnegative vertical component gives the
+integrand of $W$. Values where $J_2(w)=0$ can use the vector
+$(1,0)$. The primitive of this vertical component is $1$-Lipschitz,
+so jumps and the singular continuous part cause no loss.
+Apply this bound twice. The common direction gives ordered section
+areas $u(t)\le v(t)$ for $D\subset Y$. Using
+\eqref{eq:nestedpoint} and $P(Y)=P(H)$ gives
+\begin{align*}
+ P(H)&\ge -b(1-x)+((1+\theta)k+b)U-\theta p_D\\
+ &\hspace{12mm}{}+W(a_Y,1)+\theta W(a_D,M)-(1-m)-l-\theta d .
+\end{align*}
+The omitted terms are bounded above by $(1-m)+(1+\theta)l\le C(g)g^2$
+by \eqref{eq:nestedend}. Rearranging the inequality gives the following criterion.
+
+\begin{lemma}[Coupled perimeter test]\label{lem:coupled}
+With the notation and hypotheses on $H\subset B$ above, fix
+$0<g\le\min(0.04,0.97(0.675-x))$. We have $P(H)\ge1+g$ if, for
+each possible $M\in[U,M_{\max}]$, some admissible choice satisfies
+\begin{equation}\label{eq:nestedgain}
+ -b(1-x)+((1+\theta)k+b)U-\theta p_D
+ +W(a_Y,1)+\theta W(a_D,M)\ge 1+g+C(g)g^2 .
+\end{equation}
+\end{lemma}
+
+\paragraph{Numerical evaluation of the coupled test.} The implementation is in \texttt{gains.hpp}.
+The function \texttt{nested::gain} uses scale $10^7$. It takes
+lower bounds for $U,x$ and upper bounds for $p_D,M_{\max}$.
+Its output must additionally be capped by $0.97(0.675-x)$, using
+an upper bound on $x$ for this cap. The routine uses the trivial
+gain zero outside its specified range. For the nontrivial case
+$U\ge1/5$, cover $[1/5,1]$ in the $M$ variable by groups with endpoints
+\[
+ 0.2,0.3,0.4,0.45,0.50,0.52,\ldots,0.80,0.81,\ldots,1 .
+\]
+Only groups meeting $[U,M_{\max}]$ are needed. A common endpoint
+can be assigned to the group on the left.
+In each group try $b=0,0.1,\ldots,1.4$ and
+$\theta\in\{1/4,1/2,3/4,1,3/2,2,5/2\}$, retaining pairs with
+$b(1-z)\le J_2(z)$ at its left endpoint $z$.
+Split the group into intervals $[a,h]$ of length $5\cdot10^{-5}$.
+On each take $k$ rounded down from
+\[
+ \min\left\{\frac{J_2(h)}{h},
+ \frac{\theta J_2(h)+b(1-h)}{(1+\theta)h}\right\},
+\]
+using a rounded-down value of $J_2(h)$. The inequalities
+$kh\le J_2(h)$ and $b(1-h)\le J_2(h)$ guarantee admissibility
+of $a_Y$ on $[0,h]$ and $[h,1]$ by concavity.
+Both affine pieces of $a_D$ are below $J_2$ at $0$ and $h$,
+and hence on $[0,h]$.
+
+The two integrals in \eqref{eq:nestedgain} use the full interval
+for $Y$ and only $[0,a]$ for $D$. Both tests have their breakpoint
+at $R=b/(b+k)$, taken as zero when $b=k=0$. The program omits an
+interval of width at most $10^{-7}$ around this point, and integrates
+each affine piece separately, using the symmetry of $J_2$ for
+$b(1-v)$. The code may discard an entire choice of $b,\theta$
+when a breakpoint check fails. For each affine piece the integral
+uses a quadratic mesh of 192 intervals. If the adjacent values of
+$J_2$ are $j_0,j_1$ and lower bounds on the corresponding values of
+the square root are $y_0,y_1$, its mean on the interval is at least
+\[
+ \min(y_0,y_1)+
+ \frac{|y_0-y_1|\min(j_0,j_1)}{2\max(j_0,j_1)} .
+\]
+Indeed, with interpolation parameter $t$ the chord denominator
+bounds $J_2$ from below. The ratio with that denominator is the
+weighted mean of the endpoint ratios with weights proportional to
+$(1-t)j_0,tj_1$. Use concavity and monotonic decrease of
+$\sqrt{1-r^2}$ on $[0,1]$. The weight of the larger $y_i$ is at
+least $\min(j_0,j_1)/\max(j_0,j_1)$ times the corresponding
+unweighted interpolation coefficient. If a denominator is zero,
+the second term is discarded and the nonzero endpoint ratio
+bounds the whole interval. The square root at zero is taken by
+continuity. Integer square roots use a starting guess corrected
+by integer comparisons.
+
+For each pair $b,\theta$ the resulting lower bounds are affine
+functions of $U$. Their minimum over the subintervals of a group
+is evaluated by storing the lower envelope of lines sorted in
+decreasing slope order. A middle line is discarded only when its
+intersection with the preceding line is at or after its intersection
+with the following one. These tests use integer cross products.
+After taking the best lower bound over the retained pairs in each
+group, take the minimum over groups. Integer bisection then returns
+a gain at most $0.04$ satisfying \eqref{eq:nestedgain}, or zero
+if no positive gain is certified.
+
+\section{Closing the last transition}\label{sec:finish}
+We return to the contradiction hypothesis of Proposition~\ref{prop:c},
+with $V=c=1/\pi$ and $P=I_4(c)\le1$.
+We have obtained $0.33<q<0.492$ and an axis $i$ with
+$t_i=1-q$, $r_i=0$. Write $s=s_i$ and $B$ for the bottom trace
+in that direction. Its volume is $s$ and its relative perimeter is
+at most $P\pi q s\le\pi q s$. Every section of volume $x$ along this
+axis is contained in $B$ up to a null set. Thus on
+$[1/2,0.675]$ we can apply Section~\ref{sec:nested3}, with
+$D=B^c$, $|D|=1-s$, $p_D=\pi q s$ and $M_{\max}$ supplied by
+Section~\ref{sec:projfinal} when $q\ge0.45$. For smaller $q$ use $M_{\max}=1$.
+
+Write $J_-(x)$ for the three-dimensional profile with $\pi$
+replaced by $3.1415926$ in both nonconstant terms.
+Let $K$ be any lower bound for the perimeters of the sections at
+their actual volumes, using $J_-$ everywhere and improving it to
+$1+g$ wherever the nested estimate applies. In particular the
+unimproved value $J_-=1$ holds on $[1/2,0.675]$.
+Since the normalized flux is $\pi q x$, the proof of
+\eqref{eq:tr4integrated} gives, for $0\le a_0\le1/2$,
+\begin{equation}\label{eq:endgame}
+ 1-(1-a_0)q\ \ge\
+ \int_0^s G_{1-a_0}\left(\frac{\pi q x}{K(x)}\right)dx .
+\end{equation}
+We use lower bounds constant on small intervals for the improvement
+$g$ except for the cap depending on $x$. The coarea argument only
+requires the stated lower bound at almost every section. At a
+single endpoint the integrand can be defined by a one-sided limit.
+
+\subsection{The final integer check}
+The program \texttt{last\_flux.cpp} contradicts \eqref{eq:endgame}
+for every $(q,s)$. Here are the details. On a box $q\in[q_0,q_1]$
+use $H_+$ equal to $3.1415927q_1$ rounded up at scale $10^7$.
+Bisection finds $s_0>1/2$ satisfying
+$J_-(s_0)>H_+s_0$. Only this strict inequality is needed.
+It implies $s>s_0$ by the endpoint bound, concavity of the
+three-dimensional profile and $s\ge c$. For $s\in[L,R]$
+with $L\ge s_0$ use $U=1-R$, $p_D=H_+R$ rounded up,
+and the bound $M_{\max}$ for $q_0$.
+
+The program uses the following values of $a_0$.
+\[
+ 0,\ 0.002,\ 0.005,\ 0.009,\ 0.014,\ 0.021,\ 0.030,\ 0.041,\ 0.056,\ 0.075,\ 0.010 .
+\]
+For each choice the program first computes a lower sum without gains
+up to $s_0$, subtracting $1-(1-a_0)q_0$.
+The rest of the integral is bounded below by
+$2\sqrt{a_0(1-a_0)}(s-s_0)$. This either excludes the box in $q$ or
+gives an upper bound for $s$, initially at most one.
+
+For any remaining interval $[L,R]$, recompute the portion from $1/2$
+to $\min(L,0.675)$ using the nested estimate. Keep the unimproved
+lower sums on $[0,1/2]$ and, if $s_0>0.675$, on $[0.675,s_0]$.
+Add the constant lower bound $2\sqrt{a_0(1-a_0)}$ times
+$L-\max(s_0,\min(L,0.675))$. This accounts for each interval once.
+The maximum of the resulting lower sums minus the upper bound for
+the left side of \eqref{eq:endgame} must be strictly positive.
+
+The integration mesh has step $0.00005$, reduced to $0.000025$ for
+$q$-boxes of width at most $0.00005$, shortening the final cell if
+needed. Without an improvement, right endpoints suffice because
+$x/J_-(x)$ is nondecreasing. The improved sums use blocks of width
+$0.00025$ or $0.0001$, respectively. For every cell $[z,w]$ in a block
+starting at $x_0$, the lower bound is
+\[
+ 1+\min\{\texttt{gain}(U,p_D,x_0,M_{\max}),\ 0.97(0.675-w)\}.
+\]
+Indeed $x_0\le z$ and the coefficient of the section volume in
+\eqref{eq:nestedgain} is nonnegative. The numerator in the ratio
+uses $H_+w$. The ratio is rounded up. The test of the two branches
+of $G_{1-a_0}$ uses integer products, with the numerator rounded
+down and denominator up in the nonconstant branch.
+
+Start with consecutive $q$-intervals of length $0.0004$.
+The program bisects the remaining $s$-interval whenever none
+of the multipliers works. If an unresolved $s$-interval reaches
+the prescribed width threshold, the $q$-interval is bisected
+and the test restarted. Any failure at the final allowed
+$q$-width $0.000025$ causes nonzero exit status.
+The run visits $1623$ intervals in $q$ and $24205$ intervals in
+$s$, with $9902$ accepted $s$-leaves on the completed branches and
+zero unresolved boxes. Thus an active minimizer in all four directions
+is impossible. An inactive direction gives $P\ge I_3(c)=1$.
+This proves Proposition~\ref{prop:c}.\hfill$\square$
+
+\section{Completion of the proofs and consequences}\label{sec:rigidity}
+\subsection{The profile and all equality cases}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:first} gives the profile up to $a$. Suppose that the minimum of $I_4/\mathcal B$ on $[a,c]$ were less than one. By Propositions~\ref{prop:third} and~\ref{prop:second}, a minimum occurs at $b$ or $c$. At either volume $P<\mathcal B(V)=I_3(V)\le1$. Hence $H>0$, every direction is active and Lemma~\ref{lem:mono} applies. At $b$ the ratio test gives $1/2\le q\le2/3$, in contradiction with Proposition~\ref{prop:b}. At $c$ the ratio is minimal on $[b,c]$, and $0<q\le1/2$. This contradicts Proposition~\ref{prop:c}. Consequently the entire interval $[a,c]$ has the stated profile. Since $I_4(c)=I_4(1-c)=1$, concavity and the slab bound give $I_4=1$ on $[c,1-c]$. Complement symmetry finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+Take an arbitrary minimizer of volume $0<V\le1/2$. We use the reflected minimizer itself in Lemma~\ref{lem:mono}. This step avoids any inference of equality from a possibly nonunique symmetrization.
+
+\emph{Below the first crossing.}
+For $0<V<a$, the upper support has the same derivative as $I_4$ at $V$ and hence $q=3/4$. By \eqref{eq:dzero}, every moment is at most $1/4$. Since the moments sum to one, all equal $1/4$ and the four upper face traces vanish after coordinate reversals. Euclidean reflection, as in Proposition~\ref{prop:first}, forces the corner ball. At $a$ that proposition gives either the corner ball or an inactive direction.
+
+\emph{The two interior branches and their common endpoint.}
+Throughout $[a,c)$ the perimeter is less than one, so $H>0$. On $(a,b)$ and $(b,c)$ the ratio test gives respectively $q=2/3$ and $q=1/2$. Propositions~\ref{prop:third} and~\ref{prop:second} force an inactive coordinate. At $b$ we have $q\in[1/2,2/3]$ and Proposition~\ref{prop:b} gives the same conclusion. In each of these cases, including the cylindrical alternative at $a$, the base is a three-dimensional minimizer because $I_3(V)=I_4(V)$. The classification in \cite[Theorem~1.1]{DengLiLiu2026} gives exactly the indicated families. In particular, both the three-ball cylinder and the quarter-disk cylinder occur at $b$.
+
+\emph{The last crossing and the plateau.}
+For $c<V\le1/2$, differentiability of the constant branch gives $H=0$, so Lemma~\ref{lem:mono} gives a slab. At $c$ the profile is constant to the right. The case $H=0$ again yields a slab. If $H>0$, the ratio on $[b,c]$ is identically one, so Proposition~\ref{prop:c} forces an inactive direction. Three-dimensional rigidity gives a quarter-disk cylinder or a slab. The latter has $H=0$. This proves exhaustiveness at $c$. All listed sets attain equality by \eqref{eq:competitor}. Taking complements completes the classification.
+\end{proof}
+
+\subsection{Scaling and rectangular boxes}
+For the flat torus of side $L$, scaling lengths from the side-two torus by $L/2$ multiplies the normalized perimeter by $2/L$. Lemma~\ref{lem:reflection} thus gives the formula stated in the introduction. For example, with the ordinary volume-one normalization on $\R^4/\mathbb Z^4$ the profile equals $2I_4$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:box}]
+Let $T(x)=(L_1x_1,\ldots,L_4x_4)$. If $F=T(E)$ then $|F|/|D|=|E|$, and the tangential area formula gives
+\[
+ \frac{L P(F;D)}{|D|}
+ =\int_{\partial^*E\cap Q_4}
+ \left(\sum_{i=1}^4\frac{L^2}{L_i^2}\nu_i^2\right)^{1/2}\dd\mathcal H^3
+ \ge P(E;Q_4).
+\]
+Equality requires $D_i\one_E=0$ for each $L_i<L$, and this is sufficient as well. A minimizing set exists in the box by BV compactness. Thus equality of the two profiles is equivalent to the existence of a cube minimizer supported on at most $j$ coordinate directions, which may be placed along the longest sides. Each family $E_{4,k}$ uses precisely $k$ directions, as follows from its spherical boundary patch or, for $k=1$, its plane. Reading the smallest available $k$ in Table~\ref{tab:families} gives exactly the four thresholds. The equality condition also gives the asserted list of minimizing sets in $D$.
+\end{proof}
+
+\subsection{Further questions}
+The passage from dimension three to four adds a single new branch and leaves the two earlier crossings fixed. It is natural to ask whether the same pattern persists in dimension five, namely whether $I_5(V)=\min\{B_5(v),I_4(V)\}$ for $0<v\le1/2$. The comparison in \cite[Theorem~1.6]{Milman2026} shows that this recursion cannot continue indefinitely. Even a proof at one additional dimension would require controlling a radius function over a larger base when only two upper faces are missed.
+
+Another question concerns quantitative stability. Let $\mathcal M_V$ be the set of minimizers in Theorem~\ref{thm:equality}. At a fixed volume one can ask for the best constant in a deficit bound in terms of $\inf_{F\in\mathcal M_V}|E\symdiff F|^2$. Uniformity across a transition requires special care. A competing branch approaching the transition can have vanishing deficit while remaining a positive distance from the minimizing family on the other side. The three-dimensional results of \cite{DengLiLiu2026} give a model for formulating such estimates with both adjacent families.
+
+\appendix
+
+\section{An alternative large curvature argument}
+\label{sec:weightedge}
+This argument can replace Section~\ref{sec:cross} after the
+reduction to two vanishing upper traces in the case $h\ge1.28$.
+Its estimate charges an endpoint term to the perimeter inequality
+in the other base direction.
+Assume the hypotheses of Section~\ref{sec:heatdual} and
+$w=HV/P\ge0.64$. This includes $h\ge1.28$ since $h=2pw$ and
+$p\le1$. We exclude this case by coupling the estimates for the two
+directions in the base square.
+
+\paragraph{A one-dimensional estimate.}
+If $f:[0,1]\to[0,\pi/4]$ is absolutely continuous and nonincreasing,
+and $v=\int_0^1 f$, then
+\begin{equation}\label{eq:weightedge}
+ \int_0^1\sqrt{\pi f+f'^2}\,dy+\tfrac18 f(1)
+ \ \ge\ W(v):=\min\{(9\pi/2)^{1/3}v^{2/3},\sqrt{\pi v}+v/10\}.
+\end{equation}
+Suppose $v>0$ and set $M=f(0)$, $f(1)=t^2M$,
+$u=\sqrt{v/M}$, $z=\sqrt{v/\pi}\le1/2$. Use the chord
+$L(s)=\sqrt\pi(s+tM)/(\sqrt M(1+t))$ of $\sqrt{\pi s}$
+on $[t^2M,M]$, with the tangent convention at $t=1$. Pair
+$(\sqrt{\pi f},-f')$ with
+$(L(f)/\sqrt{\pi f},\sqrt{1-L(f)^2/(\pi f)})$ on $f>0$.
+The integral in \eqref{eq:weightedge} is at least
+\[
+ L(v)+\frac{M}{1+t}\int_{t^2}^1
+            \sqrt{(1-x)(x-t^2)/x}\,dx.
+\]
+Put $s=(1-t)/(1+t)$. Substituting $\sqrt x=t+(1-t)y$ expresses the
+second term as $M(1-t)^2 D(s)$ where
+\[
+ D(s)=2\int_0^1\sqrt{y(1-y)(1+sy)(1-s(1-y))}\,dy .
+\]
+This is concave for $0\le s\le1$ by concavity of the geometric mean.
+Its endpoints are $D(0)=\pi/4$ and $D(1)=2/3$.
+Thus, dividing the left side of \eqref{eq:weightedge} by
+$\sqrt{\pi v}$, we obtain the lower bound $A+Bz$, with
+\[
+ A=\frac{u+t/u}{1+t},\qquad B=\frac{d(t)}{(1+t)u^2},\qquad
+ d(t)=(1-t)^2\left(\frac23+\left(1.57-\frac23\right)t\right)
+            +\frac{(1+t)t^2}{8}.
+\]
+
+Take $r=1.024$, $z_0=2r^3/9$, $\eta=(r-1)/z_0>1/10$,
+$b=3/(2r^2)$. We use the following three polynomial inequalities
+for $0\le t\le1$. At $z=z_0$ and $z=1/2$ the discriminant of
+\[
+ u^3-(1+t)(1+\eta z)u^2+tu+z d(t)
+\]
+is nonpositive. Also
+\[
+ (d(t)+t(1+t)b)^2\ge\tfrac23(1+t)^3 d(t).
+\]
+These degree-six tests are verified by the exact Bernstein checks
+below. The cubic has positive constant term, so a negative value at
+a positive argument would give three distinct real roots. Hence
+$A+Bz\ge1+\eta z$ at both endpoints and throughout $[z_0,1/2]$.
+For $0<z<z_0$, if $B\le b$ use the tangent to
+$(9z/2)^{1/3}$ at $z_0$, of slope $b$. If $B\ge b$, then
+\[
+ A^2B=\frac{(d(t)+t(1+t)B)^2}{(1+t)^3d(t)}\ge2/3 ,
+\]
+so $(A+Bz)^3\ge27 A^2Bz/4\ge9z/2$.
+This proves \eqref{eq:weightedge}.
+
+\paragraph{The two base directions.}
+Write $A_0=2\pi/9$, $V/A_0=2/9$.
+Among the two upper traces of positive volume, choose direction
+$i$ with the larger normal second moment $\gamma$ in the notation of
+Section~\ref{sec:middletraces}. Write $j$ for the other direction.
+The two zero traces have moment $1-w$ by the endpoint flux, so
+\[
+ w-1/2\le\gamma<w/3,\qquad \gamma_j=2w-1-\gamma ,
+\]
+where the strict inequality is \eqref{eq:middle-gap}.
+Let $v(t)$ be the volume of the section at $x_i=t$, and set
+$Q(x)=1-\gamma+w(x-1)$.
+Write $\xi$ for the volume of the upper $j$-face trace divided by $V$.
+The endpoint flux gives
+\begin{equation}\label{eq:edgeother}
+ 0\le\xi\le1,\qquad \xi^{2/3}\le 2-3w+\gamma+w\xi .
+\end{equation}
+
+At a regular section $x_i=t$, use
+$f_t(y)=\pi R(t,y)^2/4$ with $y=x_j$.
+It is absolutely continuous for almost every $t$ by the graph
+properties above. The relative perimeter $p_t$ of the section
+equals the integral on the left of \eqref{eq:weightedge}, before
+adding the endpoint term. Indeed the area density of a surface
+of revolution over $y$ in the quarter space is
+$(\pi/2)R\sqrt{1+R_y^2}$. Therefore
+$p_t\ge W(v(t))-f_t(1)/8$ and $\int_0^1 f_t(1)\,dt=V\xi$.
+Also $p_t\ge P Q(v(t)/V)$ by the flux identity.
+
+For $0<x\le1.27^3$, set
+\[
+ B(x)=\min\{x^{2/3},\sqrt x\},\qquad
+ B_+(x)=\min\{x^{2/3},\sqrt x+x/45\}.
+\]
+Here $Vx<1/\pi$, so $I_3(Vx)=A_0B(x)$ and $W(Vx)=A_0B_+(x)$.
+Use the perimeter slicing inequality
+$P\ge\int_0^1\sqrt{p_t^2+v'(t)^2}\,dt$.
+On sections with $x=v(t)/V$ satisfying
+$0<x\le1.27^3$ and $Q(x)\le B(x)$, pair $(p_t,|v'(t)|)$ with
+\[
+ \left(\frac{Q(x)}{B_+(x)},\sqrt{1-\frac{Q(x)^2}{B_+(x)^2}}\right).
+\]
+The first component contributes at least $PQ(x)-f_t(1)/8$,
+using $P\le A_0$. Elsewhere use just $p_t\ge PQ(x)$.
+All the levels with $Q<B$ are crossed by the same endpoint
+argument as in \eqref{eq:cuspD}, and the equality levels
+form a finite set. Thus after integration and division by $A_0$,
+\begin{equation}\label{eq:edgecost}
+ \gamma+\frac{\xi}{36}\ge
+ \frac29\int_{\{0<x\le1.27^3\, :\, Q(x)\le B(x)\}}
+       \sqrt{1-Q(x)^2/B_+(x)^2}\,dx .
+\end{equation}
+
+\paragraph{Exact checks.}
+The program \texttt{weighted\_check.py} first subdivides $[0,1]$
+into $32$ equal intervals for each of the three polynomial tests.
+On each interval, rational interpolation at seven equally spaced
+points recovers the polynomial after affine rescaling to $[0,1]$.
+Its Bernstein coefficients of degree six have the required sign.
+
+For \eqref{eq:edgecost}, the program bisects boxes
+$w\in[a,b]$, $\gamma\in[l,h]$ in the stated range.
+An upper bound for $\xi$ comes from \eqref{eq:edgeother} by using
+$w=a$ and $\gamma=h$, then bisecting in $\xi^{1/3}$. This is valid
+because $x^{2/3}-ax$ is increasing up to one.
+For the integral, substitute $x=y^3$ and use the upper bound
+$Q_+(x)=1-l+\max\{a(x-1),b(x-1)\}$.
+Both $Q_+(y^3)/B(y^3)$ and $Q_+(y^3)/B_+(y^3)$ are convex in $y$
+on $(0,1.27]$. For the additional denominator, use convexity of
+$1/(y^{3/2}+y^3/45)$ and $y^{3/2}/(1+y^{3/2}/45)$,
+which follows by differentiation. Therefore on each mesh interval
+of length $1/3000$ for which the first ratio is at most one at
+both ends, linear interpolation of lower bounds on the square root
+gives a lower integral after multiplication by $3y^2$.
+All other intervals are discarded. The rounding is outward at
+scale $10^7$, and the floating point square root is used only to
+propose a lower bound checked by integer squaring. The weighted
+mesh sum is at most $4(3810)^3\,10^7$, within signed 64-bit range.
+After discarding boxes outside the domain the program visits
+$969$ boxes, accepting $481$ by a strict contradiction to
+\eqref{eq:edgecost}. This excludes the large curvature range.
+
+\section{An interval of circular cylinder minimizers}
+\label{sec:middle-exact}
+Here we give an independent check of a central part of the
+cylinder branch. It uses Section~\ref{sec:angle} but neither the
+middle nor the last transition. This also allows one to prove
+the middle transition first, by minimizing $I_4/\mathcal B$ on
+$[a,0.176]$. We show
+\begin{equation}
+ I_4(v)=\sqrt{\pi v}\qquad\left(\frac{22}{125}\le v\le
+ \frac{259}{1000}\right).
+ \label{eq:middleexact}
+\end{equation}
+By \eqref{eq:angleconclusion}, a minimum $\lambda<1$ of
+$I_4(v)/\sqrt{\pi v}$ on this interval is attained at one of the
+two endpoints. At such a volume let $E$ be a decreasing minimizer,
+$M=\sqrt{\pi v}$, $P=\lambda M$, $\rho=v/M$, and $\alpha=Hv/P$.
+By the upper support argument, $\alpha\ge1/2$ at the left endpoint
+and $\alpha\le1/2$ at the right endpoint. Also $0\le\alpha\le3/4$.
+The normal moments $x_i$ are all positive since $P<I_3(v)$.
+By the upper face flux identity and $I_3(r)\ge r I_3(v)/v$ for $r\le v$, each satisfies
+$x_i\le1-\alpha$ and their sum is one.
+
+For any $x=x_i$, the argument of \eqref{eq:first:mass} gives
+\begin{equation}
+ x>\rho\int_0^{(11/8)^3}
+ \sqrt{\left[1-\left(\frac{1-x+\alpha(z-1)}{j(z)}\right)^2\right]_+}
+ \,dz,\qquad
+ j(z)=\min\{(9\rho/2)^{1/3}z^{2/3},\sqrt z,1/M\}.
+ \label{eq:middlemass}
+\end{equation}
+Indeed $v(11/8)^3<1-1/\pi$, so the displayed formula for $I_3(vz)/M$
+is valid up to the integration limit. If $1-\alpha-x=0$, the same
+derivation works with the integrand at zero defined by its right limit.
+The strict inequality uses $\lambda x<x$.
+
+For $0<x\le0.0003$ the local estimate of the first-transition proof
+again applies. For $|h|\le1/10$ we now have $f=j(1+h)=\sqrt{1+h}$
+and $f\ge1+h/2-0.147h^2$. With $g=1-x+\alpha h$ the same bound
+$(f+g)/f^2\ge1.75$ holds. Use $k=0.147$ and $\delta=1/2-\alpha$
+in the shifted interval argument. Its contribution to the right side
+of \eqref{eq:middlemass} is at least
+$\rho(\pi/2)\sqrt{1.75/k}\,x>x$, since $\rho>0.23$.
+
+For larger moments the integer script \texttt{check\_middle.py} rules out
+\eqref{eq:middlemass} on the following rectangles. The numbers in
+the last column count the terminal boxes certified by the integral.
+All inequalities are checked by the weighted linear interpolation
+described for the first transition, with $N=800$ instead of $600$,
+and $1\le m\le 11N/8$.
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+$v$ & range of $x$ & range of $\alpha$ & boxes \\
+\hline
+$0.176$ & $[0.0003,0.333334]$ & $[0.5,0.666667]$ & 5034 \\
+$0.176$ & $[0.0003,0.25]$ & $[0.666666,0.75]$ & 55 \\
+$0.259$ & $[0.0003,0.25]$ & $[0,0.4]$ & 5403 \\
+$0.259$ & $[0.0003,0.25]$ & $[0.45,0.5]$ & 7080 \\
+$0.259$ & $[0.0003,0.16]$ & $[0.4,0.45]$ & 1786 \\
+$0.259$ & $[0.25,0.52]$ & $[0.4,0.45]$ & 18474 \\
+\hline
+\end{tabular}
+\end{center}
+In the first row only, impose $x\ge\alpha-1/2$.
+Every row uses $x+\alpha\le1$. In the order
+$\rho,(9\rho/2)^{1/3},1/M$, the lower bounds used at the two
+endpoints are respectively
+\[
+ 10^{-6}(236690,1021247,1344829),\qquad
+ 10^{-6}(287127,1089169,1108598).
+\]
+They follow by integer square and cube roots and
+$3.1415<\pi<3.1415927$.
+As in the preceding computations, the quotient after $z=t^3$
+is bounded above by the maximum of convex functions. The constant
+branch of $j$ contributes a nonnegative multiple of
+$1-l-w+wt^3$ for a box with lower moment bound $l$ and slope
+endpoint $w$.
+
+To see why this suffices, first consider $v=0.176$. If
+$1/2\le\alpha\le2/3$, choose a moment $x$ with $\alpha-1/2\le x<1/3$.
+Indeed at most two moments are at least $1/3$. If there were no such
+$x$, the two largest would each be at most $1-\alpha$ and the two
+smallest strictly below $\alpha-1/2$, contradicting their sum of one.
+The first row applies. If $\alpha>2/3$, use the smallest moment and
+the second row. At $v=0.259$ the smallest moment suffices outside
+$0.4<\alpha<0.45$. In the latter range the fifth row forces all
+four moments to exceed $0.16$. The largest is therefore in
+$[0.25,0.52)$, excluded by the last row. No endpoint can realize
+a minimum below one. The circular quarter-cylinder times a square
+realizes the upper bound, proving \eqref{eq:middleexact}.
+
+\section{Reproducibility of the finite inequalities}\label{app:verification}
+The proof uses interval bounds or exact polynomial inequalities
+throughout. The two supplementary estimates in
+Appendices~\ref{sec:weightedge} and~\ref{sec:middle-exact} are
+checked along with the main proof. The program for each test either
+covers its stated parameter range or exits with an error.
+All numerical uses of $\pi$ follow from
+$3.14159265<\pi<3.14159266$. For example, apply the alternating
+series bounds through powers $13$ and $15$ to each arctangent in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$.
+
+The source package includes the manuscript and its bibliography, the data for
+the polynomial witnesses and the verifiers. Run
+\texttt{python3 verify.py} from the package root with assertions
+enabled. The script builds the C++17 programs in temporary directories,
+runs all checks, and propagates any failure. The accompanying log
+\texttt{verification.txt} includes the software versions and the
+individual outputs. The numerical checks establish the finite
+inequalities invoked in the text. They do not check the geometric
+reductions or the external theorems.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{ll}
+\toprule
+Estimate & Verification file \\
+\midrule
+First transition & \texttt{first/check\_first.py}\\
+Ball cylinder branch & \texttt{multislice/certify.py}\\
+Circular cylinder branch & \texttt{angle/check\_angle.cpp}\\
+Interior interval & \texttt{mid/check\_middle.py}\\
+Two empty upper traces & \texttt{cusp/check\_cusp.py}\\
+Heat kernel and variance & \texttt{multislice/heat\_check.py}\\
+Polynomial witnesses & \texttt{radial/verify\_radial.py}\\
+Two remaining coordinates & \texttt{cross/edges.cpp}\\
+Alternative estimate & \texttt{multislice/weighted\_check.py}\\
+Trace restrictions & \texttt{mid/endpoint\_trace.cpp}\\
+Last cut & \texttt{cusp/check\_last.py}\\
+Projection bounds & \texttt{multislice/projection.cpp}\\
+Trace endpoints & \texttt{cusp/trace\_control.py}\\
+Nested lower bounds and final integral & \texttt{trace4/gains.hpp}, \texttt{finalgap/last\_flux.cpp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Arithmetic and coverage.}
+For the subdivision tests, an accepted box gives a bound on
+the entire box. The initial boxes cover the domain and subdivisions
+retain both closed halves. Some tests discard infeasible boxes by
+necessary conditions before numerical integration. A floating
+point square or cube root, when used, supplies a trial integer.
+The relevant inequality is always checked by integer arithmetic.
+The polynomial witnesses are data, so no optimization solver is
+required to reproduce the verification.
+
+The run recorded with the paper used Python 3.12.16, NumPy 2.3.5 and
+GCC 14.2.0 with signed 128-bit intermediates where needed and
+undefined-behavior checks enabled. All fourteen checks completed
+successfully. For example, the last test records $1623$ curvature
+intervals, $24205$ section-volume intervals and no unresolved box.
+The numerical arguments in the main text specify what the outputs
+certify. The counts give a way to compare implementations.
+
+\section*{Acknowledgements}
+\paragraph{Generative-AI use disclosure.}
+ChatGPT (OpenAI) was used extensively to explore the problem, develop the proof arguments, construct the numerical certificates and verification programs, and prepare the manuscript. The accompanying programs check the finite inequalities described in the text. 
+
+
+% Confirm the applicability of any grant acknowledgement before submission.
+\let\originalthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\originalthebibliography{#1}\setlength{\itemsep}{3pt plus 1pt minus 1pt}}
+\bibliographystyle{plain}
+\bibliography{Cube4_Isoperimetry}
+\end{document}
