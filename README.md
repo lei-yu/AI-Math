@@ -10,19 +10,19 @@ The primary purpose of this archive is to document the capabilities and limitati
 
 ## Research Manuscripts
 
-### 1. Exact Gaussian Isoperimetry in Infinite Product Spaces
+### 1. Noise Stability on the Hypercube: Order 1/2
 
-**Lei Yu**, December 2026.
-
-### 2. Noise Stability on the Hypercube: Order 1/2
-
-**Lei Yu**, December 2026.
+**Lei Yu**, December 14, 2026.
 
 Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [arXiv:2611.00868](https://arxiv.org/abs/2611.00868)
 
+### 2. Exact Gaussian Isoperimetry in Infinite Product Spaces
+
+**Lei Yu**, December 14, 2026.
+
 ### 3. Relative Isoperimetry in the Four-Dimensional Cube
 
-**Lei Yu**, December 2026.
+**Lei Yu**, December 16, 2026.
 
 ## AI Use and Verification
 
