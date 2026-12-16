@@ -1,0 +1,11 @@
+PASS cubic coefficient s^0: exact residual 0
+PASS cubic coefficient s^1: exact residual 0
+PASS cubic coefficient s^2: exact residual 0
+PASS cubic coefficient s^3: exact residual 0
+PASS d_u: exact residual 0
+PASS d_v: exact residual 0
+PASS d_uv: exact residual 0
+PASS D1^2 - 16d: exact residual 0
+PASS D2^2 - 16d: exact residual 0
+PASS weighted-gradient PDE drift cancellation: exact residual 0
+ALL 10 SYMBOLIC CHECKS PASSED; every residual is exactly zero.

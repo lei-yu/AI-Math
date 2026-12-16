@@ -1,0 +1,420 @@
+Checking arbshapeSmall.cpp
+OK Fourier 4 8 8, 126336 checks, 64684032 boxes
+Checking arbshape90.cpp
+Pair 0 to 55, p<=110/1000, 230 boxes
+Pair 55 to 60, p<=110/1000, 926 boxes
+Pair 60 to 70, p<=110/1000, 1240 boxes
+Pair 70 to 75, p<=110/1000, 632 boxes
+Pair 88 to 89, p<=50/1000, 2464 boxes
+Pair 88 to 89, p<=50/1000, 3014 boxes
+Pair 88 to 89, p<=50/1000, 3326 boxes
+Pair 88 to 89, p<=50/1000, 2708 boxes
+Pair 89 to 90, p<=50/1000, 4234 boxes
+Pair 89 to 90, p<=50/1000, 6057 boxes
+Pair 89 to 90, p<=50/1000, 7013 boxes
+Pair 89 to 90, p<=50/1000, 5209 boxes
+Pair 86 to 87, p<=70/1000, 2669 boxes
+Pair 86 to 87, p<=70/1000, 2955 boxes
+Pair 86 to 87, p<=70/1000, 3047 boxes
+Pair 86 to 87, p<=70/1000, 1302 boxes
+Pair 87 to 88, p<=70/1000, 3937 boxes
+Pair 87 to 88, p<=70/1000, 5341 boxes
+Pair 87 to 88, p<=70/1000, 5651 boxes
+Pair 87 to 88, p<=70/1000, 2096 boxes
+Pair 84 to 85, p<=80/1000, 393 boxes
+Pair 84 to 85, p<=85/1000, 3000 boxes
+Pair 84 to 85, p<=90/1000, 2138 boxes
+Pair 84 to 85, p<=95/1000, 1930 boxes
+Pair 84 to 85, p<=100/1000, 1800 boxes
+Pair 84 to 85, p<=110/1000, 6103 boxes
+Pair 84 to 85, p<=110/1000, 1887 boxes
+Pair 85 to 86, p<=80/1000, 806 boxes
+Pair 85 to 86, p<=85/1000, 4775 boxes
+Pair 85 to 86, p<=90/1000, 3338 boxes
+Pair 85 to 86, p<=95/1000, 2949 boxes
+Pair 85 to 86, p<=100/1000, 2702 boxes
+Pair 85 to 86, p<=110/1000, 9416 boxes
+Pair 85 to 86, p<=110/1000, 2562 boxes
+Pair 82 to 84, p<=110/1000, 1519 boxes
+Pair 82 to 84, p<=110/1000, 3008 boxes
+Pair 82 to 84, p<=110/1000, 3578 boxes
+Pair 82 to 84, p<=110/1000, 13746 boxes
+Pair 82 to 84, p<=110/1000, 4676 boxes
+Pair 75 to 78, p<=120/1000, 1384 boxes
+Pair 78 to 80, p<=120/1000, 1157 boxes
+Pair 80 to 81, p<=120/1000, 835 boxes
+Pair 81 to 82, p<=120/1000, 2440 boxes
+Checking arbshape93.cpp
+Pair 925 to 930, p<=30/1000, 3957 boxes
+Pair 925 to 930, p<=30/1000, 126054 boxes
+Pair 925 to 930, p<=30/1000, 54559 boxes
+Pair 925 to 930, p<=30/1000, 25898 boxes
+Pair 925 to 930, p<=30/1000, 25160 boxes
+Pair 925 to 930, p<=30/1000, 14180 boxes
+Pair 925 to 930, p<=30/1000, 9278 boxes
+Pair 925 to 930, p<=30/1000, 9325 boxes
+Pair 920 to 925, p<=30/1000, 6104 boxes
+Pair 920 to 925, p<=30/1000, 22364 boxes
+Pair 920 to 925, p<=30/1000, 23355 boxes
+Pair 920 to 925, p<=30/1000, 16898 boxes
+Pair 920 to 925, p<=30/1000, 6562 boxes
+Pair 920 to 925, p<=30/1000, 10209 boxes
+Pair 910 to 920, p<=30/1000, 6174 boxes
+Pair 910 to 920, p<=30/1000, 10875 boxes
+Pair 910 to 920, p<=30/1000, 11387 boxes
+Pair 910 to 920, p<=30/1000, 9590 boxes
+Pair 910 to 920, p<=30/1000, 5105 boxes
+Pair 910 to 920, p<=30/1000, 7706 boxes
+Pair 900 to 910, p<=30/1000, 3111 boxes
+Pair 900 to 910, p<=30/1000, 3555 boxes
+Pair 900 to 910, p<=30/1000, 3803 boxes
+Pair 900 to 910, p<=30/1000, 3532 boxes
+Pair 900 to 910, p<=30/1000, 2106 boxes
+Pair 900 to 910, p<=30/1000, 3162 boxes
+Checking arbshapeB.cpp
+p 100 104 W/p 0 410   3888 boxes
+p 100 104 W/p 410 630   13688 boxes
+p 100 104 W/p 630 1000   2224 boxes
+p 104 110 W/p 0 410   3512 boxes
+p 104 110 W/p 410 630   17607 boxes
+p 104 110 W/p 630 1000   2238 boxes
+p 110 118 W/p 0 410   2650 boxes
+p 110 118 W/p 410 630   7716 boxes
+p 110 118 W/p 630 1000   1893 boxes
+p 118 129 W/p 0 450   3619 boxes
+p 118 129 W/p 450 670   4047 boxes
+p 118 129 W/p 670 1000   1266 boxes
+p 129 144 W/p 0 450   2978 boxes
+p 129 144 W/p 450 670   3717 boxes
+p 129 144 W/p 670 1000   1214 boxes
+p 144 162 W/p 0 500   3514 boxes
+p 144 162 W/p 500 820   6795 boxes
+p 144 162 W/p 820 1000   474 boxes
+p 162 183 W/p 0 500   2323 boxes
+p 162 183 W/p 500 720   3019 boxes
+p 162 183 W/p 720 1000   968 boxes
+p 183 206 W/p 0 550   4181 boxes
+p 183 206 W/p 550 870   3825 boxes
+p 183 206 W/p 870 1000   360 boxes
+p 206 231 W/p 0 500   2309 boxes
+p 206 231 W/p 500 720   6515 boxes
+p 206 231 W/p 720 1000   1014 boxes
+p 231 254 W/p 0 500   2776 boxes
+p 231 254 W/p 500 660   4195 boxes
+p 231 254 W/p 660 1000   1713 boxes
+p 254 274 W/p 0 500   2962 boxes
+p 254 274 W/p 500 660   8894 boxes
+p 254 274 W/p 660 1000   2027 boxes
+p 274 290 W/p 0 450   1715 boxes
+p 274 290 W/p 450 550   9889 boxes
+p 274 290 W/p 550 770   14166 boxes
+p 274 290 W/p 770 1000   905 boxes
+p 290 300 W/p 0 450   1457 boxes
+p 290 300 W/p 450 530   5980 boxes
+p 290 300 W/p 530 690   10549 boxes
+p 290 300 W/p 690 1000   1633 boxes
+Verified 176415 boxes for the deficit.
+Checking arbenergy_pairs.cpp
+Spectral pair T=7842 pmin=300 (/10000), 685 boxes
+Spectral pair T=7842 pmin=340 (/10000), 531 boxes
+Spectral pair T=7842 pmin=440 (/10000), 320 boxes
+Spectral pair T=7842 pmin=670 (/10000), 205 boxes
+Spectral pair T=7821 pmin=300 (/10000), 1318 boxes
+Spectral pair T=7821 pmin=340 (/10000), 673 boxes
+Spectral pair T=7821 pmin=440 (/10000), 471 boxes
+Spectral pair T=7821 pmin=670 (/10000), 242 boxes
+Spectral pair T=7804 pmin=300 (/10000), 3445 boxes
+Spectral pair T=7804 pmin=340 (/10000), 1260 boxes
+Spectral pair T=7804 pmin=440 (/10000), 553 boxes
+Spectral pair T=7804 pmin=670 (/10000), 295 boxes
+Checking arbenergy_gap.cpp
+Fixed pair T=7808 pmin=300 (/10000), 4528 boxes
+Fixed pair T=7808 pmin=340 (/10000), 1444 boxes
+Fixed pair T=7808 pmin=440 (/10000), 558 boxes
+Fixed pair T=7808 pmin=670 (/10000), 264 boxes
+Fixed pair T=7818 pmin=300 (/10000), 3755 boxes
+Fixed pair T=7818 pmin=340 (/10000), 1286 boxes
+Fixed pair T=7818 pmin=440 (/10000), 525 boxes
+Fixed pair T=7818 pmin=670 (/10000), 242 boxes
+Checking arb_loc.cpp
+Local moment 0.01, range [3.73,26.20], 356 boxes
+Checking transfer.cpp
+Slab correction at most [0.00002090896455895296941282810294879671303669, 0.00002090896455895296941282810294879711543688]
+160 0.07999999999999999 2.625225632772134e-07
+200 0.09999999999999999 6.610299211351865e-07
+240 0.12 1.225886530580678e-06
+280 0.13999999999999999 2.0491303581489035e-06
+320 0.15999999999999998 3.3340537465035087e-06
+360 0.18 5.457100976771642e-06
+400 0.19999999999999998 8.612731933734133e-06
+440 0.21999999999999997 1.3450289268977161e-05
+480 0.24 2.0856625954044428e-05
+520 0.25999999999999995 3.197406955609852e-05
+560 0.27999999999999997 4.819816589359199e-05
+600 0.3 7.117217474366225e-05
+640 0.31999999999999995 0.00010278025935152039
+680 0.33999999999999997 0.00014513768401184916
+720 0.36 0.00020058163876328082
+760 0.37999999999999995 0.00027165922816703116
+800 0.39999999999999997 0.00036111357467920796
+840 0.42 0.0004718752435552489
+Total deficit at most [0.0004927842081142018836857471994426000545265, 0.0004927842081142018836857471994426012072456]
+Checking fnew_pairs.cpp
+Spectral pair T=7842 pmin=300 (/10000), 647 boxes
+Spectral pair T=7842 pmin=340 (/10000), 505 boxes
+Spectral pair T=7842 pmin=440 (/10000), 301 boxes
+Spectral pair T=7842 pmin=670 (/10000), 195 boxes
+Spectral pair T=7821 pmin=300 (/10000), 1165 boxes
+Spectral pair T=7821 pmin=340 (/10000), 636 boxes
+Spectral pair T=7821 pmin=440 (/10000), 440 boxes
+Spectral pair T=7821 pmin=670 (/10000), 226 boxes
+Spectral pair T=7804 pmin=300 (/10000), 2655 boxes
+Spectral pair T=7804 pmin=340 (/10000), 1112 boxes
+Spectral pair T=7804 pmin=440 (/10000), 519 boxes
+Spectral pair T=7804 pmin=670 (/10000), 254 boxes
+Checking fnew_gap.cpp
+Fixed pair T=7808 pmin=300 (/10000), 3554 boxes
+Fixed pair T=7808 pmin=340 (/10000), 1278 boxes
+Fixed pair T=7808 pmin=440 (/10000), 529 boxes
+Fixed pair T=7808 pmin=670 (/10000), 244 boxes
+Fixed pair T=7818 pmin=300 (/10000), 3033 boxes
+Fixed pair T=7818 pmin=340 (/10000), 1137 boxes
+Fixed pair T=7818 pmin=440 (/10000), 498 boxes
+Fixed pair T=7818 pmin=670 (/10000), 227 boxes
+Checking shnewB_check.cpp
+OK image 1 4 1, 1984 checks, 15197440 boxes
+p 100 104 W/p 0 410   3888 boxes
+p 100 104 W/p 410 630   11763 boxes
+p 100 104 W/p 630 1000   2110 boxes
+p 104 110 W/p 0 410   3512 boxes
+p 104 110 W/p 410 630   12142 boxes
+p 104 110 W/p 630 1000   2108 boxes
+p 110 118 W/p 0 410   2650 boxes
+p 110 118 W/p 410 630   7555 boxes
+p 110 118 W/p 630 1000   1851 boxes
+p 118 129 W/p 0 450   3619 boxes
+p 118 129 W/p 450 670   3989 boxes
+p 118 129 W/p 670 1000   1244 boxes
+p 129 144 W/p 0 450   2978 boxes
+p 129 144 W/p 450 670   3700 boxes
+p 129 144 W/p 670 1000   1203 boxes
+p 144 162 W/p 0 500   3514 boxes
+p 144 162 W/p 500 820   6767 boxes
+p 144 162 W/p 820 1000   472 boxes
+p 162 183 W/p 0 500   2323 boxes
+p 162 183 W/p 500 720   3010 boxes
+p 162 183 W/p 720 1000   965 boxes
+p 183 206 W/p 0 550   4181 boxes
+p 183 206 W/p 550 870   3804 boxes
+p 183 206 W/p 870 1000   360 boxes
+p 206 231 W/p 0 500   2309 boxes
+p 206 231 W/p 500 720   6493 boxes
+p 206 231 W/p 720 1000   1006 boxes
+p 231 254 W/p 0 500   2776 boxes
+p 231 254 W/p 500 660   4186 boxes
+p 231 254 W/p 660 1000   1697 boxes
+p 254 274 W/p 0 500   2962 boxes
+p 254 274 W/p 500 660   8877 boxes
+p 254 274 W/p 660 1000   2019 boxes
+p 274 290 W/p 0 450   1715 boxes
+p 274 290 W/p 450 550   9883 boxes
+p 274 290 W/p 550 770   14123 boxes
+p 274 290 W/p 770 1000   896 boxes
+p 290 300 W/p 0 450   1457 boxes
+p 290 300 W/p 450 530   5976 boxes
+p 290 300 W/p 530 690   10510 boxes
+p 290 300 W/p 690 1000   1628 boxes
+Verified 168221 boxes for the deficit.
+Checking locplus_check.cpp
+Local moment 0.01, range [3.73,26.20], 356 boxes
+Checking shnew93_check.cpp
+Pair 925 to 930, p<=30/1000, 3957 boxes
+Pair 925 to 930, p<=30/1000, 125928 boxes
+Pair 925 to 930, p<=30/1000, 54538 boxes
+Pair 925 to 930, p<=30/1000, 25870 boxes
+Pair 925 to 930, p<=30/1000, 25084 boxes
+Pair 925 to 930, p<=30/1000, 14147 boxes
+Pair 925 to 930, p<=30/1000, 9268 boxes
+Pair 925 to 930, p<=30/1000, 9323 boxes
+Pair 920 to 925, p<=30/1000, 6103 boxes
+Pair 920 to 925, p<=30/1000, 22348 boxes
+Pair 920 to 925, p<=30/1000, 23332 boxes
+Pair 920 to 925, p<=30/1000, 16873 boxes
+Pair 920 to 925, p<=30/1000, 6549 boxes
+Pair 920 to 925, p<=30/1000, 10140 boxes
+Pair 910 to 920, p<=30/1000, 6174 boxes
+Pair 910 to 920, p<=30/1000, 10864 boxes
+Pair 910 to 920, p<=30/1000, 11378 boxes
+Pair 910 to 920, p<=30/1000, 9572 boxes
+Pair 910 to 920, p<=30/1000, 5099 boxes
+Pair 910 to 920, p<=30/1000, 7649 boxes
+Pair 900 to 910, p<=30/1000, 3111 boxes
+Pair 900 to 910, p<=30/1000, 3551 boxes
+Pair 900 to 910, p<=30/1000, 3800 boxes
+Pair 900 to 910, p<=30/1000, 3525 boxes
+Pair 900 to 910, p<=30/1000, 2103 boxes
+Pair 900 to 910, p<=30/1000, 3135 boxes
+OK image 4 16 16, 37200 checks, 77190000 boxes
+OK image 4 16 16, 33728 checks, 67607280 boxes
+OK image 4 16 16, 58528 checks, 111876272 boxes
+OK image 4 16 16, 49600 checks, 89404000 boxes
+Checking one_check.cpp
+Images: 3456 leaves, minimum width 20, 1105805 spatial boxes
+Fourier: 1639 leaves, minimum width 11, 163320 spatial boxes
+Checking mid_check.cpp
+OK Fourier 4 8 12, 50688 checks, 25952256 boxes
+OK image 4 16 16, 32768 checks, 27279360 boxes
+OK image 8 32 32, 8192 checks, 3936256 boxes
+OK image 16 64 64, 24576 checks, 11022336 boxes
+Checking shape90_check.cpp
+Pair 88 to 89, p<=50/1000, 2446 boxes
+Pair 88 to 89, p<=50/1000, 3005 boxes
+Pair 88 to 89, p<=50/1000, 3318 boxes
+Pair 88 to 89, p<=50/1000, 2691 boxes
+Pair 89 to 90, p<=50/1000, 4207 boxes
+Pair 89 to 90, p<=50/1000, 6030 boxes
+Pair 89 to 90, p<=50/1000, 6984 boxes
+Pair 89 to 90, p<=50/1000, 5198 boxes
+OK image 4 16 16, 37696 checks, 61425136 boxes
+OK image 4 16 16, 43152 checks, 73789920 boxes
+Pair 86 to 87, p<=70/1000, 2657 boxes
+Pair 86 to 87, p<=70/1000, 2944 boxes
+Pair 86 to 87, p<=70/1000, 3039 boxes
+Pair 86 to 87, p<=70/1000, 1298 boxes
+Pair 87 to 88, p<=70/1000, 3914 boxes
+Pair 87 to 88, p<=70/1000, 5322 boxes
+Pair 87 to 88, p<=70/1000, 5635 boxes
+Pair 87 to 88, p<=70/1000, 2094 boxes
+OK image 4 16 16, 29760 checks, 44505584 boxes
+OK image 4 16 16, 33232 checks, 51775456 boxes
+Pair 84 to 85, p<=80/1000, 393 boxes
+Pair 84 to 85, p<=85/1000, 2986 boxes
+Pair 84 to 85, p<=90/1000, 2134 boxes
+Pair 84 to 85, p<=95/1000, 1922 boxes
+Pair 84 to 85, p<=100/1000, 1799 boxes
+Pair 84 to 85, p<=110/1000, 6082 boxes
+Pair 84 to 85, p<=110/1000, 1882 boxes
+Pair 85 to 86, p<=80/1000, 805 boxes
+Pair 85 to 86, p<=85/1000, 4760 boxes
+Pair 85 to 86, p<=90/1000, 3332 boxes
+Pair 85 to 86, p<=95/1000, 2946 boxes
+Pair 85 to 86, p<=100/1000, 2700 boxes
+Pair 85 to 86, p<=110/1000, 9395 boxes
+Pair 85 to 86, p<=110/1000, 2555 boxes
+OK image 4 16 16, 23520 checks, 32622240 boxes
+OK image 4 16 16, 25920 checks, 37285920 boxes
+Pair 82 to 84, p<=110/1000, 1517 boxes
+Pair 82 to 84, p<=110/1000, 3005 boxes
+Pair 82 to 84, p<=110/1000, 3570 boxes
+Pair 82 to 84, p<=110/1000, 13718 boxes
+Pair 82 to 84, p<=110/1000, 4668 boxes
+OK image 4 16 16, 41280 checks, 54509760 boxes
+Pair 0 to 60, p<=200/1000, 3773 boxes
+Pair 60 to 70, p<=150/1000, 2110 boxes
+Pair 70 to 75, p<=120/1000, 800 boxes
+Pair 75 to 78, p<=120/1000, 1382 boxes
+Pair 78 to 80, p<=120/1000, 1155 boxes
+Pair 80 to 81, p<=120/1000, 832 boxes
+Pair 81 to 82, p<=120/1000, 2437 boxes
+OK image 4 16 16, 16800 checks, 20529600 boxes
+OK image 4 16 16, 18240 checks, 22955040 boxes
+OK Fourier 4 16 16, 71520 checks, 18309120 boxes
+OK image 8 32 32, 22320 checks, 9619920 boxes
+OK image 8 32 32, 13200 checks, 6665760 boxes
+OK image 8 32 32, 9840 checks, 5431440 boxes
+OK image 8 32 32, 7680 checks, 4511760 boxes
+Checking arbscalar_check.py
+Centered angular polynomial passed 73/100 1/20 0
+Centered angular polynomial passed 73/100 1/20 1
+Centered angular polynomial passed 1/2 73/1000 0
+Centered angular polynomial passed 1/2 73/1000 1
+Centered angular polynomial passed 8/25 79/1000 0
+Centered angular polynomial passed 8/25 79/1000 1
+Checking arbpde_check.py
+M upper at |m| = 0.30 < 1.002
+M upper at |m| = 0.40 < 1.008
+M upper at |m| = 0.50 < 1.021
+M upper at |m| = 0.60 < 1.045
+M upper at |m| = 0.70 < 1.086
+M upper at |m| = 0.72 < 1.097
+M upper at |m| = 0.73 < 1.103
+M upper at |m| = 0.80 < 1.156
+J .044 M 1.045 coefficient below .230
+J .044 M 1.103 coefficient below .242
+Q .06 M 1.045 coefficient below .340
+Q .06 M 1.103 coefficient below .359
+Q .085 M 1.045 coefficient below .415
+Q .085 M 1.103 coefficient below .438
+J .061 M 1.045 coefficient below .275
+J .061 M 1.103 coefficient below .290
+Q .105 M 1.045 coefficient below .471
+Q .105 M 1.103 coefficient below .497
+Checking arbroot_check.py
+Angular interpolation intervals 784
+Anchor at .69 [0.454491003075618050495272851792496792449283070, 0.454491003075618050495272851792496792449287740] [0.024557760241920502020680906317094065872147534, 0.024557760241920502020680906317094065872153038]
+Anchor at .69 [0.454491003075618050495272851792496792449283070, 0.454491003075618050495272851792496792449287740] [0.033885731901864073784604749603442199929709332, 0.033885731901864073784604749603442199929714806]
+Short bridge cells 145
+Remaining cells 163
+Centered dissipation checks passed.
+Checking arbenergy_check.py
+.58 5.85 8.44 8.719 .061 .105 2 .290 .497 .81056 .73 .745 .0085 28 terminal intervals
+.58 5.85 8.44 8.719 .061 .105 2 .290 .497 .81056 .745 .86 0 27 terminal intervals
+.58 5.85 8.44 8.719 .061 .105 2 .290 .497 0 .84 .86 0 5 terminal intervals
+.58 5.85 8.44 8.719 .061 .105 2 .290 .497 0 .86 .90 0 4 terminal intervals
+.617 6.52 9.86 10.143 .061 .105 4 .290 .497 .47 .86 .90 0 4 terminal intervals
+.632 7.64 11.78 12.0885 .044 .085 2 .243 .44 0 .90 .93 0 5 terminal intervals
+.68 8.3 13.7 13.7838 .044 .06 4 .243 .36 0 .90 .93 0 3 terminal intervals
+.68 8.3 13.7 13.7838 .044 .06 5 .243 .36 0 .90 .93 0 4 terminal intervals
+Short extra margin 13 terminal intervals
+Arbitrary-mean spectral correction checks passed.
+Checking rgeom_check.py
+Positive curvature integral at most 328911040715910849880 / 100000000000000000000000000
+Checking fnew_check.py
+Bessel bound 0.905856493624299
+Intermediate coefficient comparison passed
+Angular interpolation intervals 600
+Angular interpolation intervals 276
+Weights 2 .90 .93 .666 4 terminal intervals
+Weights 4 .90 .93 .766 .512 .201 0 .235 0 0 7 terminal intervals
+Weights 5 .90 .915 .7842 .568 .292 .115 .139 .089 .039 8 terminal intervals
+Weights 5 .915 .925 .7821 .574 .298 .118 .155 .108 .049 4 terminal intervals
+Weights 5 .925 .93 .7804 .576 .301 .120 .166 .122 .058 4 terminal intervals
+Heat bound at .044 [0.523210484454366362221948696691566813302226407, 0.523210484454366362221948696691566813342461834]
+Heat bound at .06 [0.751763719859363532551767069046516768172459009, 0.751763719859363532551767069046516768257911938]
+Heat bound at .085 [0.705414915275153779059010045965658087590057367, 0.705414915275153779059010045965658087691696302]
+Entropy integral [1.8063960968855909333025023765459162972063889, 1.80639609688559093330250237654591629763216122]
+Extended comparisons passed
+Checking fnew_gap.py
+Fixed time sigma .42 pivot 2 gap > .00054
+Fixed time sigma .42 pivot 4 gap > .00054
+Fixed time sigma .42 pivot 5 gap > .00054
+Fixed time sigma .45 pivot 2 gap > .00063
+Fixed time sigma .45 pivot 4 gap > .00063
+Fixed time sigma .45 pivot 5 gap > .00063
+Checking anchor_check.py
+Upper bound for J(.061) [0.493754336528231890351759843868036734763137979, 0.493754336528231890351759843868036734810582492]
+Upper bound for Q(.105) [0.673591583534345275826772305939604959875024654, 0.673591583534345275826772305939604959988005273]
+Both comparisons passed.
+Checking energy_check.py
+Angular interpolation intervals 1042
+J0, Q0 upper bounds [0.4937799999999999999999999999999999998215, 0.4937800000000000000000000000000000001976] [0.6736099999999999999999999999999999993685, 0.6736100000000000000000000000000000001209]
+Coefficients [0.3844610127257048786223836525647390801848, 0.3844610127257048786223836525647390877079] [0.06558168847404068230173031309907628470454, 0.06558168847404068230173031309907628874824] [0.142607836344539688828238917454700400366, 0.1426078363445396888282389174547004159766]
+Correlation intervals 12
+Angular interpolation intervals 490
+J0, Q0 upper bounds [0.4937799999999999999999999999999999998215, 0.4937800000000000000000000000000000001976] [0.6736099999999999999999999999999999993685, 0.6736100000000000000000000000000000001209]
+Coefficients [0.4219337689178942515736150881319801092163, 0.4219337689178942515736150881319801174918] [0.05722665102214068516106420414196134918293, 0.05722665102214068516106420414196135261537] [0.1284563872929800647240461985943849629386, 0.1284563872929800647240461985943849823107]
+Correlation intervals 75
+Angular interpolation intervals 490
+J0, Q0 upper bounds [0.4937799999999999999999999999999999998215, 0.4937800000000000000000000000000000001976] [0.6736099999999999999999999999999999993685, 0.6736100000000000000000000000000000001209]
+Coefficients [0.4021814912767643082581678116479231319464, 0.4021814912767643082581678116479231394696] [0.07876807657666650285543597037711880744342, 0.0787680765766665028554359703771188107348] [0.1294882913558117049090288073831856350687, 0.1294882913558117049090288073831856535005]
+Correlation intervals 44
+Energy checks passed
+Checking ninth_check.py
+Angular interpolation intervals 418
+Coefficients [0.4622713230163292111955244926857406342961, 0.4622713230163292111955244926857406470855] [0.0309371846247019958097242749888084351473, 0.03093718462470199580972427498880844784263] [0.007804084330932254082423128816332205658728, 0.007804084330932254082423128816332205858562] [0.1169768561130372842881681625508365622386, 0.1169768561130372842881681625508366008888]
+Correlation intervals 60
+Compressed fiber check passed
+Checking constants_check.py
+First coefficient polynomial and threshold checks passed.
+Exceptional fiber and Gaussian gap constants passed.
+All checks passed.
