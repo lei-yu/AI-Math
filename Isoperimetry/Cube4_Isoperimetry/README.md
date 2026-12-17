@@ -10,7 +10,10 @@ The manuscript studies relative Euclidean perimeter in the open unit cube. The p
 - Sections 9–12 treat the final transition. Section 11 derives the coupled perimeter bound. The last test in Section 12 uses `trace4/gains.hpp`.
 - Section 13 assembles the profile, classification and rectangular box results. Appendices A and B give supplementary estimates. Appendix C lists the numerical checks.
 
-## Building the manuscript
+## Manuscript
+
+- [PDF](Cube4_Isoperimetry.pdf)
+- [LaTeX source](Cube4_Isoperimetry.tex)
 
 Run the following commands from the extracted directory with a standard TeX Live installation including Latin Modern, AMS packages, microtype, booktabs and TikZ. The diagram is drawn directly in LaTeX. The generated bibliography and compiled PDF are included.
 
@@ -20,11 +23,6 @@ bibtex Cube4_Isoperimetry
 pdflatex -halt-on-error Cube4_Isoperimetry.tex
 pdflatex -halt-on-error Cube4_Isoperimetry.tex
 ```
-
-## Manuscript
-
-- [PDF](Cube4_Isoperimetry.pdf)
-- [LaTeX source](GaussianIsoperimetry.tex)
   
 ## Reproducing the finite estimates
 
