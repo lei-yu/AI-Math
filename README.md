@@ -34,7 +34,7 @@ The manuscripts collected here have been developed with substantial assistance f
 
 The extent of human review and independent verification may vary across manuscripts. Some results rely on computer-assisted proofs, for which verification programs and computational certificates are provided where available.
 
-These manuscripts should be regarded as research outputs at various stages of verification rather than necessarily as fully validated mathematical results. They are going to be verified in Lean as soon as possible. Readers are encouraged to examine the arguments independently. 
+These manuscripts should be regarded as research outputs at various stages of verification, rather than as fully validated mathematical results. We intend to verify them rigorously, although formal verification in Lean may take considerable time. In the meantime, readers are encouraged to examine the arguments independently.
 
 Corrections, comments, alternative proofs, and independent verification are particularly welcome.
 
