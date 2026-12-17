@@ -21,6 +21,11 @@ pdflatex -halt-on-error Cube4_Isoperimetry.tex
 pdflatex -halt-on-error Cube4_Isoperimetry.tex
 ```
 
+## Manuscript
+
+- [PDF](Cube4_Isoperimetry.pdf)
+- [LaTeX source](GaussianIsoperimetry.tex)
+  
 ## Reproducing the finite estimates
 
 Use Python 3 with NumPy and a C++17 compiler supporting signed 128-bit integers and undefined behavior sanitization. The recorded run used Python 3.12.16, NumPy 2.3.5 and GCC 14.2.0. Keep all assertions enabled and preserve the directory structure. No external data or optimization solver is needed.
