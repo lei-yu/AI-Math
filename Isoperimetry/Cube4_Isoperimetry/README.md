@@ -2,6 +2,11 @@
 
 The manuscript studies relative Euclidean perimeter in the open unit cube. The portions of a set's boundary lying on the faces of the cube have zero cost.
 
+## Manuscript
+
+- [PDF](Cube4_Isoperimetry.pdf)
+- [LaTeX source](Cube4_Isoperimetry.tex)
+  
 ## Reading guide
 
 - Section 1 gives the proposed profile, the classification of minimizing regions, a diagram of the transitions, and a comparison for boxes. Sections 1.2 and 1.3 discuss the history of the problem and the origins of the methods.
@@ -9,20 +14,6 @@ The manuscript studies relative Euclidean perimeter in the open unit cube. The p
 - Sections 6–8 treat the middle transition. The radial moment coefficients for Section 7 are in `radial/radial_duals.json`.
 - Sections 9–12 treat the final transition. Section 11 derives the coupled perimeter bound. The last test in Section 12 uses `trace4/gains.hpp`.
 - Section 13 assembles the profile, classification and rectangular box results. Appendices A and B give supplementary estimates. Appendix C lists the numerical checks.
-
-## Manuscript
-
-- [PDF](Cube4_Isoperimetry.pdf)
-- [LaTeX source](Cube4_Isoperimetry.tex)
-
-Run the following commands from the extracted directory with a standard TeX Live installation including Latin Modern, AMS packages, microtype, booktabs and TikZ. The diagram is drawn directly in LaTeX. The generated bibliography and compiled PDF are included.
-
-```sh
-pdflatex -halt-on-error Cube4_Isoperimetry.tex
-bibtex Cube4_Isoperimetry
-pdflatex -halt-on-error Cube4_Isoperimetry.tex
-pdflatex -halt-on-error Cube4_Isoperimetry.tex
-```
   
 ## Reproducing the finite estimates
 
