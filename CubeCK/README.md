@@ -3,6 +3,12 @@
 
 Lei Yu, Nankai University • December 16, 2026
 
+
+## Manuscript
+
+- [PDF](Cube_CK.pdf)
+- [LaTeX source](Cube_CK.tex)
+
 Theorem 1 compares every measurable binary function of a uniform point in (0,π)^n to a coordinate cut at the midpoint, at all positive times for the Neumann heat semigroup with generator Δ. The correlation parameter is exp(−t), or exp(−π²τ) on the unit cube. Information is measured in nats. No constraint is imposed on the probability of the bit. Equality characterizes coordinate half slabs up to reflection and null sets.
 
 Theorem 2 is the order-two noise stability result. For an arbitrary measurable set E the variance of its posterior is maximal exactly for coordinate half slabs. At half volume this is equivalent to both the one-sided and two-sided second-moment inequalities. By reversibility the two-copy experiment uses time 2t. Theorem 5 proves a comparison for two sets with sharp Gaussian correlation and identifies the equality cases.
