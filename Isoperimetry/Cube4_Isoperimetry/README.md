@@ -1,6 +1,6 @@
 # Relative Isoperimetry in the Four-Dimensional Cube
 
-The manuscript studies relative Euclidean perimeter in the open unit cube. The portions of a set's boundary lying on the faces of the cube have zero cost.
+The manuscript resolves the problem of relative Euclidean perimeter in the open unit cube. The portions of a set's boundary lying on the faces of the cube have zero cost.
 
 ## Manuscript
 
