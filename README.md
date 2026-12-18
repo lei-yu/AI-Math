@@ -10,27 +10,27 @@ The primary purpose of this archive is to document the capabilities and limitati
 
 ## Research Manuscripts
 
-### 1. Noise Stability on the Hypercube: Order 1/2
+### 1. [Noise Stability on the Hypercube: Order 1/2](NoiseStability)
 
-**Lei Yu**, December 14, 2026. [Folder](NoiseStability)
+**Lei Yu**, December 14, 2026.
 
 Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [arXiv:2611.00868](https://arxiv.org/abs/2611.00868)
 
-### 2. Exact Gaussian Isoperimetry in Infinite Product Spaces
+### 2. [Exact Gaussian Isoperimetry in Infinite Product Spaces](Isoperimetry/GaussianIsoperimetry/)
 
-**Lei Yu**, December 14, 2026. [Folder](Isoperimetry/GaussianIsoperimetry/)
+**Lei Yu**, December 14, 2026.
 
-### 3. Relative Isoperimetry in the Four-Dimensional Cube
+### 3. [Relative Isoperimetry in the Four-Dimensional Cube](Isoperimetry/Cube4_Isoperimetry/)
 
-**Lei Yu**, December 16, 2026. [Folder](Isoperimetry/Cube4_Isoperimetry/)
+**Lei Yu**, December 16, 2026.
 
-### 4. Mutual Information and Noise Stability on the Continuous Cube under Neumann Heat Flow
+### 4. [Mutual Information and Noise Stability on the Continuous Cube under Neumann Heat Flow](CubeCK)
 
-**Lei Yu**, December 16, 2026. [Folder](CubeCK)
+**Lei Yu**, December 16, 2026.
 
-### 5. Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel
+### 5. [Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel](UDCP)
 
-**Lei Yu**, December 18, 2026. [Folder](UDCP)
+**Lei Yu**, December 18, 2026.
 
 ## AI Use and Verification
 
