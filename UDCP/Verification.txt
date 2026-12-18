@@ -1,0 +1,76 @@
+Running cert.py
+Verified using exact fractions.
+1.2461e-12 < gap < 1.2462e-12
+1.4601480291382 < 1+H(u) < 1.4601480291383
+
+Running pentagon.py
+Seed graphs and all 205 mixed collisions checked.
+Asymptotic lower bound in units of 10^-15: 1321073058280929
+Length 1200 lower bound in units of 10^-15: 1321007859692136
+Length 2400 lower bound in units of 10^-15: 1321040458986532
+Length 4800 lower bound in units of 10^-15: 1321056758633731
+Length 9600 lower bound in units of 10^-15: 1321064908457330
+Length 19200 lower bound in units of 10^-15: 1321068983369130
+Length 38400 lower bound in units of 10^-15: 1321071020825029
+Length 76800 lower bound in units of 10^-15: 1321072039552979
+
+Running udcp_lower.py
+Seed verified for both orientations and all 205 mixed collisions.
+Original binary-state packing, in units of 10^-15: 1321075709616012
+Improved patterns verified and used: 77
+Lower bound in units of 10^-15: 1321077470051752
+Finite code length 3311616 rate > 1.32107741
+
+Running udcp_obstruction.py
+Averaged tests verified at rate 719/500 boxes 26197 maximum depth 26
+Auxiliary-history test gives a bound below 1.408.
+
+Running udcp_baseline.py
+Number of projected inequalities: 17
+Interpolation allowance in units of 1e-12: 2054506
+Numerator: 2524905312319957106933005643622817285425280
+Denominator: 1731301781200000000000000000000000000000000
+Capacity upper bound in units of 1e-12: 1458385441370
+
+Running udcp_upper.py
+Number of projected inequalities: 9
+Interpolation allowance in units of 1e-12: 2374215
+Numerator: 978696393631729046234893930910171052543168
+Denominator: 671341388800000000000000000000000000000000
+Capacity upper bound in units of 1e-12: 1457822219752
+
+Running udcp_delta.py
+All 80 response inequalities verified.
+Row 6 verified at all 501 nodes.
+Row 9 verified at all 501 nodes.
+Under Delta < 10^-9 the lower bound would be 164591/150000000000000
+Uniform conclusion: Delta >= 10^-9.
+Sum rate from Corollary 5.2 alone < 1.457822219066
+
+Running udcp_endpoints.py
+Finished priority row 0
+Finished priority row 1
+Finished priority row 2
+Finished priority row 3
+Finished priority row 4
+Finished priority row 5
+Finished priority row 6
+Finished priority row 7
+Finished priority row 8
+Finished priority row 9
+Finished priority row 10
+Finished priority row 11
+Finished priority row 12
+Numerator: 3914399162473067518041955965139492322172672
+Denominator: 2685365555200000000000000000000000000000000
+Endpoint upper bound in units of 1e-12: 1457678324239
+
+Running udcp_endpoint_gap.py
+Endpoint divergence lower bound in units of 10^-12: 4320
+Final upper bound < 1.457678321288
+
+Running udcp_response.py
+Fixed-order constant > 1.44939.
+Averaged constant in units of 10^-9: 1453314809
+Delta > 10^-5 for R <= 1.45.
+

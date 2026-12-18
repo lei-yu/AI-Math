@@ -1,0 +1,2227 @@
+\documentclass[11pt,a4paper]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Czero}{\mathcal C}
+\newcommand{\Cs}{C_{\Sigma}}
+\newcommand{\Csy}{C_{\mathrm{sym}}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cE}{\mathcal{E}}
+\DeclareMathOperator{\dist}{d_H}
+
+
+\newcommand{\HH}{\mathsf H}
+\newcommand{\si}{\{-1,1\}}
+\DeclareMathOperator{\supp}{supp}
+
+\title[Bounds for uniquely decodable code pairs]{Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel}
+\author{Lei Yu}
+\thanks{L. Yu is with the School of Statistics and Data Science, LPMC, KLMDASR,
+and LEBPS, Nankai University, Tianjin 300071, China (e-mail: leiyu@nankai.edu.cn).}
+\date{}
+
+\hypersetup{pdftitle={Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel},pdfauthor={Lei Yu}}
+\begin{document}
+\raggedbottom
+\subjclass[2020]{94A40, 94B65, 05D05}
+\keywords{Binary adder channel, zero-error capacity, uniquely decodable code pairs,
+conditional coupling, Shannon capacity of graphs, code constructions}
+
+\begin{abstract}
+We obtain $1.32107747<C_\Sigma<1.457679$ for the zero-error sum
+capacity of the two-user binary adder channel without feedback.
+We apply opposite-order couplings to the codebooks and to their
+random coordinate projections. Independently sampled auxiliary
+histories allow the coupling parameters to reflect the conditional
+law of each user at each coordinate. An entropy inequality
+for projected outputs links the resulting constraints at different
+retention probabilities. We give a uniform positive lower bound
+on the normalized relative entropy for a fixed randomized coupling
+rule and a rate-dependent estimate for deterministic parameter choices. Varying the parameters within each priority interval leads
+to the final converse. We also show that a pair of rate $1.438$
+with collisions satisfies an entire family of averaged tests,
+and identify a stronger test that detects these collisions.
+For achievability we use a six-coordinate confusability graph consisting
+of a pentagon and eighteen isolated vertices. A four-state choice
+of group scores and orientations gives explicit finite codes and
+an improved limiting rate. We determine the exact asymptotic rate
+when the first codebook and the permitted second-user templates
+are fixed. Integer certificates accompany the numerical bounds.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+The binary adder channel is a basic model of noiseless multiple-access
+communication. Two senders independently choose binary input words, and
+the receiver observes their coordinatewise integer sum. Although the
+channel itself introduces no randomness, different input pairs may
+produce the same output. Zero-error communication therefore asks for two
+codebooks whose pairwise sums are all distinct. Such codebooks are also
+called uniquely decodable code pairs (UDCPs), and their study connects
+coding theory with extremal set theory and additive combinatorics.
+
+\subsection{Background and related work}
+
+The distinction between vanishing error and zero error is substantial.
+The ordinary Shannon capacity region is given by
+$0\le R_i\le1$, $R_1+R_2\le3/2$. Requiring injectivity for every
+message pair leads to a different problem. The length-two construction of Lindstr\"om~\cite{Lindstrom}
+with message product six gives a sum rate of $\tfrac12\log 6$.
+Mattas and \"Osterg\aa rd~\cite{MO} subsequently obtained a
+six-coordinate code with message product 240. Balogh, Nguyen,
+\"Osterg\aa rd, White, and Wigal~\cite{BNOWW} used complement
+gluing to obtain the sum rate $1.318446971988\ldots$.
+
+For decades, the best known upper bound on the zero-error sum
+capacity was $3/2$, inherited from the Shannon capacity region. 
+In a breakthrough, Zhang~\cite{Zhang} improved this longstanding
+upper bound to approximately $1.4884$ by projecting unique-sum
+pairs. Subsequently, Yu~\cite{Yu} established the bounds
+\[
+1.318639029203<C_\Sigma<1.480063425539
+\]
+using a weighted construction and a continuous projection
+converse. A computational report~\cite{catalog} further describes
+a construction achieving a sum rate exceeding $1.319718286257$.
+Our proofs in the present paper are independent of this computational result.
+
+\subsection{The boundary near a unit individual rate}
+
+A complementary question asks how much information the second
+sender can transmit when the first sender's rate tends to one.
+Write $C_{\rm corner}=\max\{r:(1,r)\in\Czero\}$ for the closed
+region defined in Section~\ref{sec:model}. At any fixed blocklength,
+$|A|=2^n$ forces $|B|=1$. Indeed, two distinct words $b,b'\in B$
+would also belong to $A$, giving the collision $b+b'=b'+b$.
+In the limit, however, the first codebook may have size
+$2^{n-o(n)}$ while occupying a vanishing fraction of the cube.
+
+Kasami, Lin, Wei, and Yamamura~\cite{KLWY} achieved $(1,1/4)$
+asymptotically. Wiman~\cite{Wiman} raised the second rate to
+$0.2563$ using subset sums. The underlying construction illustrates
+why the two rates can coexist. Given a weight vector, take one
+binary representative of each distinct weighted sum for $A$, and
+take a single level set of the weighted sum for $B$. Applying the
+weight vector to a received sum identifies the first word and hence
+the second. The challenge is to obtain both many distinct sums and
+a large level set from the same weights.
+
+On the converse side, Urbanke and Li~\cite{UL} obtained the bound
+$C_{\rm corner}<0.49216$, and Ordentlich and Shayevitz~\cite{OS}
+improved it to $0.4798$ using multiset-union-free families.
+Austrin, Kaski, Koivisto, and Nederlof~\cite{AKKN} obtained the
+explicit estimate
+\[
+ (1-\epsilon,R_2)\in\Czero
+ \quad\Longrightarrow\quad R_2\le0.4228+\sqrt{\epsilon}.
+\]
+Their argument compares estimates on the probability of a
+codebook rectangle under correlated binary inputs.
+Ordentlich, Polyanskiy, and Shayevitz~\cite{OPS} calculated that a
+conjectured improvement of the rectangle estimate would yield
+$0.4177$ at the corner. Yu, Anantharam, and Chen~\cite[Theorem~5
+and the discussion following (54)]{YAC} obtained an unconditional
+outer bound for $(1-\epsilon,R_2)$. At $\epsilon=0$ they report
+$R_2\le0.4177$ by taking the correlation parameter $\rho=0.6933$.
+Thus these results give
+\[
+ 0.2563\le C_{\rm corner}\le0.4177.
+\]
+By symmetry the same bounds apply at the opposite corner.
+The distinction from the sum-rate problem is quantitative.
+At $R_1=1$ the sum bound in Theorem~\ref{thm:main} alone gives
+$R_2<0.457678321288$, whereas the corner bound controls only
+one endpoint of the boundary.
+
+\subsection{Approach of this paper}
+
+In the present paper, we exploit both the sum and difference maps,
+which are injective for any UDCP. We apply the opposite-order
+gluing construction introduced for exact common information
+in~\cite[Lemma~1 and Remark~2]{YuECI} to preserve the input
+marginals while controlling the entropy of these two outputs.
+For the construction, an induced pentagon in a small confusability
+graph enables us to use the classical Shannon-capacity phenomenon
+\cite{Shannon,Lovasz} within the binary adder channel.
+
+\subsection{Main results and proof strategy}
+
+Let $\Cs$ denote the zero-error sum capacity and let $\Csy$ denote the
+largest common rate of the two users. Precise definitions appear in
+Section~\ref{sec:model}.
+
+\begin{theorem}[Main result]\label{thm:main}
+For the two-user binary adder channel without feedback,
+\begin{equation}\label{eq:main-summary}
+1.32107747005175<\Cs<1.457678321288.
+\end{equation}
+Moreover, $\Csy=\Cs/2$, and hence
+\[
+0.660538735025875<\Csy<0.728839160644.
+\]
+The lower bound is established by a sequence of explicit code pairs.
+One finite code in this sequence has length $3\,311\,616$ and sum rate
+greater than $1.32107741$. The converse holds at every blocklength.
+\end{theorem}
+
+\begin{proof}
+The upper and lower bounds follow from Theorems~\ref{thm:endpoints}
+and~\ref{thm:four}, respectively. The identity for symmetric capacity
+follows from Proposition~\ref{prop:region}.
+\end{proof}
+
+The converse has two stages. First, we construct coupled laws for
+the two input vectors by exposing their coordinates in opposite
+orders. A pointwise entropy inequality reduces the analysis to a
+single scalar parameter and gives the upper bound
+$1.4601480291383$. Second, we keep track of the conditional probabilities
+at different depths of a random coordinate order. A weighted sum
+of the full-order inequality, seventeen projected inequalities, and
+a subset entropy bound first gives $C_\Sigma<1.458386$. We then
+use independent copies of the histories to select the coupling
+parameters before gluing. With nine projections, this yields
+$\Cs<1.457823$. Retaining the relative entropy in the argument
+gives Corollary~\ref{cor:kl}. We prove a uniform gap for that
+rule in Theorem~\ref{thm:uniform}. Theorem~\ref{thm:response}
+gives an explicit rate-dependent bound and a version for deterministic
+parameters. A refinement that varies the
+parameter vectors within the priority intervals yields the upper
+bound in~\eqref{eq:main-summary}.
+A concrete example in Theorem~\ref{thm:obstruction} shows how
+coordinate averaging can discard information needed to improve
+the converse further.
+
+The achievability argument starts with a six-coordinate alphabet
+whose confusability graph is the disjoint union of a pentagon and
+eighteen isolated vertices. Joint coding across consecutive pentagon
+positions already yields a sum rate greater than $1.32063659$.
+Two orientations of the alphabet can then be combined using a
+group score, giving a length-1200 code of rate greater than
+$1.32100785969$. Finally, allowing two scores in each of two
+orientations for selected groups yields the lower bound in~\eqref{eq:main-summary}.
+The asymptotic rate of the resulting restricted template problem
+is evaluated exactly using the pentagon's orthogonal representation.
+
+Section~\ref{sec:opposite} proves the scalar coupling converse.
+Section~\ref{sec:combined-coupling} sharpens it using random
+projections. Section~\ref{sec:limit} studies what averaging loses,
+bounds the relative entropy and proves the refined converse. Sections~\ref{sec:lower} and~\ref{sec:four} establish the two
+constructions, and Section~\ref{sec:restricted} characterizes the
+rate under the template restriction. The accompanying Python programs
+verify the finite calculations in the proof using exact arithmetic
+and directed rational enclosures.
+
+\section{Model, notation, and elementary bounds}\label{sec:model}
+
+
+The channel is
+\[
+Z=X_1+X_2,\qquad X_1,X_2\in\{0,1\},\qquad Z\in\{0,1,2\},
+\]
+where addition is over the integers. All logarithms and entropies are to
+base $2$, unless $\ln$ is written explicitly. The encoders do not have
+feedback.
+
+A length-$n$ zero-error code is a pair of nonempty sets
+$A,B\subseteq\{0,1\}^n$ such that $(\mathbf{a},\mathbf{b})\mapsto \mathbf{a}+\mathbf{b}$ is injective on
+$A\times B$. Equivalently,
+\begin{equation}\label{eq:diff}
+(A-A)\cap(B-B)=\{\mathbf{0}\}.
+\end{equation}
+Indeed, a collision $\mathbf{a}+\mathbf{b}=\mathbf{a}'+\mathbf{b}'$ is equivalent to
+$\mathbf{a}-\mathbf{a}'=\mathbf{b}'-\mathbf{b}$. Difference sets are symmetric about the origin.
+
+\begin{definition}[Zero-error capacity region]
+For a length-$n$ code pair $(A,B)$, write
+$r_1=n^{-1}\log|A|$ and $r_2=n^{-1}\log|B|$. Define
+\begin{equation}\label{eq:region-definition}
+\Czero:=\overline{\bigcup_{n\ge1}\ \bigcup_{(A,B)\text{ zero-error}}
+[0,r_1]\times[0,r_2]}.
+\end{equation}
+The sum and symmetric capacities are, respectively,
+\[
+\Cs:=\max_{(R_1,R_2)\in\Czero}(R_1+R_2),\qquad
+\Csy:=\max\{R:(R,R)\in\Czero\}.
+\]
+\end{definition}
+
+\begin{proposition}[Basic properties]\label{prop:region}
+The region $\Czero$ is compact, convex, downward closed, and invariant
+under exchanging its coordinates. It contains $(1,0)$ and $(0,1)$
+and is a subset of $[0,1]^2$. Moreover, $\Csy=\Cs/2$.
+\end{proposition}
+\begin{proof}
+The individual bounds follow from $|A|,|B|\le2^n$. Compactness and
+downward closure follow from the definition. Exchanging codebooks
+exchanges rates. The pair $(\{0,1\}^n,\{0^n\})$ gives $(1,0)$.
+Concatenating codes of lengths $n$ and $m$ gives the length-weighted
+average of their rate pairs. Repeating the two codes makes these
+weights dense in $[0,1]$, so taking the closure proves convexity.
+If $(R_1,R_2)$ maximizes the sum rate, convexity and symmetry show
+that $((R_1+R_2)/2,(R_1+R_2)/2)$ is achievable. Conversely, every
+symmetric rate $R$ satisfies $2R\le\Cs$.
+\end{proof}
+
+Define
+\[
+M(n):=\max\bigl\{|A||B|: A,B\subseteq\{0,1\}^n
+\text{ form a zero-error code}\bigr\}.
+\]
+Concatenation gives $M(n+m)\ge M(n)M(m)$, while $M(n)\le 3^n$.
+Consequently, the zero-error sum capacity satisfies
+\begin{equation}\label{eq:capacity}
+\Cs=\lim_{n\to\infty}\frac{1}{n}\log M(n)
+=\sup_{n\ge1}\frac{1}{n}\log M(n).
+\end{equation}
+
+\begin{proposition}[Classical elementary bounds]\label{prop:classical}
+One has
+\[
+\frac12\log6\le\Cs\le\frac32.
+\]
+\end{proposition}
+\begin{proof}
+The length-two pair $A=\{00,11\}$, $B=\{00,01,10\}$ has six
+distinct sums, proving the lower bound. For the upper bound, take
+independent uniform $X\in A$, $Y\in B$. Both $X+Y$ and $X-Y$ determine $(X,Y)$ by~\eqref{eq:diff}.
+Write $P_i=X_i\oplus Y_i$, where $\oplus$ denotes addition modulo two.
+For each coordinate, both the sum and difference determine $P_i$.
+Given $P_i=0$, the sum determines the input pair and the difference
+is constant. Given $P_i=1$, the roles are reversed. Therefore
+\[
+\HH(X_i+Y_i)+\HH(X_i-Y_i)
+=\HH(P_i)+\HH(X_i,Y_i)\le3.
+\]
+Entropy subadditivity, applied to both injective outputs and
+then averaged, yields $\log(|A||B|)\le3n/2$.
+Now use~\eqref{eq:capacity}.
+\end{proof}
+
+\section{Coupling the two inputs in opposite orders}\label{sec:opposite}
+
+Write the binary alphabet as $\si$ using the affine map $x\mapsto 2x-1$.
+A pair $A,B\subseteq\si^n$ is uniquely decodable if $(x,y)\mapsto x+y$
+is injective on $A\times B$. The map $(x,y)\mapsto x-y$ is then
+also injective, since $x-y=x'-y'$ implies $x+y'=x'+y$.
+All logarithms are to base two unless denoted by $\ln$. Write
+\[
+ R=\frac1n\log(|A||B|).
+\]
+Put
+$h(p)=-p\log p-(1-p)\log(1-p)$ with $0\log 0=0$. Define
+$H(s)=h((1-s)/2)$ for $-1\le s\le 1$, the entropy of a spin of
+mean $s$. We use $\HH$ for the entropy of random variables.
+
+\begin{theorem}[Opposite-order coupling converse]\label{thm:trans}
+Let $R\ge 1$ be the sum rate of a uniquely decodable pair and take
+$u\in[0,1]$ with $H(u)=R-1$. Then every $z\in[0,1-u]$ satisfies
+\begin{equation}\label{eq:trans-scalar}
+ 1+\frac{H(u+z)+H(u-z)}2\le H(z)+\frac{1-z}2 .
+\end{equation}
+In particular $\Cs<1.4601480291383$.
+\end{theorem}
+
+\subsection{An entropy bound before scalar reduction}
+For prescribed means $s,t\in[-1,1]$, a real $\beta$ and two spins $V,W$,
+define
+\[
+ M_\beta(s,t)=\max_{\E V=s,\ \E W=t}
+ \bigl\{\HH(V,W)+\beta\E[VW]\bigr\},\quad
+ \Phi_\beta(s,t)=\tfrac12(M_\beta(s,t)+M_{-\beta}(s,t))-H(s)-H(t).
+\]
+The maxima are over all joint laws with those means. Independence is
+admissible, so $\Phi_\beta\ge0$. Flipping a spin exchanges the signs
+of $\beta$, making $\Phi_\beta$ even in each argument.
+
+\begin{lemma}[Opposite orders]\label{lem:trans-order}
+Take independent uniform inputs $X\in A$ and $Y\in B$. Write
+$S_i=\E[X_i\mid X_{<i}]$ and $T_i=\E[Y_i\mid Y_{>i}]$ using the
+same order of coordinates on both sides. For any $\beta\ge 0$,
+\begin{equation}\label{eq:trans-pre}
+ R+\frac1n\sum_{i=1}^n\E\Phi_\beta(S_i,T_i)
+ \le\log(2\cdot 2^{-\beta}+2^\beta).
+\end{equation}
+For any permutation the same conclusion holds with a separate
+parameter $\beta_i\ge0$ at each position, in the form
+\begin{equation}\label{eq:per-coordinate}
+ R\le\frac1n\sum_{i=1}^n
+ \left[\log(2\cdot 2^{-\beta_i}+2^{\beta_i})
+ -\E\Phi_{\beta_i}(S_i,T_i)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each $\varepsilon\in\si$ and each pair of histories $x_{<i},y_{>i}$,
+choose a maximizing joint law $K_i^\varepsilon$ in $M_{\varepsilon\beta}$
+for the corresponding conditional means. Extend the one-input conditional
+laws arbitrarily at null histories. Using the opposite-order gluing
+construction of~\cite[Lemma~1 and Remark~2, Eq.~(19)]{YuECI}, define
+\[
+ P_\varepsilon(x,y)=\prod_{i=1}^n
+ K_i^\varepsilon(x_i,y_i\mid x_{<i},y_{>i}).
+\]
+To see that this product is a probability measure, fix $i$ and
+sum successively over $x_n,\ldots,x_{i+1}$. At step $j$, the factor
+$K_j^\varepsilon$ sums to $\Pr(Y_j=y_j\mid Y_{>j}=y_{>j})$,
+independent of every $x$ coordinate. Then sum over $y_1,\ldots,y_{i-1}$
+in this order. The resulting marginal is
+\[
+ \Pr(X_{<i}=x_{<i})\Pr(Y_{>i}=y_{>i})
+ K_i^\varepsilon(x_i,y_i\mid x_{<i},y_{>i}).
+\]
+In particular the total mass is one. Taking $i=n$ or $i=1$ shows that
+both input marginals are preserved. Also, taking the expectation of
+$-\log P_\varepsilon$ gives
+\[
+ \HH_{P_\varepsilon}(X,Y)+\varepsilon\beta
+ \sum_i\E_{P_\varepsilon}[X_iY_i]
+ =\sum_i\E M_{\varepsilon\beta}(S_i,T_i),
+\]
+where the right-hand expectation is under the original independent inputs.
+
+The same calculation works for any two input laws on the
+respective codebooks. The product of the two original input laws is
+used only to average functions of the two histories. For the earlier
+same-order coupling construction, see~\cite{YT}.
+
+Under $P_\varepsilon$, the output $D=X-\varepsilon Y$ determines
+$(X,Y)$. The weight $\varepsilon X_iY_i$ is $+1$ at $D_i=0$ and
+$-1$ at each of $D_i=\pm2$. Entropy subadditivity and nonnegativity
+of relative entropy with respect to the three probabilities proportional
+to $(2^{-\beta},2^\beta,2^{-\beta})$ thus give
+\[
+ \HH_{P_\varepsilon}(X,Y)+\varepsilon\beta
+ \sum_i\E_{P_\varepsilon}[X_iY_i]\le n\log(2\cdot2^{-\beta}+2^\beta).
+\]
+Average the two signs and use the chain rules for $X$ and $Y$ in opposite
+orders, which give $\sum_i\E[H(S_i)+H(T_i)]=nR$.
+For~\eqref{eq:per-coordinate} choose the local maximizers and
+the three output weights with $\beta_i$ at position $i$ throughout.
+The calculation uses no relation between the parameters at distinct
+positions.
+\end{proof}
+
+\subsection{A scalar extremum at one fair margin}
+Let $u(v)\in[0,1]$ be determined by $H(u(v))=v$ for $0\le v\le1$,
+and let $\mathcal G(v)=1-u(v)^2$. The function $\mathcal G$ is increasing, convex,
+and log-concave. Indeed, for $a=\operatorname{arctanh}(u(v))>0$,
+\[
+ \mathcal G'(v)=2\ln(2)\frac{\tanh a}{a},
+ \qquad (\ln \mathcal G)'(v)=\ln(2)\frac{\sinh(2a)}a.
+\]
+As $v$ increases, $a$ decreases. The two assertions follow respectively
+from the decrease of $\tanh a/a$ and the increase of $\sinh(2a)/a$
+on the positive axis. At $v=0,1$ use continuity of $\mathcal G$.
+
+\begin{lemma}\label{lem:trans-fair}
+For $\beta\ge0$, the function $f_\beta(v)=\Phi_\beta(0,u(v))$
+is convex and nondecreasing on $[0,1]$. Moreover
+\begin{equation}\label{eq:trans-fair}
+ \Phi_\beta(s,t)\ge f_\beta\big((H(s)+H(t)-1)_+\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We may take $s,t\ge0$. For means in the interior and a prescribed
+correlation $r=\E[VW]$, the four joint probabilities are
+$(1+is+jt+ijr)/4$ for $i,j\in\si$.
+The maximizing law has full support by the infinite one-sided entropy
+slope toward the product law at a zero probability. Strict concavity
+makes the maximizer unique. For $\beta>0$ its correlation solves
+\[
+ \frac{(1+r)^2-(s+t)^2}{(1-r)^2-(s-t)^2}=2^{4\beta}.
+\]
+Put $c=\coth(2\beta\ln 2)>1$. The solution is
+$r=c-\sqrt{c^2-1+s^2+t^2-2cst}$ since the larger root exceeds one.
+Differentiating the optimum value in $\beta$ gives $r$, as the
+derivative in the correlation vanishes. Flipping the second spin
+in $M_{-\beta}$ now yields, with $D=c^2-1+s^2+t^2$,
+\begin{equation}\label{eq:trans-d}
+ \partial_\beta\Phi_\beta(s,t)=
+ c-\tfrac12\big(\sqrt{D-2cst}+\sqrt{D+2cst}\big).
+\end{equation}
+The formula extends to deterministic margins by substitution, where
+both sides vanish.
+
+Put $v=(H(s)+H(t)-1)_+$ and $w=u(v)$. If $v>0$, log-concavity
+of $\mathcal G$ at fixed sum of its arguments gives
+$\mathcal G(H(s))\mathcal G(H(t))\ge \mathcal G(1)\mathcal G(v)=\mathcal G(v)$, since the minimum of a concave
+function on a segment occurs at an endpoint. This also holds if $v=0$.
+Consequently
+\[
+ w^2\ge s^2+t^2-s^2t^2\ge\max\{s^2,t^2\}.
+\]
+Set $K=c^2-1+w^2$. Then $2K\ge D$ and
+\[
+ K(D-K)=(c^2-1+w^2)(s^2+t^2-w^2)\le c^2s^2t^2.
+\]
+Here $s^2+t^2-w^2\le s^2t^2$ and $K\le c^2$, with the
+inequality automatic if $D-K<0$. It follows that $D^2-4c^2s^2t^2\le(2K-D)^2$, or
+$\tfrac12(\sqrt{D-2cst}+\sqrt{D+2cst})\le\sqrt K$ by squaring.
+Thus
+\[
+ \partial_\beta\Phi_\beta(s,t)
+ \ge c-\sqrt{c^2-\mathcal G(v)}=\partial_\beta f_\beta(v).
+\]
+For each $\beta>0$ the middle expression is increasing and convex
+in $v$ by composition. Integrate from zero, using $\Phi_0=0$ and
+continuity there, to obtain both claims.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:trans}]
+By Lemmas~\ref{lem:trans-order} and~\ref{lem:trans-fair}, Jensen's
+inequality and the two chain rules give
+\[
+ R+f_\beta(R-1)\le\log(2\cdot2^{-\beta}+2^\beta).
+\]
+Here $R+f_\beta(R-1)=M_\beta(0,u)$ by symmetry. Let the first spin be
+fair and let the conditional mean of the second spin given the first
+spin $i$ be $u+iz$. This gives an admissible law of correlation $z$.
+For $z<1$, choose $\beta=\tfrac12\log(2(1+z)/(1-z))$. Then
+\[
+ 1+\tfrac12\big(H(u+z)+H(u-z)\big)+\beta z
+ \le H(z)+\tfrac{1-z}2+\beta z,
+\]
+as claimed. If $u=0$, letting $z$ tend to one from below would give $1\le0$.
+Thus $u=0$ cannot occur.
+
+Take the exact decimals
+$u_0=0.805543024773$ and $z_0=0.13887451217$. They satisfy
+\begin{align*}
+ 1.4601480291382<1+H(u_0)&<1.4601480291383,\\
+ 1+\tfrac12\big(H(u_0+z_0)+H(u_0-z_0)\big)-H(z_0)-\tfrac{1-z_0}2
+ &>1.2461\cdot10^{-12}.
+\end{align*}
+For $R\ge 1+H(u_0)$ we have $u\le u_0$, so $z_0$ remains admissible.
+By evenness and concavity, $H(u+z_0)+H(u-z_0)$ is nonincreasing
+for $0\le u\le1-z_0$. This contradicts~\eqref{eq:trans-scalar},
+proving $\Cs\le 1+H(u_0)$.
+
+To check the two decimal inequalities using only rationals, write
+$x=2^k y$ with $1\le y<2$ for each logarithm. For both $y$ and $2$,
+set $t=(y-1)/(y+1)$ and bound $\ln y$ between
+$2\sum_{j=0}^{19}t^{2j+1}/(2j+1)$ and this sum plus
+$2t^{41}/(41(1-t^2))$. The accompanying \texttt{cert.py} gives
+the arithmetic.
+\end{proof}
+
+\section{Combining opposite-order couplings on random projections}
+\label{sec:combined-coupling}
+
+\begin{theorem}[Projection converse]\label{thm:combined-coupling}
+The zero-error sum capacity satisfies $\Cs<1.457823$.
+\end{theorem}
+
+Two features of the proof allow us to combine information across
+different projections. First, we index conditional distributions by
+the probability that a coordinate is omitted from a history.
+Independent random priorities then give exact integral identities at
+every blocklength. Second, a lower bound for the coupling gain
+separates the two histories. This permits changing the projection
+without preserving the joint distribution of the histories.
+
+\subsection{Two estimates for the coupling gain}
+Write
+\[
+ Z_\beta=\log(2\cdot 2^{-\beta}+2^\beta),\qquad
+ F_\beta(v)=\Phi_\beta(0,\sqrt{1-v})\quad(0\le v\le1).
+\]
+For $0\le p,q\le1/2$ write $b(p)=4p(1-p)$ and
+$\phi_\beta(p,q)=\Phi_\beta(1-2p,1-2q)$.
+
+\begin{lemma}\label{lem:gain}
+For $\beta\ge0$, the function $F_\beta$ is nondecreasing and convex, and
+\begin{equation}\label{eq:product-separable}
+ \phi_\beta(p,q)\ge F_\beta(b(p)b(q))
+ \ge F_\beta(b(p))+F_\beta(b(q))-F_\beta(1).
+\end{equation}
+Moreover, $\phi_\beta$ is concave in each argument separately.
+\end{lemma}
+\begin{proof}
+For $s=1-2p$ and $t=1-2q$, use the square-root comparison in the
+proof of Lemma~\ref{lem:trans-fair} with $w^2=s^2+t^2-s^2t^2$.
+It gives, for $c=\coth(2\beta\ln 2)$ and $\beta>0$,
+\[
+ \partial_\beta\Phi_\beta(s,t)\ge c-\sqrt{c^2-b(p)b(q)},
+ \qquad \partial_\beta F_\beta(v)=c-\sqrt{c^2-v}.
+\]
+The latter expression is increasing and convex in $v$. Integration
+from $\beta=0$ proves the first inequality and the assertions about
+$F_\beta$. Since $1-a\ge b-ab$ for $a,b\in[0,1]$, convexity and
+monotonicity give $F_\beta(1)-F_\beta(a)\ge F_\beta(b)-F_\beta(ab)$.
+
+For the last claim fix the marginal of $W$. The excess
+$M_\beta(s,t)-H(s)-H(t)$ is the maximum of
+$\beta\E[VW]-I(V;W)$ over channels $P_{V|W}$ inducing mean $s$.
+Mutual information is convex in the channel for a fixed input law,
+by the log-sum inequality. Mixing channels for two output means
+therefore gives concavity in $s$. Exchange the spins, average the
+two signs, and use the affine change of variables to obtain the claim.
+\end{proof}
+
+\subsection{Random histories and the entropy of projected outputs}
+Use the original independent uniform inputs $X,Y$. Choose $i$
+uniformly in $[n]$. For $0\le u\le1$, include each index other than
+$i$ in a set $T$ independently with probability $1-u$, independently
+of the inputs. For fixed $i,T$, let $p_u,q_u$ be the smaller
+conditional probabilities of $X_i$ given $X_T$ and $Y_i$ given $Y_T$,
+respectively. Expectations below include the choice of $i,T$.
+Write
+\[
+ r(u)=\E[h(p_u)+h(q_u)],\quad e(u)=\E\eta(p_u,q_u),\quad
+ \eta(p,q)=\tfrac12\big(h(p)+h(q)-h(p+q-2pq)\big).
+\]
+
+\begin{lemma}[Projection entropy constraint]\label{lem:projection}
+We have $\int_0^1r(u)\,du=R$ and
+\begin{equation}\label{eq:han-cost}
+ (1-u)e(u)\le uR-\int_0^u r(v)\,dv
+ \qquad(0\le u\le1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $S$ contain each of the $n$ coordinates independently with
+probability $s$. Put $A(s)=n^{-1}\E_S[\HH(X_S)+\HH(Y_S)]$.
+Differentiating the polynomial in the inclusion probabilities
+one variable at a time gives $A'(s)=r(1-s)$. Indeed, the derivative
+in the inclusion probability of $i$ is the expected entropy
+increment from adding $i$ to the remaining set, divided by $n$.
+As $A(1)=R$ and $A(0)=0$, the integral identity follows.
+
+Take $s=1-u$ and $D=X-\varepsilon Y$ for either sign.
+Injectivity gives $\HH(D)=nR$. The chain rule in a fixed coordinate
+order gives $\E_S\HH(D_S)\ge s\HH(D)$, since each retained index
+has probability $s$ and its retained past is a subset of its full
+past. This is the subset entropy inequality of Han. Hence
+\begin{align*}
+ n[A(s)-sR]&\ge\E_S\HH(X_S,Y_S\mid D_S)\\
+ &\ge\E_S\sum_{i\in S}\HH(X_i,Y_i\mid D_i,
+              X_{S\setminus\{i\}},Y_{S\setminus\{i\}}).
+\end{align*}
+The last step conditions each term of the chain rule on all the
+other inputs within $S$. Given these histories, the two current spins
+are independent. Both output signs reveal the product $X_iY_i$.
+At any fixed product exactly one sign distinguishes the input pair
+and the other gives a constant. Thus the average conditional
+uncertainty over the signs is $\eta(p_u,q_u)$. The last line,
+averaged over signs, is $ns e(u)$. Now $A(s)=R-\int_0^u r(v)\,dv$.
+\end{proof}
+
+\subsection{Opposite orders at different retention probabilities}
+Retain each coordinate independently with probability $s$.
+Give the retained coordinates independent uniform priorities on
+$[0,1]$ and order them by increasing priority. For a retained
+coordinate of priority $z$, let $P_{s,z}$ denote its smaller
+conditional probability on the $X$ side given the earlier retained
+coordinates of $X$, and $Q_{s,z}$ the corresponding probability
+on the $Y$ side given the later retained coordinates of $Y$.
+Equivalently, start with a uniform distinguished coordinate, fix
+its priority to be $z$, and sample the other retentions and priorities.
+The two histories are disjoint. Their marginal inclusion probabilities
+are $sz$ and $s(1-z)$. In particular
+\begin{equation}\label{eq:depth}
+ P_{s,z}\stackrel{\rm d}=p_{1-sz},\qquad
+ Q_{s,z}\stackrel{\rm d}=q_{1-s(1-z)}.
+\end{equation}
+We only assert the marginal identities.
+
+For any bounded measurable $\beta(z)\ge0$ we have
+\begin{equation}\label{eq:raw-average}
+ R\le (1-s)\log3+s\int_0^1
+ \big[Z_{\beta(z)}-\E\phi_{\beta(z)}(P_{s,z},Q_{s,z})\big]dz.
+\end{equation}
+Indeed, first fix the projection and priorities. On the retained
+coordinates use the gluing construction of
+Lemma~\ref{lem:trans-order} with the indicated parameter at each
+position. Its marginal and entropy calculations apply to arbitrary
+projected input laws. Extend the coupled laws to the deleted positions
+by sampling the two users independently conditional on their
+respective projections according to their original conditional laws.
+For a retained set $S$, this adds exactly
+$\HH(X_{S^c}\mid X_S)+\HH(Y_{S^c}\mid Y_S)$ to the coupled joint
+entropy, because gluing preserves each projected input marginal. The full output determines the input pair, and the deleted
+positions contribute at most $\log 3$ each to output entropy.
+Using the corresponding Gibbs weights separately on each retained
+coordinate and averaging gives~\eqref{eq:raw-average}. The projected
+pair itself need not have the unique-sum property.
+
+Let $d\in(0,1/2]$, $s=1-d$, and take a constant $\beta_*>0$.
+With $g(p)=F_{\beta_*}(b(p))$, the separable estimate
+in~\eqref{eq:product-separable} and a change of variables give
+\begin{equation}\label{eq:projected-separable}
+ R+\int_d^1\E[g(p_u)+g(q_u)]\,du
+ \le d\log3+(1-d)(Z_{\beta_*}+F_{\beta_*}(1)).
+\end{equation}
+
+\subsection{A variational bound}
+Choose finitely many triples $(d_j,\beta_j,\lambda_j)$ with
+$0<d_j\le1/2$, $\beta_j>0$ and $\lambda_j\ge0$. Define
+\begin{align*}
+ g_j(p)&=F_{\beta_j}(b(p)),\qquad
+ P_j=d_j\log 3+(1-d_j)(Z_{\beta_j}+F_{\beta_j}(1)),\\
+ G_u(p)&=\sum_{j:\,d_j\le u}\lambda_j g_j(p),\qquad
+ \Lambda=\sum_j\lambda_j.
+\end{align*}
+Let $k\ge0$ and let $\alpha\ge0$ be piecewise constant on $[0,1/2)$.
+Put $W(u)=\int_u^{1/2}\alpha(t)\,dt$. We will choose the coupling
+parameter separately for each position. For each $u$, take a finite
+list $\theta_b(u)>0$ and a probability vector $(\pi_b(u,q))_b$ for
+each $q\in[0,1/2]$. Assume these choices are piecewise constant
+in $u$ on a common finite partition and continuous in $q$. Define
+\begin{align}
+ C_{u,b}(p)&=Z_{\theta_b(u)}+\max_{0\le v\le1/2}
+ \{k(h(p)+h(v))-\phi_{\theta_b(u)}(p,v)-G_u(p)-G_1(v)\},
+ \label{eq:Cu}\\
+ L_u(p,q)&=\sum_b\pi_b(u,q) C_{u,b}(p),\notag\\
+ B(u)&=\max_{0\le p,q\le1/2}\big\{L_u(p,q)+L_u(q,p)
+ -W(u)(h(p)+h(q))-\alpha(u)(1-u)\eta(p,q)\big\}.
+ \label{eq:Bu}
+\end{align}
+In $L_u(p,q)$ the second argument determines the law of the
+parameter, while the first argument enters the maximization.
+The two arguments will come from independent histories on the same
+set of coordinates.
+
+\begin{proposition}[Auxiliary histories]\label{prop:variational}
+For these choices, every UDCP satisfies
+\begin{equation}\label{eq:paired-final}
+ \left(1+k+\Lambda-\int_0^{1/2}u\alpha(u)\,du\right)R
+ \le \sum_j\lambda_j P_j+\int_0^{1/2} B(u)\,du.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use all coordinates in the full-order step. Fix their priorities
+first. For a coordinate $i$ of priority $z=1-u>1/2$, let $T$ be
+its earlier indices. In the opposite orders these are the history
+of $X$ at $i$, and the complementary set $[n]\setminus(T\cup\{i\})$
+is the history of $Y$. Draw an auxiliary copy $\widetilde Y_T$ from
+the original marginal law of $Y_T$ and compute the smaller probability
+$q$ of $Y_i$ given $Y_T=\widetilde Y_T$. Choose $b$ according to
+$\pi_b(u,q)$ and set $\beta_i=\theta_b(u)$. For a coordinate of
+priority $z=u<1/2$, take $T$ to be its later indices and interchange
+$X,Y$ in this prescription. The null case $z=1/2$ can be assigned
+any fixed positive parameter.
+
+Draw all auxiliary data independently of the inputs, conditional on
+the priorities, and fix the resulting parameters \emph{before}
+gluing. For each realization we can apply~\eqref{eq:per-coordinate}. In particular the two actual
+histories still have their original product law in the local
+expectation. Now average the inequality over the auxiliary data
+and priorities.
+
+Add~\eqref{eq:projected-separable} with weights $\lambda_j$ and
+add $kR=k\int_0^1 r(v)\,dv$ on the two sides. Pair priorities $u$
+and $1-u$ for $u<1/2$. At priority $1-u$, the smaller conditional
+probability $p$ of the $X$ bit and the auxiliary $q$ have exactly the
+joint law of $(p_u,q_u)$. Indeed, for the distinguished coordinate,
+$T$ includes the other indices independently with probability $1-u$,
+and conditional on $i,T$ the two histories are independent with the
+prescribed laws. The actual shorter $Y$ history has inclusion probability
+$u$. Thus, by~\eqref{eq:depth}, the projected terms assign the penalty
+$G_u$ to $p$ and $G_1$ to the shorter history, since $1-u\ge d_j$
+for all $j$. Maximizing over the smaller probability $v$ from that
+shorter history gives the term $C_{u,b}(p)$. Averaging over $b$
+gives $L_u(p,q)$. The other priority gives the same expression with
+the arguments exchanged. Consequently
+\[
+ (1+k+\Lambda)R\le\sum_j\lambda_j P_j+
+ \int_0^{1/2}\E[L_u(p_u,q_u)+L_u(q_u,p_u)]\,du.
+\]
+Add the nonnegative slack in~\eqref{eq:han-cost} multiplied by
+$\alpha(u)$ and integrate over $0\le u<1/2$. Interchanging integrals
+gives the term $-\int_0^{1/2}W(u)r(u)\,du$. Moving the multiple
+of $R$ to the left and maximizing over the longer histories proves
+the claim.
+\end{proof}
+
+\subsection{A certificate for the upper bound}\label{sec:upper-check}
+Write $U=10^6$ and take $k=247314/U$. Each row $(l,w,a)$ in the first
+table specifies $(d_j,2^{2\beta_j},\lambda_j)=(l/48,w/U,a/U)$.
+Each row of the second table specifies $2^{2\theta_b(u)}=w_b/U$
+and $\alpha(u)=a/U$ starting at $u=l/48$ and continuing until
+the next row or $u=1/2$.
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+\multicolumn{3}{c}{Projected inequalities}\\
+$l$ & $w$ & $a$\\\midrule
+2 & 2789487 & 6808\\
+5 & 2989698 & 4412\\
+6 & 3095130 & 10983\\
+7 & 3095130 & 14759\\
+8 & 3204280 & 19108\\
+9 & 3317278 & 26176\\
+10 & 3317278 & 36074\\
+11 & 3434262 & 52417\\
+12 & 3555371 & 47513\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+\multicolumn{10}{c}{Full order with auxiliary histories and the entropy constraint}\\
+$l$ & $w_0$ & $w_1$ & $w_2$ & $w_3$ & $w_4$ & $w_5$ & $w_6$ & $w_7$ & $a$\\\midrule
+0 & 2698480 & 2383813 & 2214927 & 2088895 & 2026110 & 2000000 & 2000000 & 2000000 & 446599\\
+1 & 2728406 & 2490546 & 2370162 & 2238121 & 2141824 & 2018322 & 2000000 & 2000000 & 410496\\
+2 & 2816165 & 2655562 & 2454423 & 2359636 & 2259232 & 2093670 & 2000000 & 2000000 & 389818\\
+3 & 2836922 & 2730405 & 2518529 & 2447558 & 2350556 & 2171565 & 2055251 & 2000000 & 374044\\
+4 & 2836915 & 2831619 & 2567486 & 2508191 & 2433561 & 2238288 & 2122932 & 2013681 & 363051\\
+5 & 2836918 & 2836916 & 2638518 & 2557060 & 2517649 & 2297221 & 2182878 & 2071321 & 353403\\
+6 & 2727576 & 2836920 & 2759835 & 2593358 & 2554828 & 2347445 & 2228851 & 2131102 & 344458\\
+7 & 2591858 & 2836913 & 2822610 & 2636933 & 2623996 & 2396802 & 2277578 & 2193116 & 329864\\
+8 & 2539225 & 2836912 & 2836921 & 2676895 & 2655979 & 2435593 & 2315424 & 2293339 & 316109\\
+9 & 2441893 & 2619223 & 2836954 & 2740929 & 2694677 & 2501401 & 2378930 & 2404609 & 270756\\
+10 & 2324704 & 2540547 & 2836962 & 2791127 & 2741631 & 2573506 & 2449386 & 2530248 & 203851\\
+11 & 2227206 & 2395582 & 2596488 & 2818423 & 2808570 & 2638710 & 2539075 & 2701884 & 99115\\
+12 & 2134174 & 2325926 & 2498351 & 2836925 & 2836919 & 2683722 & 2617950 & 2836913 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The choices were obtained numerically. Only the listed integers and
+the following rules are needed in the verification. Use the probability
+grid $p_i=i^2/(2G^2)$ for $0\le i\le G=500$. For a node $p_i$ let
+$x_i$ be the fixed-point approximation to $h(p_i)$ described below.
+Set $y_i=\min\{7,\max\{0,7x_i\}\}$.
+Choose a random index in $\{0,\ldots,7\}$ supported on
+$\lfloor y_i\rfloor,\lceil y_i\rceil$ with mean $y_i$. Its law is
+$\pi(u,p_i)$. Between two consecutive probability nodes interpolate
+these probability vectors linearly in $p$. The approximations
+$x_i$ define the exact randomization rule, so no approximation of
+the selection probabilities needs to be justified.
+
+On each interval of constancy of $\alpha,\theta_b,G_u$, the objective
+in~\eqref{eq:Bu} at fixed $p,q$ is affine in $u$. Consequently $B$
+is convex on each such interval. The trapezoidal rule bounds its
+integral from above, using the one-sided values from the interior.
+The certificate subdivides each interval where $\alpha>0$ into
+16 equal parts. The last interval has $\alpha=0$ and a constant
+objective.
+
+On each grid interval the gap between $h$ and its chord is at most
+$6/(5G^2)$. For $i\ge1$, the second derivative bound gives
+$(2i+1)^2/(16i^2(1-p_i)G^2\ln2)$, which suffices by treating
+$i=1$ separately. On the first interval $[0,a]$ the gap for
+$-p\log p$ is at most $a/(\mathrm e\ln2)$, and that for
+$-(1-p)\log(1-p)$ is at most $a^2/(8(1-a)\ln2)$.
+The functions $\phi_\beta$ and $g_j$ are separately concave by
+Lemma~\ref{lem:gain}. The same holds for $\eta$, an average of
+conditional entropies of laws affine in either input probability
+with the other fixed. First restrict the maximization over $v$
+in~\eqref{eq:Cu} to the grid, at a cost of at most
+$k\cdot6/(5G^2)$ per occurrence of $C_{u,b}$, since the terms
+other than $kh(v)$ are convex in $v$. For the resulting functions,
+$C_{u,b}(p)-kh(p)$ is convex in $p$ as a maximum of convex functions.
+Thus $L_u(p,q)-kh(p)$ is convex in $p$ and piecewise affine in $q$
+on the grid intervals. In~\eqref{eq:Bu} subtract $k(h(p)+h(q))$
+from the objective. It is now separately convex on every grid
+rectangle, and interpolation costs at most two further chord errors.
+The total allowance is at most $4k\cdot6/(5G^2)$ in $B$,
+or $2k\cdot6/(5G^2)$ after integration.
+At the grid points we use the first inequality
+of~\eqref{eq:product-separable} to lower bound $\phi_\beta$.
+
+For an efficient lower bound on $F_\beta(v)$ use a uniform grid
+of $Q=1250$ divisions on $[0,1]$. On each interval extrapolate from
+its left endpoint with the previous secant slope, or slope zero on
+the first interval. Convexity and monotonicity justify this lower
+bound. The values at the nodes, and also those for $g_j$, use
+\[
+ s=\sqrt{1-v},\qquad z=c-\sqrt{c^2-v},\qquad
+ F_\beta(v)=\tfrac12(H(s+z)+H(s-z))+\beta z-H(s).
+\]
+This follows by using the optimal coupling at means $0,s$.
+
+Finally all fixed-point arithmetic has scale $M=10^{32}$.
+For $1\le y\le2$ put $a=(y-1)/(y+1)$. The program evaluates
+$2\sum_{j=0}^{39}a^{2j+1}/(2j+1)$ for $\ln y$ by rounding down
+the initial scaled power and each successive multiplication by
+$a^2$. Each scaled power loses less than $9/8$ units, each scaled
+summand loses less than $1+9/(4(2j+1))$ units, and the scaled tail
+is bounded by $2M3^{-81}/(81(1-1/9))<1$. Thus the total scaled
+error is less than $100$ units. Range reduction by exact powers of
+two and division by the approximation to $\ln2$ give absolute error
+below $10^3/M$ per binary logarithm. Integer square roots in the
+formulas for $(1-s)/2$ and $z/2$ give errors less than $2/M$ each.
+The bound $|h(a)-h(b)|\le h(|a-b|)$ controls errors even at the
+boundary. The allowance $10^{-19}$ used for each elementary value
+therefore covers its error, including integer roundings. The secant
+slopes use a lower bound minus an upper bound. All remaining maxima,
+weights and the final comparison use integer arithmetic with outward
+allowances as recorded in the program. More explicitly, each elementary
+value has allowance $E=10^{13}$ in units of $1/M$. For a lower
+bound on $F_\beta$ one subtracts $E$ at the left node and takes the
+nonnegative part of the previous increment reduced by $2E$.
+In~\eqref{eq:Cu} the two $h$ errors have coefficients $k$, and the
+$g_j$ errors on each side have total coefficient at most $\Lambda$.
+Since $k,\Lambda\le1$, adding $5E$ covers these errors and the
+rounding to the integer grid. The program adds an upper bound for $Z_{\theta_b(u)}$ and
+rounds each convex combination in $L_u$ upward. The estimate for $\eta$ uses the
+same elementary allowance before multiplication by a nonnegative
+weight. In the final maximization $W\le1/2$, and a further $5E$
+per trapezoidal contribution covers both $h$ errors and rounding.
+The program \texttt{udcp\_upper.py} evaluates the quotient in
+\eqref{eq:paired-final} with directed bounds. It checks that the
+coefficient on the left is positive and gives, after rounding up,
+\[
+ \Cs\le1.457822219752<1.457823.
+\]
+This proves Theorem~\ref{thm:combined-coupling}.
+
+For comparison, one can take a single parameter at each priority,
+independent of the auxiliary history. The certificate
+\texttt{udcp\_baseline.py} implements this special case of
+Proposition~\ref{prop:variational} with $17$ projections, $k=214011/U$,
+denominator $80$ for the priority breakpoints, $G=500$, $Q=2500$
+and eight trapezoidal subdivisions per nonconstant interval.
+Its arrays \texttt{SHIFTS} and \texttt{TABLE} specify the triples and
+the successive pairs $(w_0,a)$, with the same scaling conventions.
+It gives $\Cs\le 1.458385441370$.
+
+\section{Divergence gaps and dependence on the coordinate order}
+\label{sec:limit}
+
+We first give a refinement of the $\log3$ term in
+\eqref{eq:raw-average}. It also gives a way to test which information
+is lost in passing to random projections. The bound in
+Theorem~\ref{thm:combined-coupling} uses only the unrefined term.
+
+\subsection{Maximal correlation under gluing}
+For two finite-valued variables, maximal correlation is the
+supremum of the absolute correlation of real functions of the two
+variables with positive variances. We set it to zero if one variable
+is constant.
+\begin{lemma}[Maximal correlation under opposite-order gluing]
+Let $P$ be obtained by opposite-order gluing from two finite-alphabet laws
+and kernels $K_i$. Suppose that for each pair of input histories the
+maximal correlation of $K_i$ is at most $\rho\in[0,1]$. Then the maximal
+correlation of $P$ is at most $\rho$.
+\end{lemma}
+
+\begin{proof}
+Let $f(X)$ be centered. Write
+$F_i=\mathbb E_P[f(X)\mid X_{\le i},Y_{> i}]$ for $0\le i\le n$.
+Generate $X$ according to its own law and then, in decreasing order of
+$i$, draw $Y_i$ from $K_i$ conditioned on $X_i$ and the two histories.
+This generates $P$ and proves that, given $X_{\le i},Y_{>i}$, the
+variable $Y_i$ carries no additional information about $X_{>i}$.
+Consequently $F_{i-1}=\mathbb E_P[F_i\mid X_{<i},Y_{\ge i}]$.
+Put $B_i=\mathbb E_P[F_i\mid X_{<i},Y_{>i}]$ and
+$D_i=\mathbb E_P[(F_i-B_i)^2]$. Local maximal correlation gives
+\[
+ \mathbb E_P[(F_{i-1}-B_i)^2]\le\rho^2 D_i,\qquad
+ \mathbb E_P[F_i^2]-\mathbb E_P[F_{i-1}^2]\ge (1-\rho^2)D_i.
+\]
+Since $X_{<i}$ is independent of $Y_{\ge i}$ under $P$,
+\[
+ \mathbb E_P[f\mid Y_{\ge i}]-\mathbb E_P[f\mid Y_{>i}]
+ =\mathbb E_P[F_{i-1}-B_i\mid Y_{\ge i}].
+\]
+By Jensen's inequality and orthogonality of the martingale increments,
+$\mathbb E_P[F_0^2]\le\rho^2\sum_iD_i$. Telescoping the second
+inequality above and combining gives
+$\mathbb E_P[F_0^2]\le\rho^2\mathbb E_P[f^2]$, which suffices.
+\end{proof}
+
+For the Gibbs kernel in Lemma~\ref{lem:trans-order}, the local
+maximal correlation is at most $\tanh(\beta\ln 2)$.
+Indeed, if its four entries are $a,b,c,d$ in row-major order, the
+absolute correlation is
+\[
+ \frac{|ad-bc|}{\sqrt{(a+b)(c+d)(a+c)(b+d)}}
+ \le \frac{|\sqrt{ad}-\sqrt{bc}|}{\sqrt{ad}+\sqrt{bc}},
+\]
+by the arithmetic-geometric mean inequality on the two pairs of
+marginal factors. Since $ad/(bc)=2^{\pm4\beta}$ for interior margins,
+this gives the assertion. A deterministic margin has maximal
+correlation zero by convention.
+
+
+For a retained set $S$ and $i\notin S$, put
+$m_i=\E[X_i\mid X_S]$, $n_i=\E[Y_i\mid Y_S]$ under the original
+laws. With each coordinate retained independently with probability
+$s$, define
+\[
+ A_{\rm pred}(s)=\frac{1}{2n}\sum_i \E[m_i^2+n_i^2\mid i\notin S],
+\]
+using the distribution of $S$ on the other coordinates at $s=1$.
+Here and below the inner conditional means are formed for fixed
+sets. Write
+\[
+ \rho=\sup_{0\le z\le1}\tanh(\beta(z)\ln2).
+\]
+For $0\le v\le1$ put
+\[
+ J(v)=\inf_{\gamma\ge0}(Z_\gamma+\gamma v)
+     =H(w)+\frac{1+w}{2},\quad w=\min\{v,1/3\}.
+\]
+The formula for $J$ follows by differentiation.
+In~\eqref{eq:raw-average} one may replace $(1-s)\log3$ by
+\begin{equation}\label{eq:correction}
+ (1-s)J(\rho A_{\rm pred}(s)).
+\end{equation}
+Indeed, use the Gibbs bound at parameter $\gamma$ on the omitted
+coordinates after extending the coupling as before. Its contribution
+for one such coordinate is
+$Z_\gamma-\varepsilon\gamma\E_{P_\varepsilon}[m_i n_i]$.
+The product of the separate means cancels on averaging the signs.
+The remaining covariance in absolute value is at most
+$\rho(\E m_i^2+\E n_i^2)/2$ by the preceding lemma. Average over
+the projections and minimize over $\gamma$.
+
+
+\subsection{A code-dependent improvement before averaging}
+There is a quantitative way to retain information about individual
+coordinate orders. In the full-order step of
+Proposition~\ref{prop:variational}, fix the priorities and auxiliary
+random choices, giving a fixed parameter $\beta_i$ at each coordinate. For sign $\varepsilon$ let
+$P^D_\varepsilon$ be the distribution of $X-\varepsilon Y$ under
+the maximizing glued law. Let $Q$ be the product law with coordinate
+masses proportional to $(2^{-\beta_i},2^{\beta_i},2^{-\beta_i})$
+on $(-2,0,2)$. Define the following nonnegative quantity in bits per
+channel use, with expectation over all the priorities and auxiliary random choices,
+\[
+ \Delta=\frac1{2n}\E\sum_{\varepsilon\in\si}
+             D_{\rm KL}(P^D_\varepsilon\Vert Q).
+\]
+
+\begin{corollary}\label{cor:kl}
+For the nine projections of Section~\ref{sec:upper-check}, set $\kappa=26224273/18000000$. Every UDCP satisfies
+\[
+ R+\frac{\Delta}{\kappa}\le1.457822219752.
+\]
+\end{corollary}
+\begin{proof}
+Before averaging, the exact identity
+\[
+ \HH(P^D_\varepsilon)+\sum_i\beta_i\varepsilon
+ \E_{P_\varepsilon}[X_iY_i]
+ =\sum_i Z_{\beta_i}-D_{\rm KL}(P^D_\varepsilon\Vert Q)
+\]
+follows by expanding the divergence. Thus the right side of
+\eqref{eq:paired-final} can be decreased by $\Delta$.
+The coefficient on the left is $\kappa=26224273/18000000$.
+\end{proof}
+In particular, if $R$ is within $\delta$ of the certified upper
+bound, then $\Delta\le\kappa\,\delta$. This condition
+controls both dependence between output coordinates and deviations
+of their individual laws from the prescribed Gibbs marginals, since
+the divergence to a product equals the sum of the marginal divergences
+plus the sum of marginal entropies minus the joint entropy.
+\subsection{A concrete obstruction}
+Consider the following relaxation on pairs of nonempty codebooks.
+Keep the conditional probability laws of the actual independent
+uniform inputs, require~\eqref{eq:han-cost} for all $u$, and impose
+\eqref{eq:raw-average} with the improvement~\eqref{eq:correction}
+for every $s$ and every bounded nonnegative measurable priority
+function $\beta$. The parameter is allowed to depend on priority
+and retention probability. It is common to all coordinate identities
+at the same priority. This relaxation includes the one-parameter-per-priority
+tests used in the baseline calculation. It does not impose the
+auxiliary-history tests.
+
+\begin{theorem}\label{thm:obstruction}
+There is a length-$1000$ pair of binary codebooks of sum rate
+$1.438$ satisfying all the preceding averaged tests. The pair has
+collisions. Both the auxiliary-history test and the test with
+individually optimized parameters exclude it.
+\end{theorem}
+\begin{proof}
+Partition the coordinates into $500$ pairs. Let $E=\{00,11\}$
+and $U=\{0,1\}^2$. Use the Cartesian product of $62$ pairs of type
+$(E,E)$, $219$ of type $(E,U)$ and $219$ of type $(U,E)$.
+Each codebook has $2^{719}$ words. There is a collision even within
+one block, by interchanging $00$ and $11$.
+
+Let $D=2-R=0.562$. A bit in an $E$ block is determined exactly when
+its partner is revealed. Otherwise it is fair, as are all bits of
+$U$. Thus with $s=1-u$ we get
+\[
+ r(u)=2-2Ds,\qquad e(u)=(1-s)/2,\qquad A_{\rm pred}(s)=Ds.
+\]
+Indeed, both users have a fair bit in the common history test
+exactly when the partner is absent. In~\eqref{eq:han-cost} the
+two sides are $s(1-s)/2$ and $Ds(1-s)$, respectively.
+
+For a retained bit of priority $z$, the events that the partner is
+retained earlier and later are disjoint. The average probability of
+a deterministic margin in the two opposite histories is
+$Dsz+Ds(1-z)=Ds$. The gain then vanishes. Otherwise both margins
+are fair and the gain is $\log\cosh(\beta\ln2)$.
+Writing $t=\tanh(\beta\ln2)$, the integrand on the right of
+\eqref{eq:raw-average} becomes
+\[
+ \log(3-t)-\frac{Ds}{2}\log(1-t^2).
+\]
+The function $J$ is nondecreasing and $t\le\rho$. It therefore
+suffices to verify for every $0\le s\le1$ and $0\le t<1$ that
+\begin{equation}\label{eq:obstruct-test}
+ (1-s)J(Dst)+s\left[\log(3-t)-\frac{Ds}{2}\log(1-t^2)\right]
+ >1.438.
+\end{equation}
+For completeness, on a rectangle $[a,b]\times[c,d]$ a lower bound is
+\[
+ \min_{v\in\{a,b\}}\{(1-v)J(Dac)+v[\log(3-d)
+                     -(Da/2)\log(1-c^2)]\}.
+\]
+This follows by monotonicity of each term inside the square brackets
+and by minimizing an affine function of $v$. Starting with the unit
+square, bisect the longer side whenever this lower bound is
+inconclusive, choosing the first side in a tie. The accompanying
+\texttt{udcp\_obstruction.py} verifies all leaves after visiting
+$26\,197$ rectangles of maximum total depth $26$. It uses the
+integer logarithms and error allowance of
+Section~\ref{sec:upper-check}. Only left endpoints $c<1$ occur in
+the last logarithm, so the singularity at $t=1$ causes no problem.
+
+The auxiliary histories of Proposition~\ref{prop:variational}
+already detect this example before maximizing over the shorter
+history. Use $s=1$. The longer history corresponds to a set $T$ of
+inclusion probability $1-u$, where $u=\min(z,1-z)$ has mean $1/4$.
+Let $A$ denote the event that the auxiliary bit has a deterministic
+conditional law, and $B$ the event that an actual margin is
+deterministic. By symmetry of the two types $(E,U)$ and $(U,E)$,
+\[
+ \Pr(A)=\tfrac34 D=0.4215,\quad
+ \Pr(B)=D,\quad
+ \Pr(A\cap B)=\tfrac34\cdot0.124=0.093.
+\]
+Indeed, $A$ requires the partner to lie in $T$ and the auxiliary
+user to have type $E$. In that event the actual shorter history
+cannot contain the partner, so $A\cap B$ requires type $(E,E)$.
+Choose $t=3/4$ on $A$ and $t=1/3$ otherwise. This is an allowed
+selection rule since the two auxiliary probabilities are $0$ and
+$1/2$, and the rule extends by linear interpolation. The resulting
+full-order upper bound for a UDCP with these statistics would be
+\[
+ 0.4215\log(9/4)+0.0465\log(16/7)
+ +0.5785\log(8/3)+0.2345\log(9/8)<1.408.
+\]
+The comparison is exact by multiplying by $4000$ and exponentiating
+to base two. This contradicts the rate $1.438$.
+
+For a fixed order without deletions, exactly $562$ of the
+$1000$ positions have a deterministic margin, independently of
+the realized input values. The remaining $438$ have two fair margins.
+If the pair were uniquely decodable, the position-dependent version
+of Lemma~\ref{lem:trans-order} would allow $\beta=1/2$ in the former
+positions and $\beta\to\infty$ in the latter. It would give
+$R\le 0.562\cdot(3/2)+0.438=1.281$, a contradiction.
+\end{proof}
+
+Thus $1.438$ is a lower bound on the supremum of the rates
+allowed by this specific relaxation. It gives no achievable rate for the channel.
+The example identifies a distinction between optimizing the Gibbs
+parameters before and after averaging over coordinate identities.
+
+\subsection{A uniform lower bound for the divergence}
+\label{sec:uniform}
+
+The randomization in Section~\ref{sec:upper-check} is part of
+the definition of $\Delta$. We first keep that randomization fixed.
+We will distinguish it from a second choice of parameters in
+Section~\ref{sec:endpoints}.
+
+\begin{theorem}[Uniform relative entropy gap]\label{thm:uniform}
+For every blocklength and every UDCP, the quantity in
+Corollary~\ref{cor:kl} satisfies
+\[
+ \Delta\ge 10^{-9}.
+\]
+In particular, the parameters of Section~\ref{sec:upper-check}
+alone give $\Cs<1.457822219066$.
+\end{theorem}
+
+Two mechanisms force this gap. A mismatch of the probabilities of
+zero in the ternary output gives a direct lower bound on relative
+entropy. Independently, variation of the coupling parameter at a
+fixed position and order has a cost by strong convexity. We will
+show that a small mismatch forces a positive cost of the second kind.
+
+\paragraph{Curvature and the probability of zero.}
+For fixed conditional probabilities $p,v\in[0,1/2]$ set
+\[
+ f_{p,v}(\beta)=Z_\beta-\phi_\beta(p,v),\qquad
+ w=2^{2\beta},\quad \rho_\beta=\frac{w-1}{w+1},\quad
+ z_\beta=\frac{w-2}{w+2}.
+\]
+Under the reference distribution, the probability of zero is
+$(1+z_\beta)/2$. Write $d_\beta(p,v)=\partial_\beta\phi_\beta(p,v)$.
+
+\begin{lemma}\label{lem:curvature}
+For $2\le w\le3$ one has
+\begin{align}
+ f_{p,v}''(\beta)&\ge (\ln2)(\rho_\beta^2-z_\beta^2)\ge0.076,
+ \label{eq:curvature}\\
+ 0\le d_\beta(p,v)&\le\rho_\beta h(p).
+ \label{eq:response}
+\end{align}
+For $2.13\le w\le2.84$ the lower bound in~\eqref{eq:curvature}
+can be increased to $0.08$.
+\end{lemma}
+\begin{proof}
+For interior means the entries $a,b,c,d$ of the maximizing binary
+law are affine functions of its correlation, with derivatives
+$1/4,-1/4,-1/4,1/4$. Differentiating the first-order condition gives
+\[
+ M_\beta''=\frac{16\ln2}{a^{-1}+b^{-1}+c^{-1}+d^{-1}}.
+\]
+Here the derivatives are in $\beta$ at fixed means. Since
+$\sqrt{ad}=w\sqrt{bc}$ and $2(\sqrt{ad}+\sqrt{bc})\le1$,
+the denominator is at least
+$2/\sqrt{ad}+2/\sqrt{bc}\ge4(w+1)^2/w$.
+The same bound holds at $-\beta$. Thus
+$\partial_\beta^2\phi_\beta\le(\ln2)(1-\rho_\beta^2)$.
+Since $Z_\beta''=(\ln2)(1-z_\beta^2)$, subtraction proves the
+first inequality. The difference $\rho_\beta^2-z_\beta^2$
+is increasing in $w$ on $[2,3]$, as
+$(w-1)/(w+1)^3\ge2(w-2)/(w+2)^3$. Evaluate at $2$ and $2.13$,
+using $\ln 2>0.69$. For deterministic margins $\phi_\beta=0$,
+so the bounds persist.
+
+For~\eqref{eq:response}, put $s=1-2p$, $t=1-2v$,
+$c_*=\coth(2\beta\ln 2)$ and $D=c_*^2-1+s^2+t^2$.
+In~\eqref{eq:trans-d} the square of the average of the two
+square roots is the larger root of
+$y^2-Dy+c_*^2s^2t^2=0$. Substitution of $D-t^2$ gives
+$-t^2(c_*^2-1)(1-s^2)\le0$. Consequently
+\[
+ d_\beta(p,v)\le c_*-\sqrt{c_*^2-(1-s^2)}
+ \le \rho_\beta(1-s^2)\le\rho_\beta h(p).
+\]
+The second step uses the chord of the convex function
+$x\mapsto c_*-\sqrt{c_*^2-x}$ on $[0,1]$. For the last, expand
+$1-H(s)=\sum_{k\ge1}s^{2k}/(2k(2k-1)\ln2)$, whose positive
+coefficients sum to one. Nonnegativity follows from
+\eqref{eq:trans-d} as in Lemma~\ref{lem:gain}.
+\end{proof}
+
+\paragraph{Two lower bounds on the same divergence.}
+Use the notation of Proposition~\ref{prop:variational}. For a
+distinguished coordinate $i$ and a set $T$ from the longer history
+at depth $u<1/2$, put $T'=[n]\setminus(T\cup\{i\})$. Denote by
+$p,q$ the two smaller conditional probabilities given $X_T,Y_T$
+and by $v_X,v_Y$ the corresponding probabilities using $T'$.
+Throughout this paragraph expectations over the actual histories
+are under the independent input laws. Define
+\[
+ a_X=\E[h(p)\mid i,T],\qquad a_Y=\E[h(q)\mid i,T].
+\]
+Let $\Theta_X$ be the parameter selected from a fresh $X_T$
+history with the rule $\pi$ of Section~\ref{sec:upper-check}.
+It is used when $Y$ has the longer actual history. Likewise
+$\Theta_Y$ is selected from a fresh $Y_T$ history and is used
+when $X$ has the longer actual history. Set
+\begin{align*}
+ V_X&=\operatorname{Var}(\Theta_X\mid i,T),&
+ V_Y&=\operatorname{Var}(\Theta_Y\mid i,T),\\
+ \xi_X&=z_{\Theta_Y}-
+    \left.\E[d_\beta(p,v_Y)\mid i,T]\right|_{\beta=\Theta_Y},&
+ \xi_Y&=z_{\Theta_X}-
+    \left.\E[d_\beta(q,v_X)\mid i,T]\right|_{\beta=\Theta_X}.
+\end{align*}
+Here and below the depth $u$ is fixed inside each expectation.
+For the two priority ranges we will use
+\[
+ I_m=[m/48,(m+1)/48),\qquad \mathcal I=I_6\cup I_9 .
+\]
+We claim that
+\begin{align}
+ \Delta&\ge\frac{1}{2\ln 2}\int_0^{1/2}\E[\xi_X^2+\xi_Y^2]\,du,
+ \label{eq:delta-response}\\
+ \Delta&\ge0.04\int_{\mathcal I}\E[V_X+V_Y]\,du.
+ \label{eq:delta-var}
+\end{align}
+For the first bound, fix the order and the parameters. Relative
+entropy to a product law dominates the sum of the marginal relative
+entropies. Pass to the indicator of zero in each marginal, and
+average the signs by convexity. At the position with longer $X$
+history the resulting probability of zero is
+$(1+\E[d_\beta(p,v_Y)\mid i,T])/2$ at $\beta=\Theta_Y$.
+Indeed, differentiating each optimized entropy in $\phi_\beta$
+gives the expected signed spin product, and the histories have
+the original product law for either sign. The reference probability
+is $(1+z_{\Theta_Y})/2$. The binary Pinsker inequality in bits
+gives $\xi_X^2/(2\ln2)$. The other priority gives the $Y$ term.
+Pairing the two priorities and integrating proves~\eqref{eq:delta-response}.
+
+For the second bound the exact identity underlying
+Corollary~\ref{cor:kl} gives
+\begin{equation}\label{eq:delta-exact}
+ R+\Delta=\int_0^{1/2}\E\big[
+ f_{p,v_Y}(\Theta_Y)+f_{q,v_X}(\Theta_X)\big]\,du.
+\end{equation}
+On $\mathcal I$ replace each parameter by its mean conditional
+on $i,T$. All the values $w$ in these two rows are in $[2.13,2.84]$.
+The auxiliary choices are independent of the actual inputs, so
+strong convexity decreases the right side by at least the right
+side of~\eqref{eq:delta-var}. The resulting choices are fixed before
+gluing and still give an upper bound on $R$ by~\eqref{eq:per-coordinate}.
+This proves~\eqref{eq:delta-var}.
+
+\paragraph{The finite parameter estimates.}
+Put $T_\beta=z_\beta/\rho_\beta$ and $y_i=\min(7,\max(0,7x_i))$
+as in Section~\ref{sec:upper-check}. The rows are numbered starting
+at zero. In checks at probability nodes, the subscript $i$ in
+$p_i,x_i,y_i$ indexes the grid independently of the distinguished
+channel coordinate. The following inequalities only use the integers
+in the two parameter tables and the probability grid.
+\begin{enumerate}
+\item For $0\le m\le9$ and $0\le b\le7$,
+\begin{equation}\label{eq:delta-small}
+ T_{\theta_b}+0.45\, b/7\ge0.237.
+\end{equation}
+\item For $m=6,9$, $T_{\theta_b}\ge0.087$ for all $b$, and
+$|\theta_b-\theta_0|\ge0.0084$ for $b\ne0$.
+Set
+\[
+ (A_6,B_6)=(2.74,3.16),\qquad (A_9,B_9)=(2.43,2.84).
+\]
+For every probability node with $y_i>0.05$, write
+$b=\min(6,\lfloor y_i\rfloor)$ and $t=y_i-b$. Then
+\begin{equation}\label{eq:finite-node}
+ t(1-t)(\theta_{b+1}-\theta_b)^2
+ \ge10^{-6}\big(A_m-B_m h(p_i)\big).
+\end{equation}
+\end{enumerate}
+The integer checks are in \texttt{udcp\_delta.py}.
+For~\eqref{eq:delta-small} use
+$T_\beta=(w-2)(w+1)/((w+2)(w-1))$.
+For~\eqref{eq:finite-node} reduce the absolute difference of the
+two computed parameters by $2E/M$, truncating at zero, and use
+$x_i-E/M$ in place of $h(p_i)$ on the right. These are directed
+bounds by Section~\ref{sec:upper-check}. This step checks at most
+$2\cdot501$ scalar inequalities.
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+Suppose that $\Delta<10^{-9}$. First we give an upper bound on
+$r(u)=\E[a_X+a_Y]$ on $\mathcal I$.
+By~\eqref{eq:response},
+$T_{\Theta_Y}\le a_X+3|\xi_X|$, since $\rho_{\Theta_Y}\ge1/3$.
+The conditional expectation of the selected index divided by
+seven differs from $a_Y$ by less than $10^{-5}$. This follows
+from the chord bound $6/(5G^2)$ for $h$, the node error $E/M$
+and clipping to $[0,1]$. By~\eqref{eq:delta-small} it follows that
+\[
+ a_X+0.45a_Y\ge0.236-3\E[|\xi_X|\mid i,T].
+\]
+Adding the inequality with the users exchanged and taking expectations
+gives $r(u)\ge0.32-3\E(|\xi_X|+|\xi_Y|)$ for $u<10/48$.
+By Cauchy--Schwarz and~\eqref{eq:delta-response},
+\[
+ \int_0^u r(v)\,dv\ge0.32u-3\sqrt{4u\ln(2)\Delta}
+ \ge0.32u-10^{-4}\qquad(0\le u\le10/48).
+\]
+Since $2e(u)\ge r(u)-1$, Lemma~\ref{lem:projection} and
+$R<1.458$ now imply
+\begin{equation}\label{eq:delta-r}
+ r(u)\le1+2\frac{(1.458-0.32)u+10^{-4}}{1-u}
+ \le\begin{cases}
+ 1.40 & u\in I_6,\\
+ 1.61 & u\in I_9.
+ \end{cases}
+\end{equation}
+
+Fix $i,T$ and $u\in I_m$, $m=6,9$. If $a_X\ge0.07$ we show
+\begin{equation}\label{eq:delta-local}
+ V_X\ge10^{-6}(A_m-B_m a_X).
+\end{equation}
+Write $c=\E[\Theta_X\mid i,T]$. If $|c-\theta_0|\ge0.002$,
+the conditional squared distance from $c$ at any grid node with
+$y_i\le0.05$ is at least $0.95(0.002)^2$, since index zero is
+chosen with probability at least $0.95$. At every other node
+the squared distance in expectation dominates the variance
+in~\eqref{eq:finite-node}. In both cases it is at least
+$10^{-6}(A_m-B_m h(p_i))$. The expected squared distance at fixed
+$c$ interpolates linearly in $p$, while $A_m-B_m h(p)$ is convex.
+Thus the same bound holds throughout the interval. Averaging over
+the auxiliary history proves~\eqref{eq:delta-local}.
+If instead $|c-\theta_0|<0.002$, every other parameter is at distance
+at least $0.0064$ from $c$. The probability of a nonzero index is
+at least the mean index divided by seven. Hence
+$V_X\ge(0.0064)^2(0.07-10^{-5})>2.74\cdot10^{-6}$,
+which also suffices.
+
+If $a_X<0.07$, the actual longer $X$ history forces a mismatch
+regardless of the other user's auxiliary choice. Indeed,
+$\xi_X\ge\rho_{\Theta_Y}(0.087-0.07)>0.006$ since
+$\rho_{\Theta_Y}>0.36$. Thus, in both cases,
+\begin{align*}
+ 0.98\cdot0.04 V_X+
+ \frac{0.02}{2\ln2}\E[\xi_X^2\mid i,T]
+ \ge 0.0392\cdot10^{-6}(A_m-B_m a_X).
+\end{align*}
+The different roles of $X$ here are essential. Its auxiliary copy
+contributes the variance when $Y$ has the longer history, and its
+actual input contributes the mismatch at the complementary priority.
+
+Take the indicated convex combination of~\eqref{eq:delta-var}
+and~\eqref{eq:delta-response}, keep only $\mathcal I$, and apply
+the last estimate to both users. By~\eqref{eq:delta-r},
+\begin{align*}
+ \Delta&\ge\frac{0.0392\cdot10^{-6}}{48}
+ \big[(2A_6-1.40 B_6)+(2A_9-1.61 B_9)\big]\\
+ &=\frac{164591}{150000000000000}>10^{-9},
+\end{align*}
+a contradiction. The capacity claim follows by substituting
+$10^{-9}$ in Corollary~\ref{cor:kl} and using~\eqref{eq:capacity}.
+\end{proof}
+
+The uniform bound concerns the averaged divergence for the
+specified randomized rule. A positive gap for a given individual
+order requires a separate argument. In particular, the
+finite estimates use the precise interpolation of the probability
+vectors between grid nodes.
+
+\subsection{A rate-dependent bound and a fixed-order version}
+\label{sec:rate-gap}
+
+The small constant in Theorem~\ref{thm:uniform} covers the entire
+range of rates. The next estimate is stronger over a large part of
+that range. It also gives a bound for a fixed order in which no
+auxiliary history is drawn.
+
+\begin{theorem}[Rate-dependent divergence]\label{thm:response}
+For a fixed order with deterministic parameters
+$2\le 2^{2\beta_i}\le2.837$, let $\Delta_{\rm fix}$ be the sum of
+the two divergences in Corollary~\ref{cor:kl} divided by $2n$ for
+that order and those parameters. Then
+\begin{equation}\label{eq:fixed-gap}
+ R+\Delta_{\rm fix}+0.9\sqrt{\Delta_{\rm fix}}\ge1.44939.
+\end{equation}
+For $\Delta$ defined by the original rule of Section~\ref{sec:upper-check},
+\begin{equation}\label{eq:rate-gap}
+ R+\Delta+1.04\sqrt{\Delta}\ge1.453314 .
+\end{equation}
+In particular, $\Delta>10^{-5}$ whenever $R\le1.45$.
+\end{theorem}
+
+\begin{proof}
+We first bound the gain from above in terms of its derivative.
+Fix $p,v$ and, for $\beta>0$, put
+$c_\beta=\coth(2\beta\ln2)$ and $d=d_\beta(p,v)$.
+Then $0\le d\le\rho_\beta$ by~\eqref{eq:response} in the parameter
+range of interest. The same proof of~\eqref{eq:response} works for
+all $\beta>0$. We claim
+\begin{equation}\label{eq:reverse-gain}
+ \phi_\beta(p,v)\le L_\beta(d),\qquad
+ L_\beta(x)=F_\beta(2c_\beta x-x^2),\quad 0\le x\le\rho_\beta.
+\end{equation}
+This bound is sharp when one margin is fair.
+
+Write $s=1-2p$, $t=1-2v$, $A=(1-s^2)(1-t^2)$ and, for each sign,
+\[
+ g_\pm=\sqrt{(c_\beta\pm st)^2-A},\qquad
+ l_\pm=c_\beta\pm st-g_\pm .
+\]
+Equation~\eqref{eq:trans-d} gives
+$d=(l_++l_-)/2$, and $l_\pm'=-c_\beta' l_\pm/g_\pm$.
+As $g_+\ge g_-$ and $l_+\le l_-$, we have
+\[
+ \frac12\left(\frac{l_+}{g_+}+\frac{l_-}{g_-}\right)
+ \ge d\,\frac{g_+^{-1}+g_-^{-1}}2
+ \ge \frac{d}{c_\beta-d}.
+\]
+Here $(g_++g_-)/2=c_\beta-d$. Since $c_\beta'<0$, it follows
+that $d'\ge -c_\beta'd/(c_\beta-d)$. In particular
+$a_\beta=2c_\beta d-d^2$ is nondecreasing in $\beta$ and takes
+values in $[0,1]$. For $0<b\le\beta$,
+\[
+ d_b(p,v)=c_b-\sqrt{c_b^2-a_b}
+ \le c_b-\sqrt{c_b^2-a_\beta}.
+\]
+Integrate in $b$ from zero to $\beta$ and use
+Lemma~\ref{lem:gain} to obtain~\eqref{eq:reverse-gain}.
+For a fair margin $a_b$ is constant, so equality holds.
+
+The function $L_\beta$ is increasing, concave and $\beta$-Lipschitz.
+Indeed, in its integral representation the derivative of the
+integrand in $x$ is
+\[
+ \frac{c_\beta-x}{\sqrt{c_b^2-c_\beta^2+(c_\beta-x)^2}},
+\]
+which lies in $[0,1]$ and is nonincreasing in $x$.
+For fixed position and parameter, write
+$\xi=z_\beta-\E d_\beta(p,v)$ with the expectation over actual
+histories. Jensen's inequality therefore gives
+\begin{equation}\label{eq:rate-local}
+ \E f_{p,v}(\beta)\ge\psi(w)-\beta|\xi|,\qquad
+ \psi(w)=Z_\beta-L_\beta(z_\beta),\quad w=2^{2\beta}.
+\end{equation}
+To see that $\psi$ is nonincreasing for $w\ge2$, observe that
+\[
+ 2c_\beta z_\beta-z_\beta^2
+ =1-\frac{12w^2}{(w^2-1)(w+2)^2}.
+\]
+The derivative of the right side in $w$ is
+$24w(w^3+2)/((w^2-1)^2(w+2)^3)>0$. In differentiating $\psi$ in
+$\beta$ the derivative $Z_\beta'=z_\beta$ cancels the partial
+derivative of $F_\beta$ with its argument fixed, leaving a
+nonpositive contribution from that argument.
+
+For a fixed order, the exact identity leading to~\eqref{eq:delta-exact}
+expresses $R+\Delta_{\rm fix}$ as the average of the left side
+of~\eqref{eq:rate-local}. The same marginal argument as
+in~\eqref{eq:delta-response} gives
+$n^{-1}\sum_i\xi_i^2\le2\ln(2)\Delta_{\rm fix}$.
+Now $\psi(2.837)>1.44939$ and $\beta_i<0.753$.
+Cauchy--Schwarz proves~\eqref{eq:fixed-gap}.
+
+For the randomized rule, take
+\[
+ 1000(\lambda_0',\ldots,\lambda_{12}')
+  =(32,33,36,37,41,35,33,32,30,24,16,0,0).
+\]
+For row $m$ put
+\[
+ c_m^*=\min_{0\le b\le7}\big\{
+ \psi(2^{2\theta_b})-\lambda_m'(b/7-T_{\theta_b})\big\}.
+\]
+In the orientation where $X$ has the longer history, the mean
+of $b/7$ conditional on $i,T$ is at least $a_Y-10^{-5}$.
+Also $T_{\Theta_Y}\le a_X+3|\xi_X|$. Thus the conditional
+expectation of the right side of~\eqref{eq:rate-local} is at least
+\[
+ c_m^*+\lambda_m'(a_Y-a_X-10^{-5})
+ -(0.753+3\lambda_m')\E[|\xi_X|\mid i,T].
+\]
+The difference of the two entropies cancels upon adding the other
+orientation. With $\ell_m=1/48$ for $m<12$ and $\ell_{12}=1/4$,
+the accompanying program \texttt{udcp\_response.py} checks
+\[
+ 2\sum_m\ell_m(c_m^*-10^{-5}\lambda_m')>1.453314.
+\]
+For each lower bound on $\psi$, it rounds the argument of
+$F_\beta$ upward on the scale $M$, uses monotonicity and applies the
+two elementary error allowances of Section~\ref{sec:upper-check}.
+Finally $(0.753+3\max_m\lambda_m')\sqrt{2\ln2}<1.04$.
+Apply~\eqref{eq:delta-response} and Cauchy--Schwarz on the paired
+priority intervals, whose combined measure is one. This proves
+\eqref{eq:rate-gap}. The last assertion follows by substitution.
+\end{proof}
+
+Equivalently, for the original rule we have the explicit bound
+\[
+ \Delta\ge\max\left\{10^{-9},
+ \left(\frac{\sqrt{1.04^2+4(1.453314-R)_+}-1.04}{2}\right)^2
+ \right\}.
+\]
+The fixed-order estimate gives a positive bound below $1.44939$.
+It leaves open uniform positivity for arbitrary deterministic
+parameter choices above this threshold.
+
+\subsection{Varying the parameters within each priority interval}
+\label{sec:endpoints}
+
+The original rule keeps eight parameter values fixed across each
+priority interval. In~\eqref{eq:Bu}, however, both $W(u)$ and
+$\alpha(u)(1-u)$ vary across that interval. We now allow the
+parameter values to vary as well. All projected tests and their
+weights, $k$, $\alpha$ and the index probabilities $\pi_b$ remain
+as in Section~\ref{sec:upper-check}.
+
+\begin{theorem}[Refined projection converse]\label{thm:endpoints}
+For the zero-error sum capacity of the two-user binary adder channel,
+\[
+ \Cs<1.457678321288.
+\]
+\end{theorem}
+\begin{proof}
+For each $m=0,\ldots,11$, split $I_m$ into four equal subintervals.
+At each of the five endpoints prescribe a separate vector of
+eight parameters. When a priority is a common endpoint of two
+parent intervals, keep separate one-sided vectors. The last
+interval $[1/4,1/2)$ has one constant vector.
+Appendix~\ref{app:parameters} and the array
+\texttt{W\_ENDPOINTS} in \texttt{udcp\_endpoints.py}
+list the $61$ vectors in this order as integers $w_b$ giving
+$\theta_b=\tfrac12\log(w_b/10^6)$.
+
+For $u$ at relative position $t\in[0,1]$ in one of the subintervals,
+draw the auxiliary index $b$ by the same rule as before. Independently
+select the left endpoint parameter $\theta_b^-$ with probability
+$1-t$ and the right endpoint parameter $\theta_b^+$ with probability
+$t$. Both choices precede gluing. Denote the resulting divergence
+by $\Delta_{\rm ep}$, defined as in Corollary~\ref{cor:kl} with
+the new parameters, including the additional random choices.
+
+Let $B^-,B^+$ denote the two endpoint maxima in~\eqref{eq:Bu}
+for the same subinterval, evaluated with its one-sided data.
+At fixed $p,q$, the new objective after averaging the endpoint
+choice is the affine interpolation of the two endpoint objectives.
+This follows from the linearity of the expectation over the
+parameters and the affinity of $W(u)$ and $\alpha(u)(1-u)$ on
+the subinterval. Thus its maximum is at most $(1-t)B^-+tB^+$.
+The proof of Proposition~\ref{prop:variational} applies directly
+with this extra finite randomization. The proof uses the actual
+values of the index probabilities at each $u$, so it also permits
+the affine dependence on $t$. Keeping the divergence term gives
+\begin{equation}\label{eq:end-cost}
+ \kappa R+\Delta_{\rm ep}
+ \le \sum_j\lambda_j P_j+
+ \frac1{384}\sum_{\text{48 subintervals}}(B^-+B^+)
+ +\frac14 B_{\rm last}.
+\end{equation}
+Here $B_{\rm last}$ uses the final vector and
+$\kappa=26224273/18000000$ as before. Applying the grid and
+rounding bounds of Section~\ref{sec:upper-check} separately at
+each endpoint gives the following upper bound on the right
+side of~\eqref{eq:end-cost} divided by $\kappa$, namely
+\[
+ \frac{3914399162473067518041955965139492322172672}
+      {2685365555200000000000000000000000000000000}
+ <1.457678324239.
+\]
+The computation is given in \texttt{udcp\_endpoints.py}.
+Each probability interpolation error is integrated with the same
+total weight $1/2$ as before.
+
+There is a further uniform gap in~\eqref{eq:end-cost}.
+Condition on the priorities and auxiliary indices, and replace the
+last endpoint choice by its conditional mean. By~\eqref{eq:curvature}
+the decrease in each local cost, averaged over the endpoint choice,
+is at least $0.038t(1-t)(\theta_b^+-\theta_b^-)^2$.
+The mean parameters give a valid converse in every order.
+Consequently, using the identity~\eqref{eq:delta-exact} for
+the new rule and $\int_0^1t(1-t)\,dt=1/6$,
+\begin{align}
+ \Delta_{\rm ep}
+ &\ge \frac{2\cdot0.038}{192\cdot6}
+ \sum_{\text{48 subintervals}}\min_{0\le b\le7}
+         (\theta_b^+-\theta_b^-)^2
+ >4.3\cdot10^{-9}.\label{eq:ep-gap}
+\end{align}
+The factor two accounts for the complementary priorities.
+The last comparison is checked by \texttt{udcp\_endpoint\_gap.py}
+with the directed logarithm bounds of Section~\ref{sec:upper-check}.
+In particular it holds for every code, independently of how likely
+the different auxiliary indices are. It follows that
+\[
+ \Cs\le 1.457678324239-\frac{4.3\cdot10^{-9}}{\kappa}
+ <1.457678321288 .
+\]
+\end{proof}
+
+The larger numerical improvement comes from adapting the parameters
+to the position within the interval. Inequality~\eqref{eq:ep-gap}
+accounts for a separate, smaller part of the improvement. The
+two gaps $\Delta$ and $\Delta_{\rm ep}$ refer to different
+couplings and are used only in their respective inequalities.
+
+\section{A pentagon inside a six-coordinate code}
+\label{sec:lower}
+
+We return to $\{0,1\}$ notation. A label $b\in\{0,\ldots,63\}$
+represents its six binary digits, least significant bit first.
+All additions and subtractions of channel symbols are coordinatewise
+over the integers. Write $|b|$ for Hamming weight.
+The classical six-coordinate construction of
+Mattas and \"Osterg\aa rd~\cite{MO} has size pattern $12\times20$.
+Here we use a twelve-word first codebook and a confusability graph
+on twenty-three candidate second-user letters. We retain a cycle in the
+graph and code jointly on all the positions where it occurs.
+This step uses Shannon's pentagon construction~\cite{Shannon}.
+The subsequent choice of two orientations is related to the gluing
+methods of~\cite{BNOWW,Yu}.
+
+\subsection{The alphabet and its collision table}
+Use the sets and ordered list
+\begin{align*}
+ A_0&=\{0,3,5,10,20,24,39,43,53,58,60,63\},\\
+ D_0&=\{0,13,14,19,22,25,31,32,38,41,44,45,46,49,50,51,54,57\},\\
+ (z_0,z_1,z_2,z_3,z_4)&=(29,15,30,23,27).
+\end{align*}
+Write $Z_0=\{z_0,\ldots,z_4\}$ and $B_0=D_0\cup Z_0$.
+The two maps on second-user letters are
+\[
+ \rho_+(b)=b,\qquad
+ \rho_-(b)=\begin{cases} b& |b|\text{ odd},\\63-b& |b|\text{ even}.\end{cases}
+\]
+Both maps are injective. Define scores
+\[
+ F(a)=|a|-3,\qquad G(b)=
+ \begin{cases}
+ 0 & |b|\text{ odd},\\
+ -3 & b=0,\\
+ 1 & |b|\text{ even and } b\ne0.
+ \end{cases}
+\]
+
+\begin{lemma}\label{lem:seed}
+In any collision
+\[
+ a+\rho_\sigma(b)=c+\rho_\tau(d),\qquad
+ a,c\in A_0,\quad b,d\in B_0,\quad \sigma,\tau\in\{+,-\},
+\]
+the parities of $|b|,|d|$ agree. For either fixed orientation, the
+confusability graph on $B_0$ consists of the $18$ isolated vertices
+$D_0$ and the cycle $z_0z_1z_2z_3z_4z_0$. Thus if $\sigma=\tau$,
+then $G(b)=G(d)$ and $F(a)=F(c)$. For $(\sigma,\tau)=(+,-)$,
+\begin{equation}\label{eq:score}
+ F(c)-F(a)=G(b)+G(d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+All elements of $A_0$ have even weight. The two maps preserve weight
+parity, which proves the parity assertion.
+To check the graph, let $T(b)=\sum_{i=0}^5 3^i b_i$,
+with $b_i$ the binary digits, and let
+$\Delta=\{T(a)-T(c):a,c\in A_0\}$.
+For the plus orientation the unordered pairs of distinct labels
+with $T(b)-T(d)\in\Delta$ are
+\[
+ \{15,29\},\quad\{15,30\},\quad\{23,30\},\quad
+ \{23,27\},\quad\{27,29\}.
+\]
+This finite check uses $\binom{23}{2}$ tests. It is exact since
+$T(a)+T(b)$ is a ternary encoding of the sum. On even labels,
+complementation negates differences, and $\Delta=-\Delta$.
+Odd labels are unchanged. Hence the graph is the same for the
+minus orientation. All cycle vertices have weight four.
+For a mixed collision of odd labels, $b=d$ and $a=c$.
+On even labels we have $G(b)=|b|-3$ and
+$|\rho_-(d)|=6-|d|$, proving~\eqref{eq:score}.
+The program \texttt{pentagon.py} also checks the identity directly.
+\end{proof}
+
+\subsection{Pairing cycle positions across groups}
+A template for the second user gives the orientation at each group
+of positions, and at each position either a specific letter of $D_0$
+or a placeholder for a letter of $Z_0$. Assign weight $\sqrt5$ to a
+placeholder and weight one to a specified letter. Template weight is
+the product of its letter weights. All tests on a template use only
+quantities that are fixed before the placeholders are filled.
+
+For each template, list all its placeholders in increasing order,
+including those from different groups. On each consecutive pair allow
+the five ordered pairs $(z_i,z_{2i\bmod 5})$, $0\le i<5$.
+On a single leftover position allow $z_0,z_2$. Then apply the
+prescribed orientations. Two different indices of a pair are
+nonadjacent on at least one of its two coordinates, since multiplication
+by two interchanges $\{\pm1\}$ and $\{\pm2\}$ modulo five.
+
+In each construction below we first prove that a collision forces
+the entire orientation sequence to agree. Lemma~\ref{lem:seed} then
+forces the template to agree, including the positions of all placeholders.
+The pairing rule forces their fillings to agree as well. Finally the
+output and the second word determine the first word. This proves
+injectivity, including uniqueness of the template representation.
+
+In particular, if first-user size is $a$ and total second-user
+template weight is $b$ for a block of length $L$, then $j$ independent
+blocks with the pairing applied globally have product at least
+\begin{equation}\label{eq:pair}
+ (2/\sqrt5)(ab)^j .
+\end{equation}
+Indeed a template with $k$ placeholders gives $5^{k/2}$ choices for
+even $k$ and $2\cdot5^{(k-1)/2}$ for odd $k$.
+The arguments forcing agreement of orientations apply blockwise
+before any filling has been decoded. Consequently
+$\Cs\ge L^{-1}\log(ab)$. With the plus orientation alone, this gives
+the useful intermediate bound
+\[
+ \Cs\ge\tfrac16\log\big(12(18+\sqrt5)\big)>1.32063659.
+\]
+
+This construction also locates a point on the achievable side of
+the asymmetric rate region. With $a_*=\frac16\log 12$ and
+$b_*=\frac16\log(18+\sqrt5)$, the separate message counts give
+$(a_*,b_*)\in\Czero$. Exchanging the users and time sharing with
+Wiman's corner point~\cite{Wiman} gives, for every $b_*\le r\le1$,
+\[
+ \left(r,\frac{1-r}{1-b_*}a_*+
+             \frac{r-b_*}{1-b_*}\,0.2563\right)\in\Czero .
+\]
+This segment is an inner bound. Its optimality is unknown here.
+
+\subsection{A code of length 1200}
+Form a group of $m=200$ six-bit positions. Write $F_{\rm tot}$
+and $G_{\rm tot}$ for sums of scores within a group. The first user
+takes all words of $A_0^m$ with $-28\le F_{\rm tot}\le28$. For the
+second user let $e$ be the number of even-weight letters and $z$
+the number of zero letters, so $G_{\rm tot}=e-4z$. Let $l_e,r_e$
+be given by
+\[
+\begin{array}{c|rrrr}
+ e\bmod4&0&1&2&3\\\hline
+ l_e&28&29&30&27\\
+ r_e&32&29&30&31
+\end{array}
+\]
+Allow orientation $+$ for $G_{\rm tot}\ge l_e$, and $-$ for
+$G_{\rm tot}\ge r_e$. In any collision the value of $e$ is common
+to both templates. If orientations differ,~\eqref{eq:score} forces
+a difference of first-user scores at least $l_e+r_e>56$, which
+is impossible. This proves unique decodability by the pairing rule.
+
+The first-user size and the total template weight are
+\begin{align}
+ a_0&=\sum_{i=286}^{314}[x^i](1+5x+5x^2+x^3)^{200},\label{eq:a0}\\
+ b_0&=\sum_{e=0}^{200}\sum_{z=0}^e
+ M_{ez}\big(\mathbf1_{e-4z\ge l_e}+\mathbf1_{e-4z\ge r_e}\big),\label{eq:b0}\\
+ M_{ez}&=\binom{200}{e}12^{200-e}\binom ez(5+\sqrt5)^{e-z}.\nonumber
+\end{align}
+The exponent in~\eqref{eq:a0} is $(600+F_{\rm tot})/2$.
+There are twelve odd letters, one zero letter, and five nonzero even
+isolates in addition to the cycle. This gives~\eqref{eq:b0}.
+For $b_0=u+v\sqrt5$ with $u,v$ nonnegative integers, the exact
+second-user size for one group is $u+2v$. Thus
+\[
+ \frac{\log(a_0(u+2v))}{1200}>1.32100785969,\qquad
+ \Cs\ge\frac{\log(a_0b_0)}{1200}>1.321073058280929 .
+\]
+
+\section{A four-state refinement of the construction}\label{sec:four}
+We use the six-bit seed, the score identities and the global pentagon
+pairing rule of Section~\ref{sec:lower}. The additional freedom comes
+from allowing both orientations at each of two scores in certain groups.
+
+\begin{theorem}[Four-state construction]\label{thm:four}
+We have $C_\Sigma>1.32107747005175$.
+There is a code of length $3\,311\,616$ with sum rate greater than
+$1.32107741$.
+\end{theorem}
+
+\begin{proof}
+Take $N=44$ groups, each containing $m=196$ copies of the six-bit seed.
+The resulting blocklength is $L=6mN=51\,744$. For the first user
+require each group score $f=F_{\rm tot}$ to lie in $[-28,28]$, and
+require the sum of $J(f)$ over the groups to lie in $[-14,14]$, where
+\[
+ J(28)=9,\qquad J(26)=2,\qquad J(-f)=-J(f),\qquad
+ J(f)=0\quad (|f|\le24).
+\]
+Only even $f$ occur. For the second user a group state $(\sigma,g)$
+specifies the orientation $\sigma$ and the score $g=G_{\rm tot}$.
+All states with $g\ge31$ are allowed as fixed choices. The other
+allowed states are called active. Their types and their indices, in
+the order used by the certificate, are as follows.
+\[
+\begin{array}{c|c|cccc}
+ t&e\bmod4&0&1&2&3\\\hline
+ 0&3 &(+,27)&(-,27)&-&-\\
+ 1&0 &(+,28)&(-,28)&-&-\\
+ 2&1 &(+,29)&(-,29)&(-,25)&(+,25)\\
+ 3&2 &(+,30)&(-,30)&(-,26)&(+,26)
+\end{array}
+\]
+Here $e$ counts even letters in the group and $g\equiv e\pmod4$.
+By Lemma~\ref{lem:seed}, $e$ agrees in a collision. Equal orientations
+force equal scores and equal first-user group scores. For a change
+from $+$ to $-$, the first-user score rises by $g+g'$. If either group
+is fixed this sum is at least $58$, by the common residue of $g,g'$,
+so a collision is impossible. Thus a collision preserves the set of
+active positions and their types.
+
+For a pair of states $s,s'$ let $D(s,s')$ be a set of possible changes
+of the first user's $J$ score. For equal orientations take $\{0\}$
+at equal scores and $\varnothing$ otherwise. For opposite orientations put
+\[
+ D((+,g),(-,g'))=\{J(f+g+g')-J(f):f\in2\mathbb Z,\ -28\le f\le28-g-g'\}
+\]
+and negate the set for the reverse direction. On any fixed pattern
+of active types, a family of state strings is admissible if every
+two distinct strings $s,s'$ satisfy
+\begin{equation}\label{eq:fourtest}
+ \left(\sum_{i\ \mathrm{active}}D(s_i,s'_i)\right)
+       \cap[-28,28]=\varnothing,
+\end{equation}
+where the sum is Minkowski addition. This suffices because a collision
+would give a change of the total $J$ score in $[-28,28]$. Agreement
+of the states forces equal orientations. Lemma~\ref{lem:seed} then
+forces the same template, and the global pairing rule distinguishes
+the fillings.
+
+For example, two groups of type $3$ admit the six state strings
+$00,03,11,12,21,30$. In general, for at most five active groups
+we use the explicit candidate families in \texttt{udcp\_lower.py}
+whenever they improve on the binary construction below.
+Types are sorted, with ties ordered by position. Every pair of strings
+in each candidate family is checked by~\eqref{eq:fourtest}.
+
+For any fixed pattern, a state string specifies the scores and
+orientations. All templates with those scores and orientations are
+retained. We give the complete counting prescription. Set $Q=2^{640}$ and
+$[x]_Q=\lfloor x/Q\rfloor$. For $-9\le l\le9$, let
+\[
+ A_l=\sum_{\substack{-28\le f\le28,\ f\ \mathrm{even}\\J(f)=l}}
+ [x^{(3m+f)/2}](1+5x+5x^2+x^3)^m.
+\]
+A lower bound on the first-user size is
+\[
+ a=Q^N\sum_{d=9N-14}^{9N+14}[y^d]
+       \left(\sum_{l=-9}^9 [A_l]_Q y^{9+l}\right)^N.
+\]
+For $g\ge0$ put
+\[
+ b_g=\sum_{\substack{0\le z\le e\le m\\e-4z=g}}
+ \binom me 12^{m-e}\binom ez(5+\sqrt5)^{e-z},
+ \quad h=\left[2\sum_{g\ge31} b_g\right]_Q.
+\]
+Write $u_t=[b_{27+t}]_Q$ and
+$(w_0,w_1,w_2,w_3)=(u_0,u_1,[b_{25}]_Q,[b_{26}]_Q)$.
+Each state of index $0$ or $1$ has rounded weight $u_t$, and each
+of index $2$ or $3$ has rounded weight $w_t$.
+
+To obtain a binary family, omit state $3$ and treat state $1$ in
+types $2,3$ as an additional fixed choice. This is allowed because
+the only mixed collision involving this state would require the omitted
+state. The remaining states in each type form a binary pair, ordered
+with the plus sign first. The possible changes from the first to the
+second are the singletons $\{c_t\}$ with $c=(11,18,11,18)$, by
+the definition of $J$. Retain at most $16$ binary positions.
+For counts $k=(k_0,k_1,k_2,k_3)$ of these positions define
+\[
+ P_s(k)=\max_{0\le j\le k,\ c\cdot j=s}
+             \prod_{t=0}^3 u_t^{k_t-j_t}w_t^{j_t}.
+\]
+The maximum is over integer vectors and is zero for an empty
+index set. At each retained level choose one maximizing vector, using
+lexicographic tie breaking, and put the first $j_t$ positions of
+each type in the second state. Levels at distance at least $29$
+satisfy~\eqref{eq:fourtest}. Their maximum total rounded weight is
+$W(k)=V_{c\cdot k}$, where
+\[
+ V_s=0\ (s<0),\qquad V_s=\max\{V_{s-1}, V_{s-29}+P_s(k)\}\ (s\ge0).
+\]
+Skip a level in a tie or if $P_s(k)=0$. The two terms correspond to skipping or
+taking level $s$. With $M(k)=N!/((N-|k|)!\prod_t k_t!)$ and
+$|k|=\sum_t k_t$, the rounded binary weight is therefore
+\[
+ B=\sum_{|k|\le16}M(k)(h+u_2+u_3)^{N-|k|}W(k).
+\]
+
+To replace the binary family on a pattern with active counts
+$n=(n_0,n_1,n_2,n_3)$ and $|n|\le5$, its old rounded weight on
+the active groups alone is
+\[
+ U(n)=\sum_{i=0}^{n_2}\sum_{j=0}^{n_3}
+ \binom{n_2}i\binom{n_3}j u_2^i u_3^j
+ W(n_0,n_1,n_2-i,n_3-j).
+\]
+Indeed, $i,j$ count the additional fixed choices. Write $T(n)$ for
+the total product weight of the tabulated family, or zero if omitted.
+The improved lower bound on the second-user template weight is
+\[
+ b=Q^N\left(B+\sum_{|n|\le5}M(n)h^{N-|n|}(T(n)-U(n))_+\right).
+\]
+We keep the heavier family on each pattern, with the binary choice
+in a tie. All rounding steps are downward, and the factor $Q^N$
+restores the scale of the $N$ groups. The certificate verifies that
+$77$ patterns of counts improve and that
+\[
+ L^{-1}\log(ab)>1.32107747005175.
+\]
+The program evaluates the weights in $\mathbb Z[\sqrt5]$ before rounding,
+uses integer square roots for the floors and obtains lower bounds
+on binary logarithms by repeated squaring with $100$ fractional bits
+and downward rounding, as detailed below.
+For $j$ blocks the pentagon pairing rule gives at least
+$(2/\sqrt5)(ab)^j$ message pairs. Letting $j$ grow proves the capacity
+claim, and taking $j=64$ and using $\log(\sqrt5/2)<1/6$ gives the
+finite code.
+\end{proof}
+
+\subsection{Checking the counts}
+The programs \texttt{pentagon.py} and \texttt{udcp\_lower.py} work in
+$\mathbb Z[\sqrt5]$ up to the explicit lower roundings.
+For nonnegative integers $u,v$, the floor of $u+v\sqrt5$ is
+$u+\lfloor\sqrt{5v^2}\rfloor$. To bound a binary logarithm of a positive
+integer $M$ from below, start with $e=\lfloor\log M\rfloor$ and
+$x=2^{-100}\lfloor 2^{100}M2^{-e}\rfloor$. At each step take
+$z=2^{-100}\lfloor 2^{100}x^2\rfloor$, $b=\mathbf1_{z\ge2}$, and
+replace $(e,x)$ by $(2e+b,2^{-b}z)$, rounding $x$ down on the same grid.
+After $j$ steps, $1\le x<2$ and $2^e x\le M^{2^j}$.
+Thus $e/2^j$ is a lower bound. The checks use $j=64$.
+
+
+\section{An exact value under the template restriction}\label{sec:restricted}
+
+The global pairing argument gives an exact capacity for a restricted
+problem. This also locates a limitation of attempts to improve the bound
+by coding on the pentagons alone.
+
+\begin{theorem}[Restricted template capacity]\label{thm:restrict}
+Fix either the length-$1200$ construction or the length-$51\,744$
+construction of Theorem~\ref{thm:four}, using the specified state families.
+Let $L$ be its blocklength, $a$ its first-user size, and $b$ its
+\emph{exact} total template weight, before any downward estimate.
+Use the full $j$-fold power of that first codebook. Let the second
+user choose an arbitrary subset of the words obtained from $j$ permitted
+templates, now allowing arbitrary fillings of their cycle positions.
+If $M_j$ is the maximum size of this second codebook under unique
+decodability, then
+\[
+ (2/\sqrt5)b^j\le M_j\le b^j,\qquad
+ \lim_{j\to\infty}\frac{\log(a^jM_j)}{Lj}
+       =\frac{\log(ab)}L .
+\]
+No finite $j$ attains this limit in the restricted problem.
+\end{theorem}
+
+\begin{proof}
+The lower bound follows from~\eqref{eq:pair}. For the upper bound,
+fix one template sequence with $k$ cycle positions. If two different
+fillings are equal or adjacent on the cycle at every position, they can
+produce a collision even with the restrictions on the first user.
+Indeed for the five oriented edges in cyclic order the following
+first-user pairs give equal sums under the plus orientation.
+\[
+\begin{array}{c|ccccc}
+ (b,d)&(29,15)&(15,30)&(30,23)&(23,27)&(27,29)\\\hline
+ |a|=|c|=2 &(10,24)&(20,5)&(3,10)&(24,20)&(5,3)\\
+ |a|=|c|=4 &(39,53)&(58,43)&(53,60)&(43,39)&(60,58)
+\end{array}
+\]
+Reversing the edge or changing orientation swaps the two witnesses.
+At an identical letter choose the same first-user input on both sides.
+Choose weight two on the first half of each group and weight four
+on the second half. Then each of the two first-user words has every
+group score zero, and both are admissible.
+
+For completeness, the pentagon bound of Lov\'asz~\cite{Lovasz} follows
+here from five unit vectors. Put $t=1/\sqrt5$ and
+\[
+ v_i=(\sqrt{1-t}\cos(2\pi i/5),\sqrt{1-t}\sin(2\pi i/5),\sqrt t).
+\]
+Vectors at cyclic distance two are orthogonal. Thus the tensor products
+associated with retained fillings are orthonormal. The squared projection
+of the unit vector $(0,0,1)^{\otimes k}$ on each product equals $t^k$.
+Bessel's inequality gives at most $5^{k/2}$ fillings. This also holds
+for $k=0$. Summing over template sequences proves the upper bound.
+
+Finally $b=u+v\sqrt5$ with positive integers $u,v$. There are templates
+with zero placeholders and with one placeholder. For example take
+only nonzero even isolates in the plus orientation and optionally
+replace one by a placeholder. All these groups are fixed choices.
+Every positive power of $b$ therefore has a positive coefficient of $\sqrt5$, whereas $M_j$ is an integer.
+This proves strictness at every finite $j$.
+\end{proof}
+
+The upper bound just proved requires the full specified first codebook
+and the specified family of second-user templates. The unrestricted
+problem permits simultaneous changes to both codebooks. Neither its
+exact value nor finite attainment follows from Theorem~\ref{thm:restrict}.
+
+
+\section{Concluding remarks}\label{sec:conclusion}
+
+The random projection converse and the pentagon-based construction
+give the two bounds in Theorem~\ref{thm:main}. They depend on
+different structural features of uniquely decodable pairs. The converse
+uses the simultaneous injectivity of sum and difference maps, while
+the construction uses nontrivial graph capacity together with a
+deterministic separation of orientation choices. Theorem~\ref{thm:restrict}
+identifies exactly what can be gained by coding over the pentagon
+positions within the fixed templates.
+
+Sections~\ref{sec:uniform}--\ref{sec:endpoints} quantify two
+sources of loss in the Gibbs converse. The first proof uses the
+marginal probabilities of zero and the variance of the selected
+parameters. The second takes advantage of their dependence on the
+priority. A natural next question is whether one can prove a
+substantial gap after minimizing over all deterministic, order-dependent
+parameters. The variance argument alone vanishes for such a choice.
+One possible additional source of loss is the dependence among the
+ternary output coordinates under the glued law. On the construction
+side, Theorem~\ref{thm:restrict} shows why further gains require
+changing the first codebook or the template system. The unrestricted
+sum capacity, the full zero-error capacity region, and finite
+attainment of the unrestricted sum capacity remain open here.
+
+\clearpage
+\appendix
+\section{Parameters for the refined projection converse}\label{app:parameters}
+For $0\le m<12$ the vector in row $(m,j)$ is used at the priority
+$u=(4m+j)/192$ on the side of the interval $I_m$. The last row
+is constant for $1/4\le u<1/2$. Each entry $w_b$ gives
+$\theta_b=\tfrac12\log(w_b/10^6)$. The projection weights and
+the values of $\alpha$ are unchanged from Section~\ref{sec:upper-check}.
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.91}
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+$m$ & $j$ & $w_0$ & $w_1$ & $w_2$ & $w_3$ & $w_4$ & $w_5$ & $w_6$ & $w_7$\\\midrule
+0 & 0 & 2680758 & 2344756 & 2172764 & 2052666 & 2000182 & 2000000 & 2000000 & 2000000\\
+0 & 1 & 2695439 & 2364431 & 2194451 & 2070472 & 2010507 & 2000000 & 2000000 & 2000000\\
+0 & 2 & 2700497 & 2383905 & 2214637 & 2088813 & 2026547 & 2000000 & 2000000 & 2000000\\
+0 & 3 & 2708156 & 2402931 & 2237201 & 2107910 & 2042003 & 2000000 & 2000000 & 2000000\\
+0 & 4 & 2721047 & 2416983 & 2253110 & 2127313 & 2058437 & 2049318 & 2000000 & 2000000\\
+\addlinespace[1pt]
+1 & 0 & 2699993 & 2459993 & 2327286 & 2198913 & 2106775 & 2000521 & 2000000 & 2000000\\
+1 & 1 & 2701181 & 2475418 & 2348538 & 2219094 & 2122348 & 2009311 & 2000000 & 2000000\\
+1 & 2 & 2728466 & 2490417 & 2369887 & 2238242 & 2141277 & 2018306 & 2000000 & 2000000\\
+1 & 3 & 2795656 & 2517267 & 2357495 & 2249428 & 2194484 & 2095277 & 2000000 & 2000000\\
+1 & 4 & 2835907 & 2519556 & 2375668 & 2271207 & 2155913 & 2036218 & 2000000 & 2000000\\
+\addlinespace[1pt]
+2 & 0 & 2710054 & 2601017 & 2440829 & 2335012 & 2191739 & 2066165 & 2000000 & 2000000\\
+2 & 1 & 2748506 & 2614557 & 2453037 & 2352094 & 2216007 & 2079993 & 2000000 & 2000000\\
+2 & 2 & 2815423 & 2663622 & 2454682 & 2359941 & 2263783 & 2093679 & 2000000 & 2000000\\
+2 & 3 & 2835887 & 2599355 & 2438306 & 2351220 & 2247948 & 2104756 & 2000000 & 2000000\\
+2 & 4 & 2835887 & 2615743 & 2432315 & 2354973 & 2236064 & 2125333 & 2002941 & 2000000\\
+\addlinespace[1pt]
+3 & 0 & 2758114 & 2577284 & 2496688 & 2421364 & 2313741 & 2143883 & 2029443 & 2000000\\
+3 & 1 & 2815535 & 2600570 & 2506842 & 2433322 & 2330708 & 2156812 & 2042857 & 2000000\\
+3 & 2 & 2835887 & 2714072 & 2517468 & 2445694 & 2348301 & 2169621 & 2056947 & 2000000\\
+3 & 3 & 2835887 & 2752750 & 2493215 & 2435843 & 2303140 & 2181827 & 2067481 & 2000000\\
+3 & 4 & 2835893 & 2795552 & 2480242 & 2434564 & 2316599 & 2194414 & 2078726 & 2004048\\
+\addlinespace[1pt]
+4 & 0 & 2776164 & 2669153 & 2545203 & 2484477 & 2402903 & 2211137 & 2098512 & 2000000\\
+4 & 1 & 2791869 & 2722870 & 2555861 & 2495984 & 2414994 & 2224325 & 2111283 & 2000409\\
+4 & 2 & 2835887 & 2826686 & 2566747 & 2506822 & 2430474 & 2237629 & 2123847 & 2012974\\
+4 & 3 & 2835884 & 2835887 & 2558712 & 2504978 & 2373679 & 2248562 & 2135860 & 2024426\\
+4 & 4 & 2835887 & 2835887 & 2574036 & 2473732 & 2420121 & 2259256 & 2148340 & 2035894\\
+\addlinespace[1pt]
+5 & 0 & 2733462 & 2727600 & 2590735 & 2533795 & 2487373 & 2271904 & 2156839 & 2047332\\
+5 & 1 & 2757130 & 2765922 & 2604693 & 2548258 & 2497255 & 2284792 & 2169417 & 2059486\\
+5 & 2 & 2835887 & 2835887 & 2637503 & 2558340 & 2513142 & 2298233 & 2181505 & 2072634\\
+5 & 3 & 2835900 & 2835882 & 2663707 & 2559592 & 2432159 & 2307164 & 2193524 & 2082135\\
+5 & 4 & 2835886 & 2835888 & 2695137 & 2524444 & 2451915 & 2316557 & 2204249 & 2092852\\
+\addlinespace[1pt]
+6 & 0 & 2687957 & 2762610 & 2614459 & 2576855 & 2537548 & 2320670 & 2205787 & 2151337\\
+6 & 1 & 2722804 & 2835890 & 2649368 & 2590172 & 2559614 & 2333217 & 2218557 & 2169768\\
+6 & 2 & 2726985 & 2835887 & 2758647 & 2594596 & 2552988 & 2346933 & 2229027 & 2131055\\
+6 & 3 & 2692945 & 2835888 & 2793629 & 2574394 & 2494630 & 2355216 & 2239135 & 2135177\\
+6 & 4 & 2665851 & 2835887 & 2817352 & 2589625 & 2479832 & 2368826 & 2248054 & 2146105\\
+\addlinespace[1pt]
+7 & 0 & 2564187 & 2730407 & 2688222 & 2616835 & 2602262 & 2370911 & 2255762 & 2143745\\
+7 & 1 & 2572255 & 2747804 & 2739977 & 2630214 & 2617762 & 2383337 & 2267077 & 2155628\\
+7 & 2 & 2593491 & 2835887 & 2823353 & 2634299 & 2623213 & 2396513 & 2277700 & 2195184\\
+7 & 3 & 2577350 & 2835917 & 2835887 & 2651518 & 2523741 & 2407727 & 2286026 & 2208197\\
+7 & 4 & 2562303 & 2835889 & 2835898 & 2669819 & 2521633 & 2419723 & 2294306 & 2221912\\
+\addlinespace[1pt]
+8 & 0 & 2501493 & 2645164 & 2732388 & 2644275 & 2643104 & 2411290 & 2293312 & 2187071\\
+8 & 1 & 2519679 & 2663098 & 2795634 & 2657510 & 2654613 & 2423618 & 2304186 & 2221878\\
+8 & 2 & 2539359 & 2835952 & 2835907 & 2676546 & 2654882 & 2435395 & 2315530 & 2293588\\
+8 & 3 & 2511296 & 2835887 & 2835887 & 2753549 & 2560608 & 2452715 & 2323307 & 2282063\\
+8 & 4 & 2499428 & 2793111 & 2835887 & 2798115 & 2555180 & 2470093 & 2330699 & 2293345\\
+\addlinespace[1pt]
+9 & 0 & 2400902 & 2538015 & 2715811 & 2696626 & 2696405 & 2477143 & 2359624 & 2286271\\
+9 & 1 & 2425954 & 2565957 & 2762773 & 2701107 & 2701181 & 2487319 & 2369547 & 2345315\\
+9 & 2 & 2441915 & 2619451 & 2835889 & 2741050 & 2695376 & 2496926 & 2379596 & 2404898\\
+9 & 3 & 2428876 & 2608755 & 2835887 & 2802823 & 2623249 & 2508646 & 2385966 & 2401004\\
+9 & 4 & 2415060 & 2601968 & 2835888 & 2835888 & 2615394 & 2516157 & 2391696 & 2404892\\
+\addlinespace[1pt]
+10 & 0 & 2291747 & 2443761 & 2615113 & 2749130 & 2746592 & 2553110 & 2433971 & 2406982\\
+10 & 1 & 2304841 & 2476981 & 2678291 & 2752583 & 2751227 & 2554965 & 2443146 & 2461793\\
+10 & 2 & 2345649 & 2507045 & 2835917 & 2791457 & 2734213 & 2562403 & 2451269 & 2537439\\
+10 & 3 & 2324575 & 2519817 & 2835903 & 2835888 & 2737264 & 2564822 & 2456435 & 2537071\\
+10 & 4 & 2315603 & 2521396 & 2835885 & 2835887 & 2769066 & 2565749 & 2460696 & 2542585\\
+\addlinespace[1pt]
+11 & 0 & 2182576 & 2358338 & 2516142 & 2797787 & 2797573 & 2630154 & 2529337 & 2601453\\
+11 & 1 & 2194446 & 2370733 & 2536238 & 2799958 & 2799523 & 2628958 & 2536505 & 2633989\\
+11 & 2 & 2226853 & 2395103 & 2595723 & 2815530 & 2810294 & 2632790 & 2541737 & 2701039\\
+11 & 3 & 2223305 & 2392690 & 2591102 & 2835887 & 2835888 & 2633116 & 2544255 & 2702426\\
+11 & 4 & 2222251 & 2391876 & 2590606 & 2835887 & 2835887 & 2632900 & 2546357 & 2709046\\
+\addlinespace[1pt]
+12 & -- & 2133743 & 2325588 & 2497584 & 2835887 & 2835887 & 2683768 & 2617973 & 2835887\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\section*{Acknowledgements}
+\paragraph{\textbf{Generative-AI use disclosure:}}
+The core idea of this paper, namely, applying the opposite-order
+coupling method introduced in~\cite{YuECI} to derive converse
+bounds, is due to the author. ChatGPT was used extensively to
+develop this idea into detailed mathematical arguments, devise
+code constructions, draft proofs, generate verification programs,
+and prepare the manuscript. The numerical certificates were
+verified using integer arithmetic and rational enclosures.
+Formal verification of the manuscript in Lean remains to be
+completed. 
+
+%\paragraph{Funding:} This work was supported by the National Key Research
+%and Development Program of China under grant 2023YFA1009604 and the
+%NSFC under grant 62101286.
+
+\begin{thebibliography}{99}
+\bibitem{AKKN}
+P. Austrin, P. Kaski, M. Koivisto and J. Nederlof,
+\emph{Sharper upper bounds for unbalanced uniquely decodable code pairs},
+IEEE Trans. Inform. Theory \textbf{64} (2018), 1368--1373.
+\bibitem{KLWY}
+T. Kasami, S. Lin, V. K. Wei and S. Yamamura,
+\emph{Graph theoretic approaches to the code construction for the two-user
+multiple-access binary adder channel},
+IEEE Trans. Inform. Theory \textbf{29} (1983), 114--130.
+\bibitem{UL}
+R. Urbanke and Q. Li,
+\emph{The zero-error capacity region of the 2-user synchronous BAC is
+strictly smaller than its Shannon capacity region},
+Proc. IEEE Information Theory Workshop, Killarney, Ireland, 1998, p.~61.
+\bibitem{OS}
+O. Ordentlich and O. Shayevitz,
+\emph{An upper bound on the sizes of multiset-union-free families},
+SIAM J. Discrete Math. \textbf{30} (2016), 1032--1045.
+\bibitem{OPS}
+O. Ordentlich, Y. Polyanskiy and O. Shayevitz,
+\emph{A note on the probability of rectangles for correlated binary strings},
+IEEE Trans. Inform. Theory \textbf{66} (2020), 7878--7886.
+\bibitem{Wiman}
+M. Wiman, \emph{Improved constructions of unbalanced uniquely decodable
+code pairs}, first-cycle degree project, KTH Royal Institute of Technology,
+Stockholm, 2017.
+\bibitem{YAC}
+L. Yu, V. Anantharam and J. Chen,
+\emph{Graphs of joint types, noninteractive simulation, and stronger
+hypercontractivity}, IEEE Trans. Inform. Theory \textbf{70} (2024), 2287--2308.
+\href{https://arxiv.org/abs/2102.00668}{arXiv:2102.00668}
+\bibitem{BNOWW}
+J. Balogh, T. Nguyen, P. R. J. \"Osterg\aa rd, E. P. White and M. Wigal,
+\emph{Improving uniquely decodable codes in binary adder channels},
+IEEE Trans. Inform. Theory \textbf{71} (2025), 3027--3038.
+\bibitem{Lindstrom}
+B. Lindstr\"om, \emph{Determination of two vectors from the sum},
+J. Combinatorial Theory \textbf{6} (1969), 402--407.
+\bibitem{Lovasz}
+L. Lov\'asz, \emph{On the Shannon capacity of a graph},
+IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{MO}
+M. Mattas and P. R. J. \"Osterg\aa rd,
+\emph{A new bound for the zero-error capacity region of the two-user
+binary adder channel}, IEEE Trans. Inform. Theory \textbf{51}
+(2005), 3289--3291.
+\bibitem{Shannon}
+C. E. Shannon, \emph{The zero error capacity of a noisy channel},
+IRE Trans. Inform. Theory \textbf{2} (1956), 8--19.
+\bibitem{Yu}
+L. Yu, \emph{A continuous projection converse and a weighted construction
+for uniquely decodable code pairs},
+\href{https://arxiv.org/abs/2609.33625}{arXiv:2609.33625}.
+\bibitem{YuECI}
+L. Yu, \emph{Exact common information and exact channel synthesis for
+correlated discrete sources},
+\href{https://arxiv.org/abs/2609.24120}{arXiv:2609.24120}, 2026.
+\bibitem{YT}
+L. Yu and V. Y. F. Tan, \emph{On exact and $\infty$-R\'enyi common informations},
+\href{https://arxiv.org/abs/1810.00295}{arXiv:1810.00295}.
+\bibitem{Zhang}
+R. Zhang, \emph{Improved upper bound for Lindstr\"om's unique-sum problem},
+\href{https://arxiv.org/abs/2608.05762}{arXiv:2608.05762}.
+\bibitem{catalog}
+Agentic Information Theory, \href{https://www.gokhanmergen.com/agentic-information-theory/problems/zero-error-mac-adder.html}{\emph{Zero-error sum capacity of the two-user binary adder multiple-access channel}},
+entry dated 11 December 2026, \texttt{codex-serial-r1} (unrefereed).
+\end{thebibliography}
+\end{document}
