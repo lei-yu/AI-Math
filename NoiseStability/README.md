@@ -2,6 +2,11 @@
 
 **Lei Yu · Nankai University**
 
+## Manuscript
+
+- [PDF](NoiseStability_Half.pdf)
+- [LaTeX source](NoiseStability_Half.tex)
+  
 This repository contains the Python and C++ programs, numerical tables and reference results for the 22 computer-assisted comparisons in Appendix B of *Noise Stability on the Hypercube: Order 1/2*. For a balanced Boolean function on the discrete hypercube and $0\le \rho\le 1$, the main inequality is
 
 $$
