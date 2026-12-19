@@ -1,0 +1,967 @@
+\documentclass[11pt,onecolumn,journal]{IEEEtran}
+\usepackage{amsmath,amssymb,cite}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\interdisplaylinepenalty=2500
+\newcommand{\nonneg}{\mathbb R_{\ge 0}}
+\newcommand{\rank}{\operatorname{rank}_{+}}
+\newcommand{\Un}{\mathsf U}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\leqnn}{\preceq_{+}}
+\newcommand{\Hh}{H_0}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\pwr}[2]{#1^{\otimes #2}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nrm}[1]{\lVert #1\rVert_{\max}}
+\newcommand{\la}{\lambda}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\begin{document}
+\title{Asymptotic Nonnegative Rank and Fixed-Length Exact Common Information}
+\author{Lei Yu\thanks{Lei Yu is with Nankai University, Tianjin, China.}}
+\maketitle
+\begin{abstract}
+%Two terminals wish to generate independent copies of a prescribed joint
+%law exactly using private randomness and a common input of fixed description
+%length. 
+For a nonnegative matrix, we study the asymptotics of the nonnegative rank of its $n$-th Kronecker power as $n\to \infty$. 
+We give a ``single-letter'' expression for the asymptotic nonnegative rank which involves an auxiliary matrix.
+We also provide an equivalent formulation using order-zero R\'enyi entropies, involving an auxiliary random variable. 
+Unfortunately, we prove
+that the auxiliary alphabets for these characterizations cannot in general be bounded.
+Lastly, we apply these characterizations to the fixed-length coding version of the common information problem. 
+%We characterize the required rate by a one-copy optimization with a
+%correlated auxiliary pair that is returned independently of the output. The
+%objective is the difference of two order-zero R\'enyi entropies. 
+%, even for a fixed
+%strictly positive law on four symbols per terminal. 
+%The proof combines a
+%finite linear program for catalysts of bounded nonnegative rank with a
+%perturbation estimate for tensor powers. In particular, positive matrices
+%of ordinary rank three realize every asymptotic nonnegative rank strictly
+%between three and four, including transcendental values. On compact sets of
+%positive matrices, finite block costs converge uniformly to the optimal rate.
+\end{abstract}
+\begin{IEEEkeywords}
+Asymptotic nonnegative rank, exact common information, channel simulation, nonnegative matrix factorization.
+\end{IEEEkeywords}
+\section{Introduction}\label{sec:1}
+\IEEEPARstart{S}{uppose} two terminals have independent private randomness and access to
+the same random variable $W$. How many bits of common input must they
+reserve to generate a prescribed correlation exactly? Even when the
+terminals know the target law and may choose the distribution of $W$,
+the answer depends on how the input is described.
+
+Consider $X=Y$ with $\Pr(X=1)=\theta\in(0,1)$. Conditional independence
+given $W$ and exact agreement force the common output to be a function
+of $W$. For $n$ independent copies, any such input has at least $2^n$
+possible values. A fixed-length description therefore requires one bit
+per pair, however small $\theta$ is. With a variable-length prefix code,
+the optimal rate is the binary entropy in bits. In both cases one may take
+$W=X^n$. Only the accounting of common randomness changes.
+
+For a general joint law, private randomness can reduce the number of
+common messages. Each message specifies one product distribution, and
+the terminals must reproduce the target as a mixture of these products.
+The minimum number of messages is the nonnegative rank of the probability
+matrix. At block length $n$, a terminal can correlate its own outputs
+across coordinates, even though the target pairs are independent.
+Consequently a product of optimal one-copy constructions need not be
+optimal \cite{vandaele,chee}.
+
+\emph{The question.} Can we express the asymptotic cost using one target
+pair? Can the auxiliary alphabets in such an expression be bounded in terms
+of the target alphabets? We obtain an exact catalytic formula and prove
+that its auxiliary pair may have to grow without bound. Throughout the
+paper rates are in nats, unless explicitly given in bits.
+
+\subsection{Three notions of common information}\label{sec:1.1}
+For a finite joint law $\pi$ write $\mathcal W(\pi)$ for the collection of
+finite random variables $W$ on extensions of $\pi$ satisfying $X-W-Y$.
+Wyner's formulation \cite{wyner} allows the synthesized distribution to
+approximate the target and leads to
+\[
+ C_{\rm W}(\pi)=\inf_{W\in\mathcal W(\pi)} I((X,Y);W).
+\]
+Kumar, Li and El Gamal \cite{kle} imposed exact reproduction and a
+variable-length description. To compare the two exact models put
+\[
+\begin{gathered} G_\alpha(\pi)=\inf_{W\in\mathcal W(\pi)}H_\alpha(W),\\
+  H_1(W)=H(W),\quad H_0(W)=\log|\supp P_W|.\end{gathered}
+\]
+The exact R\'enyi common information framework of Yu and Tan
+\cite{yt} includes the rates
+\[
+ T_{\rm Exact}^{(\alpha)}(\pi)=
+ \lim_{n\to\infty}n^{-1}G_\alpha(\pi^{\otimes n}),\qquad \alpha=0,1 .
+\]
+Both limits exist by concatenation. For order one, the expected prefix
+length differs from the entropy by less than one bit under an optimal code.
+For order zero, the shortest fixed-length injective description uses
+$\lceil\log_2|\supp P_W|\rceil$ bits. In particular the input need not be
+uniform. Exact sampling from a fixed number of fair bits would impose an
+additional arithmetic constraint.
+
+\emph{From mixtures to matrices.}
+Let $R(A)$ denote the least number of nonnegative rank-one summands of
+$A$. If $W$ has mass function $\mu$, conditional independence gives
+\[
+ \pi=\sum_w\mu(w)P_{X|w}P_{Y|w}^{\mathsf T}.
+\]
+Conversely, in a decomposition $\pi=\sum_w u_w v_w^\mathsf T$, omit zero
+terms and normalize both vectors by their $\ell_1$ norms. The products of
+the two norms sum to one and supply the mixing weights. Thus
+$G_0(\pi)=\log R(\pi)$ and \cite{yt}
+\[
+ T_{\rm Exact}^{(0)}(\pi)=
+ \lim_{n\to\infty}\frac1n\log R(\pi^{\otimes n})=E(\pi).
+\]
+This also covers every nonzero nonnegative matrix by normalization.
+
+\emph{Why the order matters.}
+For exact generation, $H(W)\ge I((X^n,Y^n);W)$, and conditional
+subadditivity gives $I((X^n,Y^n);W)\ge\sum_i I((X_i,Y_i);W)$.
+Consequently $C_{\rm W}\le T_{\rm Exact}^{(1)}\le T_{\rm Exact}^{(0)}$.
+The transport--entropy characterization in \cite{yu} uses an opposite-order
+coupling to tensorize the variable-length objective. At order zero even a
+message of arbitrarily small positive probability occupies a full codeword.
+The binary example shows why a correction of small probability can still
+determine the fixed-length rate. Our perturbation argument in Section~\ref{sec:3}
+controls the number of rank-one terms required for an exact correction.
+
+\subsection{Channel simulation and matrix comparison}\label{sec:1.2}
+\emph{Unassisted simulation.}
+Let $N(y|x)$ be a finite channel. With local randomness and no shared
+randomness, exact simulation using a noiseless message in $[k]$ requires
+stochastic kernels $F,G$ such that
+\[
+ N(y|x)=\sum_{m=1}^k F(m|x)G(y|m)\qquad\text{for every }x,y.
+\]
+Any such simulation gives $R(N)\le k$. Conversely normalize the right
+factors of a nonnegative decomposition to probability vectors and absorb
+their masses into the left factors. The row sums of $N$ make the left
+kernel stochastic. This is the unassisted one-shot simulation cost of
+Cubitt, Leung, Matthews and Winter \cite[Thm.~14]{cubitt}.
+
+For any full-support input law $P_X$, the joint matrix
+$\pi=\Diag(P_X)N$ has the same nonnegative rank as $N$, since positive
+diagonal scaling is reversible by a nonnegative map. The same is true at
+every block length. Equivalently, a common-input decomposition supplies
+the encoder $P_{W|X}$ and decoder $P_{Y|W}$, and a simulation supplies
+the common variable by taking its message under $P_X$. The full-support
+assumption ensures that every channel row is tested. Free shared randomness
+changes the simulation problem \cite{cubitt}. The tradeoff with paid
+shared randomness and expected description length is studied in
+\cite{ecs,yu}.
+
+\emph{Asymptotic rank.}
+Nonnegative rank also appears in extended formulations through the
+factorization theorem of Yannakakis \cite{yan}. Braun et al.\
+\cite{braun} study information-theoretic bounds and the effect of small
+approximation errors. Here equality holds entrywise at every block length.
+The distinction is visible for a binary symmetric channel with crossover
+probability approaching $1/2$. Until the channel becomes independent,
+ordinary rank two already forces a fixed-length rate of one bit per use.
+
+Chee, Le and Ta \cite[Thm.~3.7]{chee} give the dual formula
+\[
+ e^{E(A)}=\max_{\phi\in\Delta_+}\phi(A).
+\]
+The spectral points are normalized functions on nonnegative matrices,
+additive on direct sums, multiplicative on Kronecker products and monotone
+under nonnegative local maps. Ordinary rank and the fractional rectangle
+cover number of the support are examples \cite{chee}. Our upper certificates
+use a catalytic comparison related to ordered semiring methods
+\cite{fritz}. The proof of the comparison below is elementary.
+
+\emph{Organization.}
+Section~\ref{sec:2} introduces the comparison. Sections~\ref{sec:3} and~\ref{sec:4} show that the
+exponent can vary continuously with the entries even when both ranks and
+the support are fixed. Section~\ref{sec:5} shows that bounded catalysts give a finite
+range. Sections~\ref{sec:6}--\ref{sec:8} translate these results to stochastic maps and
+Section~\ref{sec:9} establishes a uniform approximation theorem.
+
+\section{The cardinality question}\label{sec:2}
+Let $A$ be a nonzero nonnegative $a\times b$ matrix, $d=\min(a,b)$ and
+$R(A)=\rank(A)$. Write
+\[
+ \la(A)=e^{E(A)}=\lim_{n\to\infty}R(A^{\otimes n})^{1/n}
+       =\inf_{n\ge1}R(A^{\otimes n})^{1/n}.
+\]
+Submultiplicativity gives the limit. Ordinary rank is multiplicative, so
+$\rk A\le\la(A)\le R(A)\le d$. For $D\leqnn F$ we require
+$D=LFR^{\mathsf T}_0$ with both local matrices nonnegative.
+Define the cost at a fixed nonzero nonnegative catalyst $B$ by
+\[
+ c(A,B)=\inf\{p/q:\ p,q\in\NN_{>0},\
+ I_q\otimes A\otimes B\leqnn I_p\otimes B\}.
+\]
+The symbol $\otimes$ denotes the Kronecker product and $\oplus$ denotes
+block diagonal direct sum. In the comparison, $I_p\otimes B$ consists of
+$p$ independent blocks in the matrix sense. The same $B$ appears on the
+output side alongside each target. We call it a catalyst because it is
+returned and may be reused. A common ratio bound at all block lengths
+follows from this reuse.
+
+\begin{theorem}\label{res:217} For each $h\ge1$, put
+$\la_h(A)=\inf_{1\le R(B)\le h}c(A,B)$. Then
+\begin{equation}
+\la(A)=\inf_{h\ge1}\la_h(A). \label{eq:main}
+\end{equation}
+Moreover, 
+\begin{equation}
+ \la_h(A)\in F_{d,h}\subset\mathbb Q,\quad |F_{d,h}|<\infty.
+ \label{eq:main2}
+\end{equation}
+The set $F_{d,h}$ is independent of the entries and dimensions of $B$.
+For some fixed strictly positive $4\times4$ matrix $A_*$,
+$\la(A_*)=\sqrt{13}$, and hence $\la_h(A_*)>\la(A_*)$ for every finite $h$.
+For each given $h$, a strict gap also holds on a nonempty open interval of
+parameters in Section~\ref{sec:4}, including rational choices.
+\end{theorem}
+
+
+
+\begin{IEEEproof}
+%[Proof of the unrestricted formula]
+We first record several elementary properties of the nonnegative
+rank and the preorder $\leqnn$. For any nonnegative matrices $M$
+and $N$, we have
+\begin{align}
+ R(M\oplus N)&=R(M)+R(N),\label{eq:direct-sum}\\
+ M\leqnn N&\implies R(M)\le R(N),\label{eq:monotonicity}\\
+ M\leqnn I_k&\iff R(M)\le k.\label{eq:rank-comparison}
+\end{align}
+Indeed, the upper bound in \eqref{eq:direct-sum} follows by
+combining nonnegative rank-one decompositions of $M$ and $N$.
+For the reverse bound, observe that every nonzero nonnegative
+rank-one matrix has rectangular support. Since cancellation is
+impossible in a nonnegative rank-one decomposition of
+$M\oplus N$, each rank-one summand must be supported entirely
+within one of the two diagonal blocks. Hence at least $R(M)$
+and $R(N)$ summands are required for the two blocks, respectively.
+Properties \eqref{eq:monotonicity} and \eqref{eq:rank-comparison}
+follow directly from the definition of nonnegative rank.
+
+Furthermore, the preorder $\leqnn$ is transitive and compatible
+with both direct sums and Kronecker products. In particular,
+for any nonnegative matrices $M,N,F$,
+\begin{align}
+ M\leqnn N
+ &\implies M\otimes F\leqnn N\otimes F,\\
+ M\leqnn N
+ &\implies M\oplus F\leqnn N\oplus F.
+\end{align}
+In what follows, matrices that differ only by row and column
+permutations are identified, since such permutations preserve
+both the nonnegative rank and the preorder.
+
+We now prove that
+\begin{equation}\label{eq:unrestricted-formula}
+ \la(A)=\inf_{B\ne0}c(A,B),
+\end{equation}
+where the infimum is taken over all finite-dimensional nonzero
+nonnegative matrices $B$.
+
+\emph{Converse:}
+Fix positive integers $p,q$ and a nonzero nonnegative matrix
+$B$ satisfying
+\begin{equation}\label{eq:catalytic-comparison}
+ I_q\otimes A\otimes B\leqnn I_p\otimes B.
+\end{equation}
+For brevity, put
+\[
+ C=I_q\otimes A,\qquad D=I_p.
+\]
+We claim that, for every positive integer $m$,
+\begin{equation}\label{eq:iterated-comparison}
+ C^{\otimes m}\otimes B
+ \leqnn D^{\otimes m}\otimes B.
+\end{equation}
+Indeed, by repeatedly applying
+\eqref{eq:catalytic-comparison} and the compatibility of
+$\leqnn$ with Kronecker products, we obtain
+\begin{align*}
+ C^{\otimes m}\otimes B
+ &\leqnn C^{\otimes(m-1)}\otimes D\otimes B\\
+ &\leqnn C^{\otimes(m-2)}\otimes D^{\otimes2}\otimes B\\
+ &\ \ \vdots\\
+ &\leqnn D^{\otimes m}\otimes B.
+\end{align*}
+Notice that only one copy of $B$ is needed throughout this
+iteration.
+
+Since $B\ne0$, there exist indices $i,j$ such that $B_{ij}>0$.
+Selecting this entry and rescaling it yields $[1]\leqnn B$.
+Consequently,
+\[
+ C^{\otimes m}
+ \leqnn C^{\otimes m}\otimes B
+ \leqnn D^{\otimes m}\otimes B.
+\]
+By \eqref{eq:direct-sum} and \eqref{eq:monotonicity},
+\begin{align*}
+ q^m R(A^{\otimes m})
+ &=R(I_{q^m}\otimes A^{\otimes m})\\
+ &=R(C^{\otimes m})\\
+ &\le R(D^{\otimes m}\otimes B)\\
+ &=R(I_{p^m}\otimes B)\\
+ &=p^mR(B).
+\end{align*}
+Taking $m$th roots gives
+\[
+ R(A^{\otimes m})^{1/m}
+ \le\frac pq R(B)^{1/m}.
+\]
+Letting $m\to\infty$ and using the fact that $B$ is fixed,
+we obtain
+\[
+ \la(A)\le\frac pq.
+\]
+Taking the infimum over all feasible $p,q,B$ yields
+\begin{equation}\label{eq:cat-converse}
+ \la(A)\le\inf_{B\ne0}c(A,B).
+\end{equation}
+
+\emph{Achievability:}
+Fix arbitrary positive integers $p,q$ satisfying
+\[
+ \frac pq>\la(A).
+\]
+By the definition of $\la(A)$, there exists a positive
+integer $n$ such that
+\[
+ R(A^{\otimes n})^{1/n}<\frac pq.
+\]
+Hence, with $C=I_q\otimes A$ and $D=I_p$, we have
+\begin{align*}
+ R(C^{\otimes n})
+ &=q^nR(A^{\otimes n})\\
+ &\le p^n.
+\end{align*}
+Since $D^{\otimes n}=I_{p^n}$, it follows from
+\eqref{eq:rank-comparison} that
+\begin{equation}\label{eq:block-comparison}
+ C^{\otimes n}\leqnn D^{\otimes n}.
+\end{equation}
+
+We next convert the $n$-fold comparison
+\eqref{eq:block-comparison} into a one-copy comparison by
+introducing an auxiliary nonnegative matrix
+\begin{equation}\label{eq:catalyst-construction}
+ B=\bigoplus_{j=0}^{n-1}
+ C^{\otimes j}\otimes D^{\otimes(n-1-j)},
+\end{equation}
+where $C^{\otimes0}=D^{\otimes0}=[1]$.
+
+By the distributivity of Kronecker products over direct sums,
+up to row and column permutations, we have
+\begin{align*}
+ C\otimes B
+ &=\bigoplus_{j=1}^{n}
+ C^{\otimes j}\otimes D^{\otimes(n-j)},\\
+ D\otimes B
+ &=\bigoplus_{j=0}^{n-1}
+ C^{\otimes j}\otimes D^{\otimes(n-j)}.
+\end{align*}
+In particular, defining
+\[
+ F=\bigoplus_{j=1}^{n-1}
+ C^{\otimes j}\otimes D^{\otimes(n-j)},
+\]
+we may write
+\begin{align*}
+ C\otimes B&=C^{\otimes n}\oplus F,\\
+ D\otimes B&=D^{\otimes n}\oplus F,
+\end{align*}
+where the common direct summand $F$ is omitted if $n=1$.
+Therefore, by \eqref{eq:block-comparison} and the compatibility
+of $\leqnn$ with direct sums,
+\begin{align*}
+ C\otimes B
+ &=C^{\otimes n}\oplus F\\
+ &\leqnn D^{\otimes n}\oplus F\\
+ &=D\otimes B.
+\end{align*}
+Equivalently,
+\[
+ I_q\otimes A\otimes B\leqnn I_p\otimes B.
+\]
+Thus, the matrix $B$ constructed in
+\eqref{eq:catalyst-construction} satisfies
+\[
+ \inf_{B'\ne0}c(A,B')\le c(A,B)\le\frac pq.
+\]
+Since $p$ and $q$ are arbitrary positive integers satisfying
+$p/q>\la(A)$, we obtain
+\begin{equation}\label{eq:cat-achievability}
+ \inf_{B\ne0}c(A,B)
+ \le \inf_{\substack{p,q\in\mathbb N_{>0}\\p/q>\la(A)}}
+ \frac pq
+ =\la(A),
+\end{equation}
+where the equality follows from that the rationals are dense 
+in the reals.
+Combining \eqref{eq:cat-converse} and
+\eqref{eq:cat-achievability} establishes
+\eqref{eq:unrestricted-formula}.
+
+Finally, since every finite-dimensional nonnegative matrix
+has finite nonnegative rank,
+\[
+ \inf_{B\ne0}c(A,B)
+ =\inf_{h\ge1}\la_h(A).
+\]
+This proves the first assertion of the theorem.
+The finite-range assertion will be proved in
+Section~\ref{sec:5}.
+\end{IEEEproof}
+
+\begin{remark}
+The construction of the auxiliary matrix $B$ in
+\eqref{eq:catalyst-construction} is motivated by the
+elementary algebraic identity
+\[
+ x^n-y^n
+ =(x-y)\sum_{j=0}^{n-1}x^j y^{n-1-j}.
+\]
+In the semiring of nonnegative matrices, addition and
+multiplication correspond to direct sums and Kronecker
+products, respectively. Although subtraction is unavailable
+in this semiring, the same algebraic structure allows us to
+convert a comparison between Kronecker powers into a
+one-copy comparison with a common auxiliary matrix.
+This auxiliary matrix acts as a catalyst, since it is
+preserved under the comparison and can therefore be reused
+arbitrarily many times.
+\end{remark}
+
+\emph{Why unbounded $p,q$ are important.}
+For bounded $p,q$ the objective already takes only finitely many values.
+Even if they grow, the zero off-diagonal blocks constrain how pieces of
+one input can be distributed among outputs. Section~\ref{sec:5} uses this restriction
+to bound the denominator of an optimal comparison at fixed catalyst rank.
+In contrast, the actual asymptotic rank can vary continuously because a
+small perturbation can be corrected using a positive rank-one term.
+
+
+\section{A perturbation estimate for positive matrices}\label{sec:3}
+Let $J$ denote the all-ones matrix of the required dimensions. We use the
+maximum absolute entry norm. The following estimate allows an exponentially
+small remainder to be represented at a cost controlled by its ordinary rank.
+
+\begin{lemma}\label{res:258} If $\rk H=r>0$ and $r\nrm{H}\le u$ for $u>0$, then
+$R(uJ+H)\le 2r$. For $H=0$ the cost is one.
+
+\end{lemma}
+\begin{IEEEproof} Choose an $r\times r$ minor of $H$ of largest absolute
+determinant. Let $v_i$ be its $r$ selected full columns. Expanding every
+column in this basis and applying Cramer's rule on the chosen rows gives
+$H=\sum_i v_i w_i^\mathsf T$ with $\|w_i\|_\infty\le1$. Now
+\[
+ uJ+H=\frac12\sum_{i=1}^r\sum_{\sigma=\pm1}
+ \left(\frac ur\mathbf1+\sigma v_i\right)
+ \left(\mathbf1+\sigma w_i\right)^\mathsf T .
+\]
+All factors are nonnegative. \end{IEEEproof}
+
+\begin{theorem}\label{res:272} For $0<\kappa\le1$ suppose $P,T\in[\kappa,1]^{a\times b}$.
+Fix $0<\eta<1/2$, and write $f(\eta)=h_2(\eta)+\eta\log d$, where $h_2$
+is binary entropy in nats. If $0<\beta\le1/2$ satisfies
+\[
+ \nrm{T-P}\le\kappa\beta,\qquad 8d\beta^\eta\le\kappa ,
+\]
+then
+\begin{equation}
+ \la(T)\le\max\{\rk T,\ e^{f(\eta)}\la(P)\}.
+ \label{eq:local}
+\end{equation}
+In particular $\la$ is continuous on every fixed-rank stratum of the
+strictly positive matrices.
+
+\end{theorem}
+\begin{IEEEproof} Write $T=(1-\beta)P+\beta D$, where $D\ge0$ and
+$\nrm D\le2$. In the expansion of $T^{\otimes n}$ put terms with $k<\eta n$
+copies of $D$ in $L_n$ and the others in $H_n$. With
+$c=(1-\beta)\kappa$ we have
+\[
+\begin{gathered} \nrm{H_n}\le(4\beta^\eta)^n,\\
+ \rk(H_n)\nrm{H_n}\le(4d\beta^\eta)^n\le c^n .\end{gathered}
+\]
+To apply Lemma~\ref{res:258} we remove $c^n J^{\otimes n}$ from the $k=0$ term.
+Writing $P_0=(1-\beta)P$, the cost of this removal is controlled by
+\[
+ P_0^{\otimes n}-(cJ)^{\otimes n}
+ =\sum_{j=0}^{n-1}P_0^{\otimes j}\otimes(P_0-cJ)
+                     \otimes(cJ)^{\otimes(n-1-j)}.
+\]
+Define
+\[
+ S_n(P)=d\sum_{j=0}^{n-1}R(P^{\otimes j})+
+ \sum_{1\le k<\eta n}\binom nk d^k R(P^{\otimes(n-k)}).
+\]
+Then $R(L_n-c^n J^{\otimes n})\le S_n(P)$, so
+$\rk H_n\le(\rk T)^n+S_n(P)+1$. Lemma~\ref{res:258} and subadditivity under sums give
+\begin{equation}
+ R(T^{\otimes n})\le3 S_n(P)+2(\rk T)^n+3 .
+ \label{eq:finite}
+\end{equation}
+For each $s>\la(P)$ there is $K_s$ with $R(P^{\otimes j})\le K_s s^j$
+for all $j$. Using $\sum_{k\le\eta n}\binom nk\le e^{nh_2(\eta)}$ gives
+$\limsup S_n(P)^{1/n}\le s e^{f(\eta)}$. Let $s\downarrow\la(P)$.
+For equal ranks, interchange $P,T$ and let $\eta\downarrow0$. \end{IEEEproof}
+
+
+\section{A continuum of values in dimension four}\label{sec:4}
+Consider the one-parameter family
+\begin{equation}
+ A_t=J+t
+ \begin{pmatrix}
+ 1&1&-1&-1\\
+ -1&1&1&-1\\
+ -1&-1&1&1\\
+ 1&-1&-1&1
+ \end{pmatrix},
+ \qquad 0<t\le1 .
+ \label{eq:family}
+\end{equation}
+\begin{theorem}\label{res:331} The function $t\mapsto\la(A_t)$ is continuous and
+nondecreasing on $(0,1]$, equals three for $0<t\le1/3$, and equals four at
+$t=1$. Every $\alpha\in(3,4)$ is attained at a strictly positive matrix of
+ordinary rank three and nonnegative rank four.
+
+\end{theorem}
+\begin{IEEEproof}For positive entries, we argue as follows.
+The columns have the form $v(x,y)=(1+x,1+y,1-x,1-y)^\mathsf T$
+for the four corners $(\pm t,\pm t)$. They span a space of dimension
+three. For $t\le1/3$ these corners lie in the triangle with vertices
+$(-1,-1),(1,-1),(0,1)$, since $2|x|+y\le1$ and $y\ge-1$.
+Applying $v$ gives a nonnegative factorization with three generators.
+For $0<s<t$ we have
+\[
+ A_s=\left((s/t)I_4+(1-s/t)J/4\right)A_t .
+\]
+This implies monotonicity. Theorem~\ref{res:272} applied after a common scaling gives
+continuity for $t<1$.
+
+\emph{Proof at the endpoint.}
+Put $\pi_t=A_t/16$ and let $G$ be the eight positions on which $A_1$
+is nonzero. For any joint law $\pi$ and $r_n=R(\pi^{\otimes n})$, normalize
+a minimal nonnegative decomposition to obtain $X^n-W-Y^n$ with joint
+output law $\pi^{\otimes n}$ and $|\mathcal W|=r_n$. Then
+\[
+ \log r_n\ge H(W)\ge nH(\pi)-
+ \sum_{i=1}^n \mathbb E\big[H(P_{X_i|W})+H(P_{Y_i|W})\big].
+\]
+For product laws on the two four-point alphabets define
+\[
+ g(u)=\max\{H(P)+H(Q):(P\otimes Q)(G^c)\le u\}.
+\]
+Every rectangle contained in $G$ has at most two entries, so
+$g(0)=\log 2$. Compactness and continuity of entropy give
+$g(u)\to\log 2$ as $u\downarrow0$. For $\pi=\pi_t$ the mean probability
+of $G^c$ conditional on $W$ at any coordinate is $\delta=(1-t)/2$.
+By Markov's inequality the entropy expectation at that coordinate is at
+most $g(\sqrt\delta)+\sqrt\delta\log16$ for $\delta>0$. Consequently
+\[
+ \liminf_{t\uparrow1}\log\la(A_t)\ge\log8-\log2=\log4 .
+\]
+The reverse bound follows from the dimensions. Monotonicity also gives
+$\la(A_1)=4$. The intermediate value theorem completes the proof. \end{IEEEproof}
+
+\emph{Consequences.}
+For $\alpha=\sqrt{13}$ we may take
+$t_*=\min\{t\in[1/3,1]:\la(A_t)\ge\sqrt{13}\}$ and $A_*=A_{t_*}$.
+This defines the parameter by existence, without a numerical evaluation.
+In particular, the dimensions $4\times4$ are minimal for the obstruction.
+Indeed, every nonnegative matrix of ordinary rank two has
+$R=2$ by normalizing its nonzero columns to the simplex and using the two
+extreme columns on the resulting line. Thus for $d\le3$ one always has
+$R(A)=\rk A=\la(A)$, and $B=[1]$ suffices.
+
+Choosing any transcendental $\alpha\in(3,4)$ also shows that the infimum
+over tensor powers need not be attained at any finite block length, since
+$R(A^{\otimes n})^{1/n}$ is algebraic.
+
+
+\section{A finite linear program at bounded catalyst rank}\label{sec:5}
+Fix $B=UV^\mathsf T$ with nonnegative factors of inner dimension $h$,
+and write $F=A\otimes B$. A \emph{type} is a pair $\tau=(S,T)$ of
+subsets of $[h]$ with $S\cap T\ne\varnothing$. There are $m=4^h-3^h$
+types. A contribution $LBR_0^\mathsf T$ of the size of $F$ is allowed
+for $\tau$ if the nonzero columns of $LU$ and $R_0V$ have indices
+contained in $S$ and $T$, respectively. All local matrices are nonnegative.
+Keep only types permitting some nonzero contribution. Zero is always
+allowed for a retained type.
+
+\emph{Supply.} An input copy of $B$ supplies a list if each pair of distinct entries $(S_i,T_i),(S_j,T_j)$ satisfies
+\[
+ S_i\cap T_j=S_j\cap T_i=\varnothing .
+\]
+Indeed these conditions make both cross products of the two local maps
+zero. The sets $S_i\cap T_i$ are disjoint, so a list has at most $h$
+occurrences. Let $\cS$ be the set of their integer count vectors.
+
+\emph{Demand.} Let $\cD$ be the set of count vectors for lists of at most
+$dh$ types whose allowed contributions sum to $F$. This cap is sufficient.
+For any nonzero allowed matrix $M$, left and right multiplication by
+nonnegative matrices can select a positive entry and turn it into any
+nonnegative rank-one matrix of the required size. This preserves the
+column-support restrictions. Thus if a list has more than $dh$ terms,
+any $dh$ of its retained types suffice, since $R(F)\le dh$.
+
+\begin{lemma}\label{res:415} The exact cost $c(A,B)$ is the following linear program.
+\begin{equation}
+\begin{aligned}\min_{x,y\ge0}\quad &\sum_{s\in\cS}x_s\\
+\text{subject to}\quad &\sum_{v\in\cD}y_v=1,\\
+&\sum_{s\in\cS}x_s s\ge\sum_{v\in\cD}y_v v.\end{aligned}
+ \label{eq:lp}
+\end{equation}
+\end{lemma}
+\begin{IEEEproof} Consider a comparison from $p$ inputs to $q$ diagonal copies
+of $F$. For input $\ell$ let $L_{i\ell},R_{i\ell}$ denote its maps to
+output block $i$. For $i\ne j$,
+$\sum_\ell L_{i\ell} B R_{j\ell}^\mathsf T=0$. Nonnegativity forces each
+summand to vanish. Its expansion over the $h$ inner indices implies that
+the actual supports of $L_{i\ell}U$ and $R_{j\ell}V$ are disjoint in
+column index. Discard zero diagonal contributions. Thus each input gives
+a supply list and each output a demand list, shortened as above if needed.
+Normalize their frequencies by $q$ to obtain a feasible point of cost $p/q$.
+
+Conversely the program is feasible by $R(A)\le d$ and has a rational
+optimal vertex. Clear denominators by $q$. Match every demand occurrence
+to a distinct supply occurrence of the same type. Use the corresponding
+local maps and discard excess supply. For each input, cross terms between
+different occurrences vanish by compatibility, even when two occurrences
+are matched to the same output. In that case add their left maps and
+their right maps within that block. The assembled comparison has exactly
+the desired diagonal blocks and zero off-diagonal blocks. \end{IEEEproof}
+
+\emph{Finite range.} In standard form there are at most $m+1$ equations
+with integer entries of magnitude at most $dh$. By Cramer's rule a common
+denominator is at most $D_h=(m+1)!(dh)^{m+1}$. Since $c(A,B)\le d$,
+all possible costs with $R(B)\le h$ lie in the finite set of rationals
+in $[1,d]$ with denominator at most $D_h$. This proves \eqref{eq:main}.
+
+
+\section{Exact synthesis with an independent input}\label{sec:6}
+Normalize $\pi=A/\sum_{x,y}A_{xy}$. Positive rescaling preserves nonnegative
+rank. Write $\Un_k$ for the uniform law on $[k]$, $J_k=I_k/k$ for the joint
+law of two identical uniform symbols, and $\Hh(M)=\log|\supp P_M|$.
+
+\begin{theorem}\label{res:453} Over finite random variables and local stochastic kernels,
+\begin{equation}
+ \displaystyle E(A)=\inf\{\Hh(M)-\Hh(Z)\}.
+ \label{eq:stoch}
+\end{equation}
+The exact constraints are as follows. Take $(U,V)\sim Q$, $M$ independent
+of $(U,V)$, and generate outputs using the joint law
+\[
+ Q(u,v)P_M(m)K(x,u',z_1\mid u,m)L(y,v',z_2\mid v,m).
+\]
+Require $Z_1=Z_2=Z$ almost surely and
+$P_{XYU'V'Z}=\pi\otimes Q\otimes\Un_q$ for some $q\ge1$.
+In matrix form the constraint is
+\[
+ K\big(\Diag(P_M)\otimes Q\big)L\tr
+ =J_q\otimes\pi\otimes Q
+\]
+up to row and column order, with $K,L$ column-stochastic. The infimum is
+unchanged if $\max_m P_M(m)\,|\supp P_M|\le1+\delta$ for any fixed $\delta>0$.
+
+\end{theorem}
+\begin{IEEEproof} Put $p=|\supp P_M|$. Absorbing the diagonal weights and the
+factor $q$ into the local maps gives a feasible comparison in Section~\ref{sec:2}.
+Thus every admissible cost is at least $E(A)$.
+
+Here $a,b$ denote rate parameters. Fix integers $a,b$ with $a/b>\lambda(A)$. For any $n\ge2$ set
+$r=R(\pi^{\otimes n})$. Normalize a minimal rank-one decomposition to obtain
+\[
+ \pi^{\otimes n}=\sum_{w=1}^{r}\mu_w\,\alpha_w\otimes\beta_w
+\]
+with probability vectors $\mu,\alpha_w,\beta_w$. A single $M$ can be mapped
+deterministically to either $\Un_{a^n}$ or $\mu\otimes\Un_{b^n}$. Indeed,
+partition $[0,1)$ into consecutive intervals for each law and take their
+common refinement. Its interval lengths define $P_M$, so
+$p\le a^n+rb^n-1$ and $\max_m P_M(m)\le a^{-n}$.
+Only one of the two maps will be used in each phase.
+
+Let $q=ba^{n-1}$ and $c_i=a^{n-1-i}b^i$ for $0\le i<n$. In $Q$ both terminals
+know a uniform phase $i$ and a shared uniform index in $[c_i]$. Independently
+of that index, conditional on $i$, they hold their respective halves of
+$i$ independent pairs with law $\pi$. Take $M$ independently of all this.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item For $i\ge1$, release the first pair and retain the other $i-1$.
+Use the first map of $M$ and the old index to obtain two independent
+uniform indices of sizes $q$ and $c_{i-1}$ by a bijection, since
+$c_i a^n=q c_{i-1}$. Return the first as $Z$ and keep the second.
+\item For $i=0$, use the second map to get $W\sim\mu$ and an independent
+uniform symbol of size $b^n$. Combine the latter with the old index using
+$c_0 b^n=q c_{n-1}$. Given $W$, sample the two strings independently from
+$\alpha_W,\beta_W$. Release the first pair and keep the remaining $n-1$.
+\end{itemize}
+The phase shifts by $-1$ modulo $n$. Each output phase has the required
+conditional law, independent of the released pair and $Z$. This verifies
+the full product constraint. Finally,
+\[
+ \frac pq\le \frac ab\left(1+r(b/a)^n\right),\qquad
+ p\max_m P_M(m)\le1+r(b/a)^n .
+\]
+The error tends to zero because $r^{1/n}\to\lambda(A)<a/b$.
+Now take the infimum over $a/b$. \end{IEEEproof}
+
+\section{A fixed choice of the two public alphabets}\label{sec:7}
+There is a useful variant if the distribution of the input symbol may
+depend on a common function of the auxiliary pair. It gives a direct test
+for each rational rate away from the boundary.
+
+\begin{theorem}\label{res:518} In Theorem~\ref{res:453} allow $P_{M\mid S}$ in place of $P_M$, where
+$S=f(U)=g(V)$ almost surely and $|\mathcal M|\le p$. Retain the same
+independence requirements on the output. Then
+\[
+\begin{gathered} \text{feasibility}\ \Longrightarrow\ \lambda(A)\le p/q,\\
+ \lambda(A)<p/q\ \Longrightarrow\ \text{feasibility}.\end{gathered}
+\]
+Consequently, for fixed $q$, the smallest admissible $p=p_q$ satisfies
+$0\le p_q/q-\lambda(A)\le1/q$.
+
+\end{theorem}
+\begin{IEEEproof} For each $m$ the input block is $D_m Q$, with $D_m$ diagonal
+and $D_m(u,u)=P_{M\mid S}(m\mid f(u))$. Thus the full input is obtained from
+$I_p\otimes Q$ by a nonnegative diagonal map. Section~\ref{sec:2} gives the first
+implication.
+
+For the reverse implication, $p/q>\lambda(A)\ge1$ implies $p\ge2$.
+Choose $n\ge2$ large enough that
+\[
+ r q^n\le p^{n-1},\qquad r=R(\pi^{\otimes n}).
+\]
+This is possible because $p\,r(q/p)^n\to0$. Use the same phase construction
+as in Theorem~\ref{res:453} with $c_i=p^{n-1-i}q^i$. Take $S$ to be the phase and the
+old common index. For $i\ge1$ let $M$ be uniform on $[p]$ and use
+$c_i p=q c_{i-1}$.
+
+At phase zero, the desired joint law of $(W,Z,\text{new index})$ is
+$\mu\otimes\Un_q\otimes\Un_{c_{n-1}}$. Its support size is at most
+$r q^n\le c_0$. It is a uniform mixture of $c_0$ laws of support at most two,
+by the elementary fact below. Select the law by the old uniform index and
+sample it using $M$ with a conditional distribution on at most two symbols.
+Both terminals obtain the same triple and use the same local sampling
+rule as in Theorem~\ref{res:453}. This proves feasibility. The bound on $p_q$ follows
+by taking $p=\lfloor q\lambda(A)\rfloor+1$. \end{IEEEproof}
+
+\emph{Uniform mixture fact.} Any law with at most $N$ atoms is an equal-weight
+mixture of $N$ laws supported on at most two atoms each. Pad with zeros
+to $N$ entries. At a stage with $k\ge2$ entries and total mass $k/N$,
+a smallest and a largest entry have masses $s\le1/N\le t$. Remove the
+smallest entry and take $1/N-s$ from a distinct largest entry. The removed
+mass, normalized, defines one law. The remaining $k-1$ entries have total
+mass $(k-1)/N$. The last entry supplies the last law.
+
+\emph{Why exact uniformity of the independent input matters.}
+In Theorem~\ref{res:453} let $\pi=\Diag(\theta,1-\theta)$ with irrational $0<\theta<1$.
+Then $E(A)=\log 2$ by ordinary rank, yet no exactly uniform independent $M$
+can work. To see this, label the connected components of the bipartite
+support graph of $Q$ by $C$, omitting isolated vertices. Define $C'$ for
+the returned pair in the same way. Given $m$ and a support edge $(u,v)$,
+the local outputs agree on the symbol and the new component almost surely. Conditional
+independence forces this common value to be deterministic, and sharing an
+endpoint forces the same value on adjacent edges. Thus $(X,C')$ is a
+function of $(M,C)$.
+
+Uniform $M$ makes the transition from $C$ to $C'$ rational. Its stationary
+law has full support, so all classes are closed. Within each class the
+conditional stationary law is rational by uniqueness and linear algebra.
+Therefore the probability that $X$ takes its first value given membership
+of $C'$ in that class is rational. Independence of $X$ and $C'$ makes
+this probability $\theta$, a contradiction.
+
+
+
+\section{Consequences for the auxiliary random variables}\label{sec:8}
+Normalize $A$ to a probability matrix $\pi$. Consider finite auxiliaries
+$(U,V)\sim Q$ and a shared input $M$ of support size $p$, independent of
+$(U,V)$. Two local stochastic maps produce $(X,U',Z_1)$ from $(U,M)$ and
+$(Y,V',Z_2)$ from $(V,M)$. The required output law is
+\[
+ Z_1=Z_2=Z,\qquad P_{XYU'V'Z}=\pi\otimes Q\otimes\Un_q ,
+\]
+where $\Un_q$ is uniform on $[q]$. The cost is
+$H_0(M)-H_0(Z)=\log(p/q)$. In the conditional version, the law of $M$
+can depend on a common function of $U,V$. Such a function is constant
+on each connected component of the bipartite support graph of $Q$.
+
+\begin{theorem}\label{res:593} If $\la(A)$ is irrational, every sequence of these
+exact protocols with $p/q\to\la(A)$ satisfies
+\[
+ p,q\to\infty,\qquad R(Q)\to\infty,\qquad
+ \min\{|\mathcal U|,|\mathcal V|\}\to\infty .
+\]
+In fact the number of nontrivial connected components of the support of
+$Q$ must tend to infinity as well.
+
+\end{theorem}
+\begin{IEEEproof} The first assertion on $p,q$ follows from irrationality.
+The input blocks are $D_m Q$, with $D_m$ diagonal and nonnegative, and the
+output is $I_q\otimes\pi\otimes Q$ up to scaling and permutations. Absorption
+of the diagonal weights into the local maps gives
+$\la(A)\le c(A,Q)\le p/q$. Equation~\eqref{eq:main} now forces $R(Q)\to\infty$.
+
+For the stronger assertion, suppose along a subsequence that $Q$ has a fixed
+number $k$ of nontrivial components, and write $Q=\bigoplus_{j=1}^k B_j$.
+For fixed $m$ of positive conditional probability on component $j$, each
+support edge forces both terminals to output the same deterministic $Z$,
+by conditional independence. This choice agrees along adjacent edges and
+therefore throughout that component. Each of the $p$ copies of $B_j$ can
+contribute to at most one $Z$-block.
+
+For each $z$ record a vector $u_z\in\NN_0^k$ counting the copies of each
+component assigned to it. Their mean is at most $(p/q)\mathbf1$ coordinatewise.
+By Carath\'eodory's theorem the same mean uses at most $k+1$ such vectors,
+padded by repetition. For the resulting list $v_1,\ldots,v_{k+1}$ put
+\[
+ b(v_1,\ldots,v_{k+1})=
+ \min_{\theta\in\Delta_{k+1}}\max_{j\le k}
+       \sum_{\ell=1}^{k+1}\theta_\ell (v_\ell)_j ,
+\]
+where $\Delta_{k+1}$ is the simplex of probability vectors of length $k+1$.
+Then $\la(A)\le b\le p/q$. Indeed a rational optimum exists by linear
+programming. Clearing denominators and allocating independent component
+copies realizes a matrix comparison at ratio $b$, using the decompositions
+of $\pi\otimes Q$ already supplied by the selected output blocks.
+Different components are disjoint, so the maps can be joined blockwise.
+
+Each list is an integer vector in fixed dimension $k(k+1)$. Successively
+taking infinite nondecreasing subsequences coordinate by coordinate yields
+one on which $b$ is nondecreasing. This contradicts convergence to the
+irrational $\la(A)$ from above, since each $b$ is rational. \end{IEEEproof}
+
+\emph{Interpretation.} The component label is shared by the two terminals
+without communication. Any common function of their auxiliary symbols
+is constant on a component, so this label is the largest deterministic
+common part. Its support size must grow, even if the private information
+within each component has no size constraint. The argument concerns the
+support size and does not imply divergence of its Shannon entropy.
+
+
+\section{Quantitative limits and uniform approximation}\label{sec:9}
+\emph{A lower bound at fixed catalyst rank.} For the example with
+$\la(A_*)=\sqrt{13}$, Section~\ref{sec:5} gives, for every $h\ge1$,
+\[
+ \la_h(A_*)-\sqrt{13}\ge \frac{1}{(4+\sqrt{13})D_h^2}.
+\]
+Indeed for any reduced fraction $u/v>\sqrt{13}$ with $u/v\le4$ and
+$v\le D_h$, the numerator $u^2-13v^2$ is a positive integer. The bound
+is small but strictly positive. For each fixed $h$ the finite set
+$F_{4,h}$ also misses a neighborhood of $\sqrt{13}$. Continuity along
+\eqref{eq:family} gives a nonempty open interval of parameters with a
+strict gap, including rational choices. This does not assert irrationality
+of $\la(A_t)$ at any specified rational $t$.
+
+\begin{theorem}\label{res:659} For fixed $a,b$ and $0<\kappa\le1$,
+\begin{equation}
+ \lim_{n\to\infty}
+ \sup_{P\in[\kappa,1]^{a\times b}}
+ \left\{\frac1n\log R(P^{\otimes n})-\log\la(P)\right\}=0 .
+ \label{eq:uniform}
+\end{equation}
+In particular, an additive error $\eps>0$ in the exponent allows a common
+finite bound on all auxiliary alphabet sizes depending only on
+$a,b,\kappa,\eps$.
+
+\end{theorem}
+\begin{IEEEproof} Suppose there are $T_i$ in the box and $n_i\to\infty$ for
+which the displayed gap is at least $\eps>0$. Pass to a subsequence with
+$T_i\to P$, $\rk T_i=r$ and $\la(T_i)\to l$. We have $l\ge r\ge\rk P$
+by closedness of the ordinary rank sublevel sets. For each fixed small
+$\eta>0$, apply \eqref{eq:local} with the roles reversed to get
+$\la(P)\le e^{f(\eta)}l$. Letting $\eta\downarrow0$ gives $\la(P)\le l$.
+Using the fixed center $P$ in \eqref{eq:finite} at $n=n_i$ gives
+\[
+ \limsup_i R(T_i^{\otimes n_i})^{1/n_i}
+ \le \max\{r,e^{f(\eta)}\la(P)\}\le e^{f(\eta)}l .
+\]
+Taking $\eta\downarrow0$ contradicts the assumed gap.
+
+To see the alphabet claim directly, choose $n\ge2$ in \eqref{eq:uniform}
+with gap at most $\eps/2$. Take $\pi$ proportional to $P$, put
+$w=R(P^{\otimes n})$ and choose $a_0/b_0>w^{1/n}$ so that
+$\log(a_0/b_0)<\log\la(P)+3\eps/4$. Only finitely many $w\le d^n$
+occur, so the ratios may be chosen using $w,n,\eps$ alone. Repeating the
+block $j$ times gives an exact mixture of $w^j$ product laws at length
+$N=nj$. The phase construction of Theorem~\ref{res:453} uses
+\[
+\begin{gathered} q=b_0a_0^{N-1},\qquad
+ p\le a_0^N+w^j b_0^N,\\
+ |\mathcal U|\le\sum_{i=0}^{N-1}a_0^{N-1-i}b_0^i a^i\end{gathered}
+\]
+and the analogous bound with $b$ for $\mathcal V$. The overhead
+$\log(1+[w(b_0/a_0)^n]^j)$ is below $\eps/4$ for a common sufficiently
+large $j$. This proves the claim. \end{IEEEproof}
+
+
+\section{Discussion}\label{sec:10}
+The two questions in the introduction have different answers for the
+catalytic model. One target pair suffices, yet the auxiliary support can
+encode an arbitrarily long block construction. For a fixed irrational
+optimum even the number of values of the deterministic common part of
+the auxiliary pair diverges. A different objective with a continuous range
+could avoid the finite-range argument.
+
+Can one evaluate $\lambda(A_t)$ explicitly on the transition region of the
+family in \eqref{eq:family}? Can a rational matrix have irrational asymptotic
+nonnegative rank? Finally, can one give an effective block length in
+Theorem~\ref{res:659}? Such a bound would turn the uniform approximation theorem into
+a certified finite search for positive rational matrices.
+
+\section*{Acknowledgment}
+ChatGPT was used to develop mathematical arguments and prepare the manuscript.
+
+
+\begin{thebibliography}{99}
+\bibitem{wyner} A. D. Wyner, ``The common information of two dependent
+random variables,'' \emph{IEEE Trans. Inf. Theory}, vol. 21, no.
+2, pp. 163--179, Mar. 1975. 
+
+\bibitem{kle} G. R. Kumar, C.-T. Li, and A. El Gamal, ``Exact
+common information,'' in \emph{Proc. IEEE Int. Symp. Inf. Theory
+(ISIT)}, Honolulu, HI, USA, 2014, pp. 161--165. 
+
+\bibitem{yt} L. Yu and V. Y. F. Tan, ``On exact and
+$\infty$-Rényi common informations,'' \emph{IEEE Trans. Inf. Theory},
+vol. 66, no. 6, pp. 3366--3406, Jun. 2020. 
+
+\bibitem{ecs} L. Yu and V. Y. F. Tan, ``Exact channel synthesis,''
+\emph{IEEE Trans. Inf. Theory}, vol. 66, no. 5, pp. 2799--2818,
+May 2020. 
+
+
+\bibitem{yu} L. Yu, “Exact common information and exact channel synthesis:
+Gaussian extremality and single-letter characterizations,” manuscript, 2026.
+\bibitem{cubitt} T. S. Cubitt, D. Leung, W. Matthews, and A. Winter,
+“Zero-error channel capacity and simulation assisted by non-local
+correlations,” \href{https://arxiv.org/abs/1003.3195}{arXiv:1003.3195}, 2010.
+\bibitem{yan} M. Yannakakis, “Expressing combinatorial optimization
+problems by linear programs,” \emph{J. Comput. Syst. Sci.}, vol. 43,
+pp. 441--466, 1991.
+\bibitem{braun} G. Braun, R. Jain, T. Lee, and S. Pokutta,
+“Information-theoretic approximations of the nonnegative rank,”
+\href{https://eccc.weizmann.ac.il/report/2013/158/}{ECCC TR13-158}, rev. 3, 2016.
+\bibitem{vandaele} A. Vandaele, N. Gillis, F. Glineur, and D. Tuyttens,
+“Heuristics for exact nonnegative matrix factorization,”
+\emph{J. Global Optim.}, vol. 65, pp. 369--400, 2016.
+\bibitem{chee} Y. M. Chee, Q.-T. Le, and D. H. Ta,
+“On the asymptotic nonnegative rank of matrices and its applications
+in information theory,” \href{https://arxiv.org/abs/2308.07187}{arXiv:2308.07187}, 2023.
+\bibitem{fritz} T. Fritz, “A generalization of Strassen's Positivstellensatz,”
+\href{https://arxiv.org/abs/1810.08667}{arXiv:1810.08667}.
+\end{thebibliography}
+\end{document}
