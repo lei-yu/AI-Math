@@ -1,0 +1,979 @@
+\documentclass[11pt,onecolumn,journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks,pdfauthor={Lei Yu},pdftitle={Extremal Strong Data Processing Inequalities and Phi-Ribbons}]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\op}{T^{*}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RB}{\mathcal R}
+\newcommand{\HC}{\mathrm{HC}}
+\newcommand{\MC}{\mathrm{MC}}
+\newcommand{\X}{\mathbf X}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\title{Extremal Strong Data Processing Inequalities and $\Phi$-Ribbons}
+\author{Lei Yu\thanks{Lei Yu is with the School of Statistics and Data Science, LPMC, KLMDASR, and LEBPS, Nankai University, Tianjin 300071, China (e-mail: leiyu@nankai.edu.cn).}}
+\maketitle
+\begin{abstract}
+For a fixed joint law, which convex generator yields the largest strong data processing constant?
+We prove that relative entropy attains the maximum over all generators with positive second derivative and concave reciprocal second derivative. The result holds on arbitrary measurable alphabets and answers a question of Yu and Anantharam. We establish a stronger inequality for functions taking values in an interval, with no constraint on their mean. The proof optimizes jointly over the input function and the reciprocal curvature of the generator. Applying the inequality to a channel that reveals one randomly selected coordinate shows that the hypercontractivity ribbon is the smallest $\Phi$-ribbon, complementing the maximality of the maximal correlation ribbon. We characterize the generators that always give either extreme and prove strict interpolation for power entropies on biased binary pairs. Finally, we construct a non-interactive simulation problem in which both extreme ribbons satisfy the necessary inclusions but intermediate power ribbons rule out simulation.
+\end{abstract}
+\begin{IEEEkeywords}
+Strong data processing inequality, relative entropy, maximal correlation, hypercontractivity, $\Phi$-entropy, non-interactive simulation.
+\end{IEEEkeywords}
+
+\section{Introduction}
+A channel transforms two input distributions into two output distributions. The data processing inequality states that the outputs are no more distinguishable than the inputs when distinguishability is measured by a convex divergence. A strong data processing inequality (SDPI) asks for the smallest multiplicative factor in this comparison. In many applications one input distribution is prescribed by the source. The remaining optimization then depends on the source law as well as the channel.
+
+Consider a reference source $X$ and its noisy observation $Y$. A change of input law with likelihood ratio $f(X)$ induces the output likelihood ratio $\E[f(X)\mid Y]$. Squared distance of the likelihood ratio from one leads to the squared maximal correlation, which describes the contraction of infinitesimal perturbations. Relative entropy allows perturbations far from the reference law. Its contraction constant is also a limiting slope of the hypercontractivity boundary \cite{AGKN}. The two constants can differ even on finite alphabets. This raises the question of how much information about the source can be recovered by varying the divergence.
+
+\subsection{Background and motivation}
+Raginsky \cite{Rag} developed a theory of $\Phi$-SDPIs for discrete channels, including product inequalities and a lower bound by squared maximal correlation. A useful class of generators is specified by concavity of $1/\Phi''$. This condition gives convexity of the entropy functional in its argument and leads to tensorization of entropy inequalities. It includes both the quadratic and logarithmic examples. The lower bound is local and follows from a second-order expansion. An upper bound by the relative entropy constant must also control perturbations that place nearly all of the mass on a rare event.
+
+Yu and Anantharam \cite{YA} proved this upper bound for binary $X$ and arbitrary $Y$. They also obtained equality of the channel contraction coefficients after optimization over the input law and asked whether the fixed-law upper bound holds on arbitrary alphabets. The distinction matters because optimizing the reference law can remove a strict gap that is present at a given source. We answer their question affirmatively. We also give a binary counterexample to the stronger pointwise assertion suggested as a possible route in \cite{YA}. Even for a fixed likelihood ratio, an affine change of its argument can give a larger contraction ratio than both of the usual generators.
+
+A related question arises in non-interactive simulation. Several terminals receive independent copies of a joint source and each terminal produces an output using only its own observations and independent local randomness. A useful necessary condition for simulation should persist under taking independent copies and under local processing. Kamath and Anantharam \cite{KA} studied maximal correlation and hypercontractivity in this setting. Beigi and Gohari \cite{BG} introduced a family of $\Phi$-ribbons with both properties and proved that the maximal correlation ribbon contains every member of this family. Two questions remain for the comparison developed here. Which member is smallest? Can an intermediate member rule out a simulation when both extreme members permit it at the level of their necessary conditions?
+
+\subsection{Contributions and organization}
+Section~\ref{sec:sdpi} states the fixed-law theorem and its interval extension. The latter allows us to vary the input function and the generator independently. Section~\ref{sec:proof} develops the variational proof and passes from strictly positive finite laws to general alphabets. Section~\ref{remarks} gives consequences and explains the role of normalization.
+Section~\ref{sec:ribbons} reduces each direction of a multivariate ribbon to a single SDPI. Section~\ref{powers} orders the power ribbons and gives a binary example with strict separation on every positive ray. Section~\ref{endpoints} characterizes both extreme classes of generators. Section~\ref{simulation} constructs a pair of sources for which intermediate ribbons give a further obstruction to simulation.
+
+\section{Strong Data Processing at a Fixed Input Law}\label{sec:sdpi}
+For a fixed joint law of $(X,Y)$, write $Tf=\E[f(X)\mid Y]$ and
+$\op h=\E[h(Y)\mid X]$. For an integrable random variable $U$ put
+\[
+ H_\Phi(U)=\E\Phi(U)-\Phi(\E U),\qquad
+ \Ent(U)=H_{t\mapsto t\log t}(U)\quad (U\geq 0).
+\]
+All logarithms are natural and $0\log 0=0$. Define
+\[
+ \eta_\Phi(X,Y)=
+ \sup_{\substack{f\geq0,\ \E f=1\\0<H_\Phi(f)<\infty}}
+ \frac{H_\Phi(Tf)}{H_\Phi(f)},\qquad
+ \eta=\eta_{\KL}(X,Y)=
+ \sup_{\substack{f\geq0,\ \E f=1\\0<\Ent(f)<\infty}}
+ \frac{\Ent(Tf)}{\Ent(f)} .
+\]
+An empty supremum here is zero. The law of $X$ stays fixed throughout.
+In divergence notation the convention is
+\[
+ D_\Phi(Q\|P)=\int\Phi\!\left(\frac{dQ}{dP}\right)dP-\Phi(1)
+ \qquad(Q\ll P).
+\]
+Thus $f=dQ_X/dP_X$ and $Tf=dQ_Y/dP_Y$ give the input and output
+divergences as $H_\Phi(f)$ and $H_\Phi(Tf)$, respectively.
+
+
+Write $\rho_{\rm m}(X,Y)$ for the supremum of $\E[h(X)k(Y)]$ over centered, unit-variance real functions. Optimizing in $k$ by Cauchy--Schwarz gives
+\[
+ \rho_{\rm m}^2(X,Y)=\sup_{0<\Var(h)<\infty}\frac{\Var(Th)}{\Var(h)}.
+\]
+Whenever $Th$ is nonconstant, equality for the centered unit vector $h$ is attained by normalizing $Th$. We use zero if either variable is constant.
+\begin{theorem}\label{main}
+Let $\C$ consist of the continuous functions $\Phi$ on $[0,\infty)$
+that are $C^2$ on $(0,\infty)$ with $\Phi''>0$ and $1/\Phi''$ concave.
+For any pair of random variables, including those on arbitrary measurable
+alphabets,
+\begin{equation}\label{answer}
+\displaystyle\sup_{\Phi\in\C}\eta_\Phi(X,Y)=\eta_{\KL}(X,Y).
+\end{equation}
+More generally, on any compact interval $I$, let $\Phi$ be continuous
+on $I$, twice continuously differentiable in its interior, and suppose
+$g=1/\Phi''$ is positive and concave there. For every $I$-valued $f(X)$,
+\begin{equation}\label{interval}
+ H_\Phi(Tf)\leq\eta\,H_\Phi(f).
+\end{equation}
+\end{theorem}
+
+\noindent
+The normalization $\Phi(1)=0$ is immaterial. The interval formulation
+allows $g$ to decrease. This freedom permits variations of both signs
+by any affine function, which will give four boundary conditions in the
+proof. It also allows $f$ to vary without fixing its mean.
+
+\medskip
+\noindent\textbf{Proof strategy.}
+We optimize jointly over $f$ and the reciprocal curvature $g$. Variations
+of $f$ give a conditional expectation identity for the centered derivative
+$\psi=\Phi'-\Phi'(\E f)$. Variations of $g$ give a nonnegative function
+$L$ which vanishes wherever the slope of $g$ changes. Two integrations
+by parts then compare exponential moments of $\psi(f)$ and $\psi(Tf)$.
+The KL inequality supplies the other direction at a suitable parameter.
+Together they force $g$ to be affine on the range interval of an optimizer.
+Section~\ref{remarks} explains why optimizing over $f$ matters.
+
+
+
+\section{Proof of the Fixed-Law Theorem}\label{sec:proof}
+\subsection{Existence and regularity of a maximizing pair}
+Assume first that the alphabets are finite and $P_{XY}(x,y)>0$ for all
+$x,y$. The independent case is immediate, so suppose $X,Y$ are dependent.
+Let $s$ be the supremum of $H_\Phi(Tf)/H_\Phi(f)$ over all nonconstant
+$f$ and all interval generators in Theorem~\ref{main}. We have
+$0<\eta\le s\le 1$ by dependence, inclusion of the KL generator, and
+conditional Jensen. We will show $s\le\eta$.
+
+\par\smallskip\noindent\emph{Compactness.}\enspace 
+By restricting the interval to $[\min f,\max f]$ and changing variables
+affinely, we can impose $\min f=0$ and $\max f=1$. Positive scaling and
+affine additions to $\Phi$ let us impose
+\[
+ g(1/2)=1,\qquad \Phi(1/2)=\Phi'(1/2)=0.
+\]
+Every such $g$ extends by one-sided limits to a continuous nonnegative
+concave function on $[0,1]$. Indeed, concavity and positivity give
+\begin{equation}\label{compact}
+ 2\min(t,1-t)\le g(t)\le 2\max(t,1-t),\qquad 0<t<1.
+\end{equation}
+The bounds and concavity imply uniform Lipschitz bounds on compact
+subintervals of $(0,1)$. From a maximizing sequence $(f_j,g_j)$ extract a subsequence
+with $f_j\to f$ on the finite alphabet and $g_j\to g$ locally uniformly
+on $(0,1)$, using Arzel\`a--Ascoli and a diagonal argument. The associated potentials
+converge uniformly even at the endpoints. In fact,
+\[
+ \|\Phi_j-\Phi\|_\infty
+ \le \int_0^1\min(t,1-t)\left|\frac1{g_j(t)}-\frac1{g(t)}\right|dt
+ \longrightarrow0
+\]
+by integrating twice from $1/2$ and using \eqref{compact}. The limit
+$f$ still attains both endpoints, so strict convexity gives $H_\Phi(f)>0$.
+Thus the supremum is attained.
+
+\par\smallskip\noindent\emph{The signed functional.}\enspace 
+Fix a maximizing pair. Write $U=f(X)$, $V=Tf$, $m=\E U$ and
+\[
+ \mathcal D(F)=s\E F(U)-\E F(V)+(1-s)F(m),\qquad
+ W(t)=\mathcal D\big((\,\cdot-t)_+\big).
+\]
+The functional annihilates affine functions. Twice integrating $F''$ gives
+\begin{equation}\label{kernel}
+ \mathcal D(F)=\int_0^1 W(t)F''(t)\,dt,\qquad
+ 0=\mathcal D(\Phi)=\int_0^1\frac{W(t)}{g(t)}\,dt.
+\end{equation}
+For possible endpoint singularities, integrate from $1/2$ and use
+$\mathcal D((t-\,\cdot)_+)=W(t)$ on the left. Bound~\eqref{compact}
+justifies the integrals. For every other admissible reciprocal curvature
+$\widetilde g$, the definition of $s$ gives $\int W/\widetilde g\geq0$.
+
+\par\smallskip\noindent\emph{Endpoint behavior.}\enspace 
+Full support implies $0<V<1$ and $0<m<1$. Since $V$ has finite range,
+$W(t)=s\Pr(U=0)t$ near zero and $W(t)=s\Pr(U=1)(1-t)$ near one.
+In particular, $W$ is strictly positive just inside both endpoints.
+
+\noindent
+Choose $r>0$ so small that $W>0$ on $(0,r]$. Replace $g$ on $[0,r]$
+by a supporting line at $r$, keeping $g$ unchanged to its right.
+The new function dominates $g$ and is concave, because the supporting
+slope is at least the right derivative. Any strict increase on this
+interval would give $\int W/\widetilde g<0$. Thus $g$ is affine near zero.
+The reflected argument applies near one.
+
+If $g(0)=0$, then $g(t)=bt$ near zero for some $b>0$, and
+$\Phi(\epsilon)-\Phi(0)=b^{-1}\epsilon\log\epsilon+O(\epsilon)$.
+Moving all zero values of $U$ to $\epsilon$ changes
+$sH_\Phi(U)-H_\Phi(V)$ by
+\[
+ \frac{s\Pr(U=0)}{b}\epsilon\log\epsilon+O(\epsilon)<0
+\]
+for small $\epsilon>0$, since $V$ and $m$ stay in a compact interior
+interval. This contradicts maximality. Reflecting the interval also
+rules out $g(1)=0$. Consequently $g$ has a positive concave extension
+to a slightly larger interval by continuing its two end segments.
+
+\subsection{Two variational identities}
+\par\smallskip\noindent\emph{Varying the input function.}\enspace 
+With the preceding extension, $f+\epsilon h$ is admissible for either
+sign of small $\epsilon$ and every real function $h$ on the input alphabet.
+Differentiating the deficit at its minimum zero gives
+\[
+ 0=s\E[\psi(U)h(X)]-\E[\psi(V)Th],\qquad
+ \psi(t)=\Phi'(t)-\Phi'(m).
+\]
+Since $h$ is arbitrary, we obtain
+\begin{equation}\label{EL}
+ \op\psi(V)=s\psi(U).
+\end{equation}
+
+\par\smallskip\noindent\emph{Varying the reciprocal curvature.}\enspace 
+For every direction $k$ such that $g+\epsilon k$ is admissible for
+small $\epsilon>0$, differentiation of \eqref{kernel} gives
+\[
+ \int_0^1 \frac{W(t)}{g(t)^2}k(t)\,dt\leq0.
+\]
+Here and below the normalization at $1/2$ is dispensable, since scaling
+does not change the ratio. Both signs of $1$ and $t$ are admissible.
+The direction $k(t)=-(t-z)_+$ is also admissible. It follows that
+\begin{align}
+ L(z)&:=\int_z^1(t-z)\frac{W(t)}{g(t)^2}\,dt\geq0,\label{L}\\
+ L''(z)&=\frac{W(z)}{g(z)^2},\qquad
+ L(0)=L'(0)=L(1)=L'(1)=0.\label{zero}
+\end{align}
+In particular, $L\in C^2[0,1]$. The affine variations give the two
+conditions at zero. Also, $L>0$ just inside both endpoints, by the signs
+of $W$ and the boundary conditions. For example, near zero we may also write
+\[
+ L(z)=\int_0^z (z-t)\frac{W(t)}{g(t)^2}\,dt,
+\]
+which is strictly positive for small $z>0$.
+
+\par\smallskip\noindent\emph{Where the slope can change.}\enspace 
+Let $\nu=-g''$ in the distributional sense. This is a finite positive
+measure on $(0,1)$ since $g$ is concave and affine near the endpoints.
+Integration of its monotone right derivative gives
+\[
+ g(t)=g(0)+g'_+(0)t-\int_{(0,1)}(t-z)_+\,\nu(dz).
+\]
+Using the two affine moment conditions and \eqref{kernel} yields
+\[
+ 0=\int_0^1\frac{W(t)}{g(t)^2}g(t)\,dt
+   =-\int_{(0,1)}L(z)\,\nu(dz).
+\]
+Thus $g$ is affine on each component $J$ of $\{L>0\}$. There are only
+finitely many such components. Indeed, $W$ is continuous and piecewise
+affine with finitely many pieces, so $L''$ has constant weak sign on each
+member of a finite partition. On each such interval $L$ is convex or
+concave, and its positive set has at most two components. On the
+remaining intervals $L=0$ and $L''=0$ in their interiors.
+At each endpoint of each $J$ we have $L=L'=0$, by \eqref{zero} or
+because an interior zero of $L$ is a minimum.
+
+\subsection{The exponential moment comparison}
+For $\lambda\in\R$ put $F_\lambda(t)=e^{\lambda\psi(t)}$ and
+$M_Z(\lambda)=\E e^{\lambda\psi(Z)}$ for $Z=U,V$.
+On a component $J$ of $\{L>0\}$ with affine slope $b_J=g'|_J$,
+the identity $\psi'=1/g$ gives
+\[
+ g^2 F_\lambda''=\lambda(\lambda-b_J)F_\lambda .
+\]
+The derivative $F_\lambda'$ is absolutely continuous on $[0,1]$, since
+$g$ is Lipschitz and bounded away from zero. Hence \eqref{kernel} applies.
+On each $J$ integrate twice by parts, using $L=L'=0$ at both ends.
+As $W=0$ almost everywhere on $\{L=0\}$, this gives the identity
+\begin{align}
+ 1-s+sM_U(\lambda)-M_V(\lambda)
+ &=\mathcal D(F_\lambda)
+   =\sum_J\lambda(\lambda-b_J)\int_J L'' F_\lambda\,dt \notag\\
+ &=\sum_J\lambda^2(\lambda-b_J)^2
+   \int_J \frac{L(t)F_\lambda(t)}{g(t)^2}\,dt\ \geq 0. \label{squares}
+\end{align}
+Each integral in the final sum is strictly positive. All differentiations of
+$g$ in this calculation take place on affine pieces.
+
+\par\smallskip\noindent\emph{The KL inequality in the opposite direction.}\enspace 
+Since $s\geq\eta$, for every real function $h$ of $Y$ we have
+\begin{equation}\label{dual}
+ s\log \E\exp\big(\op h/s\big)\leq\log\E e^h.
+\end{equation}
+Indeed, the variational formula for log moment generating functions gives
+\begin{align*}
+ s\log\E e^{\op h/s}
+ &=\sup_{r\geq0,\,\E r=1}
+ \big\{\E[(Tr)h]-s\Ent(r)\big\}\\
+ &\leq\sup_{r\geq0,\,\E r=1}
+ \big\{\E[(Tr)h]-\Ent(Tr)\big\}\leq\log\E e^h .
+\end{align*}
+The formula follows from nonnegativity of relative entropy with
+respect to the normalized exponential tilt.
+
+\noindent
+Taking $h=\lambda\psi(V)$ in \eqref{dual} and using \eqref{EL} and
+\eqref{squares} gives
+\begin{equation}\label{sandwich}
+M_U(\lambda)^s\leq M_V(\lambda)\leq 1-s+sM_U(\lambda)
+ \qquad(\lambda\in\R).
+\end{equation}
+
+\par\smallskip\noindent\emph{A common slope.}\enspace 
+The random variable $\psi(U)$ takes values of both signs, since
+$\psi$ is strictly increasing, $\psi(m)=0$, and $U$ is nonconstant.
+There are two possibilities.
+
+\smallskip
+\noindent
+\emph{If $\E\psi(U)\ne0$,} then $M_U(0)=1$, $M_U'(0)\ne0$ and $M_U$
+diverges at both infinities. Thus there is $\lambda_0\ne0$ with
+$M_U(\lambda_0)=1$. Both bounds in \eqref{sandwich} are then $1$.
+By \eqref{squares}, $b_J=\lambda_0$ for every $J$.
+
+\smallskip
+\noindent
+\emph{If $\E\psi(U)=0$,} then $M_U(\lambda)=1+O(\lambda^2)$, so
+\[
+ 0\le\mathcal D(F_\lambda)
+ \le 1-s+sM_U(\lambda)-M_U(\lambda)^s=O(\lambda^4).
+\]
+Dividing \eqref{squares} by $\lambda^2$ and letting $\lambda\to0$
+yields $\sum_J b_J^2\int_J L/g^2=0$. Hence $b_J=0$ for every $J$.
+
+\smallskip
+In either case $g$ has the same slope near both endpoints, since
+$L$ is positive there. Concavity now forces $g$ to be affine on all
+of $[0,1]$. This proves the following additional statement.
+
+\begin{corollary}\label{rigidity}
+For a dependent finite pair with strictly positive joint law, every
+maximizing pair in the interval problem has $1/\Phi''$ affine on
+$[\min f,\max f]$.
+\end{corollary}
+
+\par\smallskip\noindent\emph{Reduction to KL.}\enspace 
+If $g(t)=a+bt$ with $b\ne0$, then up to an affine term
+$\Phi(t)=g(t)\log g(t)/b^2$. With the positive density $r=g(U)/g(m)$,
+affinity gives $Tr=g(V)/g(m)$, and hence
+\[
+ s=\frac{H_\Phi(V)}{H_\Phi(U)}
+   =\frac{\Ent(Tr)}{\Ent(r)}\le\eta .
+\]
+If $b=0$, then $s=\Var(V)/\Var(U)$. For
+$r_\epsilon=1+\epsilon(U-m)$, expansion at one gives
+$\Ent(r_\epsilon)=\epsilon^2\Var(U)/2+O(\epsilon^3)$ and likewise
+for $Tr_\epsilon$ with $V$. Again $s\le\eta$. This proves
+\eqref{interval} under the full support assumption.
+
+\par\smallskip\noindent\emph{Joint laws with zeros.}\enspace 
+Delete null marginal symbols. For $0<\delta<1$ replace $P_{XY}$ by
+$(1-\delta)P_{XY}+\delta P_XP_Y$. The marginals stay fixed and
+$T_\delta f=(1-\delta)Tf+\delta\E f$. By convexity
+$\Ent(T_\delta r)\le(1-\delta)\Ent(Tr)$ for every density $r$.
+The KL constant of the new law is at most $\eta$. Apply the full
+support result and let $\delta\downarrow0$ to finish the finite case.
+
+\subsection{Arbitrary alphabets and endpoint conventions}
+For finite-valued measurable functions $A=A(X)$ and $B=B(Y)$ we have
+$\eta_{\KL}(A,B)\le\eta$. Indeed, any density $r(A)$ is a density on
+the original input and conditional Jensen gives
+\[
+ \Ent\big(\E[r(A)\mid B]\big)
+ \le \Ent\big(\E[r(A)\mid Y]\big)\le\eta\Ent(r(A)).
+\]
+First suppose $U=f(X)$ is finite-valued. Take $A=U$ and let $B_n$
+be a finite quantization of $V=\E[U\mid Y]$ into intervals of length
+at most $1/n$. Then $\E[U\mid B_n]=\E[V\mid B_n]$ differs from $V$
+by at most $1/n$ almost surely. Apply the finite result and pass to the
+limit by continuity on the compact interval. Uniform approximation by
+simple functions now proves \eqref{interval} for every $I$-valued $U$.
+
+For $\Phi\in\C$ and a nonnegative density $f$ of finite $\Phi$-entropy,
+subtract the tangent of $\Phi$ at one. The resulting generator is
+nonnegative and nondecreasing on $[1,\infty)$. For $N\ge1$ let
+$f_N=f\wedge N$. Then $\Phi(f_N)\uparrow\Phi(f)$ and $Tf_N\uparrow Tf$.
+By monotone convergence on the input, Fatou's lemma on the output, and
+$\E f_N\to1$,
+\[
+ H_\Phi(Tf)\le\liminf_N H_\Phi(Tf_N)
+ \le\eta\lim_N H_\Phi(f_N)=\eta H_\Phi(f).
+\]
+This proves the upper bound in \eqref{answer}. The KL generator itself
+gives equality.
+
+If $C^2$ regularity is required also at zero, the supremum is unchanged.
+Use $\Phi_\epsilon(t)=(t+\epsilon)\log(t+\epsilon)$, up to affine
+normalization. For any density $r$ of finite relative entropy,
+$H_{\Phi_\epsilon}(r)\to\Ent(r)$ as $\epsilon\downarrow0$.
+Indeed, the generators normalized to have value and derivative zero at
+one increase pointwise to $t\log t-t+1$ because their second derivatives
+$1/(t+\epsilon)$ increase. The same holds for $Tr$, and the ratios
+converge whenever $\Ent(r)>0$. This finishes the proof of
+Theorem~\ref{main}. \hfill\IEEEQED
+
+\section{Consequences and Normalization}\label{remarks}
+\par\smallskip\noindent\emph{Sharp lower endpoint.}\enspace 
+The second-order expansion at one, now for arbitrary $\Phi\in\C$, yields
+\[
+ \rho_{\rm m}^2(X,Y)\le\eta_\Phi(X,Y)\le\eta_{\KL}(X,Y).
+\]
+For the first inequality use $1+\epsilon h$ for any bounded centered
+$h(X)$ and let $\epsilon\to0$. The limit of the ratio is
+$\Var(Th)/\Var(h)$ for each such nonconstant $h$. Bounded centered
+functions are dense in the centered $L^2$ space, and conditional
+expectation is an $L^2$ contraction. The generator $t^2$ attains the
+lower endpoint. The argument uses no tensorization assumption on the
+normalized optimization.
+
+\par\smallskip\noindent\emph{Strictness for a fixed generator.}\enspace 
+Suppose the alphabets are finite, the joint law has full support, and
+$\eta>\rho_{\rm m}^2(X,Y)$. If $1/\Phi''$ is strictly concave on
+$(0,\infty)$, then $\eta_\Phi(X,Y)<\eta$. Indeed, along nonconstant
+densities $f\to1$ the limsup of the ratio is at most $\rho_{\rm m}^2$
+by the uniform second-order expansion of $\Phi$ about one.
+Consequently, if $\eta_\Phi=\eta$, compactness of the finite-dimensional
+density simplex gives a nonconstant maximizer. It would also maximize
+the interval problem, contradicting Corollary~\ref{rigidity}.
+
+
+
+\subsection{Optimization over the reference law}
+For a stochastic kernel $W$, put $\eta_\Phi(W)=\sup_P\eta_\Phi(P,W)$, where $(P,W)$ denotes the joint law $P(dx)W(dy\mid x)$. We recover the channel equality of \cite{YA} directly.
+\begin{corollary}
+For every $\Phi\in\C$,
+$\eta_{\chi^2}(W)=\eta_\Phi(W)=\eta_{\KL}(W)$, where $\chi^2$ denotes the quadratic generator.
+\end{corollary}
+\begin{IEEEproof}
+It suffices to show $\eta_{\KL}(W)\le\eta_{\chi^2}(W)$. Let $Q\ll P$ and $P_t=(1-t)P+tQ$. For $0<t<1$ the density of $Q$ relative to $P_t$ is bounded. Writing $z=dQ/dP$ and integrating the second derivative of $x\log x$ along the segment from $1$ to $z$ gives
+\[
+ D(Q\|P)=\int_0^1(1-t)\int\frac{(z-1)^2}{1+t(z-1)}\,dP\,dt
+ =\int_0^1\frac{\chi^2(Q\|P_t)}{1-t}\,dt .
+\]
+The integrands are nonnegative, so Tonelli's theorem applies also at zeros of $z$. The corresponding output mixture is $P_tW$. Apply the channel $\chi^2$ bound at each $P_t$ and integrate to get the asserted KL bound for every pair with finite positive input divergence.
+\end{IEEEproof}
+\par\smallskip\noindent\emph{Optimizing over $f$ is essential.}\enspace 
+The assertion that for a fixed $f$ the largest ratio is always achieved
+by KL or by variance can fail even for a binary pair. Let
+\[
+ \Pr(X=1)=\tfrac15,\qquad
+ \Pr(Y=1\mid X=0)=\tfrac1{10},\qquad
+ \Pr(Y=1\mid X=1)=\tfrac35.
+\]
+Then $\Pr(Y=1)=1/5$. Take $f=dQ_X/dP_X$ with $Q_X(1)=9/10$, so
+$f(0)=1/8$ and $f(1)=9/2$. Write
+\[
+ d(u\|v)=u\log\frac uv+(1-u)\log\frac{1-u}{1-v},
+ \qquad R_\Phi=\frac{H_\Phi(Tf)}{H_\Phi(f)} .
+\]
+For $A(t)=(1+t)/2$ the generator $\Phi_A(t)=A(t)\log A(t)$ is
+admissible, with $1/\Phi_A''(t)=2(1+t)$. Since $A(f)$ induces the
+input law $(P_X+Q_X)/2$, direct substitution gives
+\begin{align*}
+ R_{t^2}&=\tfrac14,\\
+ R_{t\log t}&=\frac{d(11/20\|1/5)}{d(9/10\|1/5)}
+                 \ \in (0.259,0.260),\\
+ R_{\Phi_A}&=\frac{d(3/8\|1/5)}{d(11/20\|1/5)}
+                 \ \in (0.273,0.274).
+\end{align*}
+The intervals can be checked with rational arithmetic. For each
+logarithm of a positive rational $x$ put $z=(x-1)/(x+1)$. Use
+\[
+ \left|\log x-2\sum_{j=0}^{39}\frac{z^{2j+1}}{2j+1}\right|
+ \le \frac{2|z|^{81}}{81(1-z^2)},
+\]
+which follows from the geometric series. The strict improvement for this
+fixed $f$ is consistent with Theorem~\ref{main} because $R_{\Phi_A}$
+is a KL ratio at the different density $A(f)$.
+
+\par\smallskip\noindent\emph{Direction of hypercontractivity.}\enspace 
+For finite alphabets the convention of Anantharam, Gohari, Kamath and
+Nair \cite[Definitions 3--4 and Theorem 1]{AGKN} gives
+\begin{align*}
+ q^*_{X;Y}(p)&=\inf\{q\ge1:\|\E[h(Y)\mid X]\|_p\le\|h(Y)\|_q
+       \ \text{for all }h\},\\
+ \lim_{p\to\infty}\frac{q^*_{X;Y}(p)-1}{p-1}&=\eta_{\KL}(X,Y).
+\end{align*}
+Using $f(X)\mapsto\E[f(X)\mid Y]$ instead interchanges $X,Y$ in this
+limit. For that operator the slope at $p\downarrow1$ gives
+$\eta_{\KL}(X,Y)$. The proof above uses only the forward entropy
+inequality and its immediate variational consequence \eqref{dual}.
+
+
+
+\subsection{Mutual information interpretation}
+For a finite source the constant denoted by $s^*(X,Y)$ in \cite{YA} also admits the representation \cite{AGKN}
+\[
+ \eta_{\KL}(X,Y)=\sup_{U-X-Y,\ I(U;X)>0}\frac{I(U;Y)}{I(U;X)}.
+\]
+Here $U$ may be restricted to binary random variables. Indeed, the upper bound follows by averaging the divergence inequality for $P_{X\mid U=u}$ relative to $P_X$, using the same channel at each $u$. For the reverse bound choose $Q\ll P_X$ distinct from $P_X$ and let $U$ be Bernoulli with parameter $\epsilon$. Set
+\[
+ P_{X\mid U=1}=Q,\qquad P_{X\mid U=0}=(P_X-\epsilon Q)/(1-\epsilon).
+\]
+The second law is nonnegative for sufficiently small $\epsilon$ since the input support is finite. Generate $Y$ from $X$ through the prescribed channel. The marginal of $X$ is unchanged. The density given $U=0$ is uniformly $1+O(\epsilon)$ on the support, as is its conditional expectation given $Y$ under the reference law. The two divergences associated with $U=0$ are therefore $O(\epsilon^2)$. Writing $Q_Y$ for the output induced by $Q$ gives
+\[
+ \frac{I(U;Y)}{I(U;X)}
+ =\frac{\epsilon D(Q_Y\|P_Y)+O(\epsilon^2)}
+ {\epsilon D(Q\|P_X)+O(\epsilon^2)}.
+\]
+Taking the limit and then optimizing over $Q$ proves the identity. This shows why the largest fixed-law constant also governs how much information about an auxiliary variable can survive passage through the channel.
+
+\section{Extremal Ribbons}\label{sec:ribbons}
+Let $\X=(X_1,\ldots,X_k)$ have a fixed joint law and put $P_i f=\E[f(\X)\mid X_i]$.
+Let $\mathcal F$ denote the class of continuous
+functions on nondegenerate real intervals $I$ that are $C^2$ in the interior
+and satisfy $\Phi''>0$ and concavity of $g=1/\Phi''$ there.
+The interval may depend on $\Phi$. As in Beigi and Gohari
+\cite[Definitions 6 and 9]{BG}, set
+\[
+ \RB_\Phi(\X)=\left\{\lambda\in[0,1]^k:
+  \sum_{i=1}^k\lambda_i H_\Phi(P_i f)\le H_\Phi(f)
+  \quad\text{for all admissible }f\right\}.
+\]
+Tests are integrable $I$-valued functions of the full tuple with finite
+$\Phi$-entropy. Their mean is unrestricted. Set
+$\RB_{\HC}=\RB_{t\log t}$ on $[0,\infty)$ and
+$\RB_{\MC}=\RB_{t^2}$ on $\R$. We justify the hypercontractive
+interpretation in Section~\ref{reduction}.
+
+\begin{theorem}[Extremal ribbons]\label{extreme}
+For every finite number of variables, on arbitrary measurable alphabets,
+\begin{equation}\label{chain}
+  \RB_{\HC}(\X)\ \subseteq\ \RB_\Phi(\X)\
+           \subseteq\ \RB_{\MC}(\X)\qquad(\Phi\in\mathcal F).
+\end{equation}
+In particular,
+\[
+ \bigcap_{\Phi\in\mathcal F}\RB_\Phi=\RB_{\HC},\qquad
+ \bigcup_{\Phi\in\mathcal F}\RB_\Phi=\RB_{\MC}.
+\]
+\end{theorem}
+
+\noindent
+The right inclusion is Theorem 23 of \cite{BG} in the finite setting.
+The left inclusion follows from a single channel that reveals a randomly
+selected coordinate together with its index. The proof uses the interval
+version of Theorem~\ref{main}.
+
+\subsection{One channel for each direction}\label{reduction}
+\begin{IEEEproof}[Proof of Theorem~\ref{extreme}]
+Let $w_i\geq0$, $\sum_i w_i=1$ and define
+\[
+ C_\Phi(w)=\sup_f\frac{\sum_i w_i H_\Phi(P_i f)}{H_\Phi(f)}
+\]
+over nonconstant admissible tests. For $t\ge0$ with $tw\in[0,1]^k$,
+membership of $tw$ in $\RB_\Phi$ means $tC_\Phi(w)\le1$.
+Take $J$ independent of $\X$ with law $w$, and put $B=(J,X_J)$.
+As each $P_i f$ has mean $\E f$, we have the exact identity
+\[
+ H_\Phi(\E[f\mid B])=\sum_i w_i H_\Phi(P_i f).
+\]
+For KL, homogeneity of entropy permits normalization to $\E f=1$.
+Thus $C_{\HC}(w)=\eta_{\KL}(\X,B)$. Using Theorem~\ref{main} for tests taking values in a compact subinterval gives $C_\Phi(w)\le C_{\HC}(w)$.
+For a bounded centered $h$, expand at an interior point $c$ of $I$,
+\[
+ H_\Phi(c+\epsilon h)
+ =\tfrac12\Phi''(c)\epsilon^2\Var(h)+o(\epsilon^2).
+\]
+Applying the same expansion to every $P_i h$ proves
+$C_{\MC}(w)\le C_\Phi(w)$. Using the membership criterion on every ray proves
+\eqref{chain}. Both extrema belong to $\mathcal F$.
+
+For completeness, take any admissible $f$ and choose nested compact subintervals exhausting $I$ and containing a fixed interior point $c$. Clip $f$ to these intervals to obtain $f_n$. After subtracting the tangent at $c$, we have $0\le\Phi(f_n)\uparrow\Phi(f)$. Also $f_n\to f$ in $L^1$, hence $P_i f_n\to P_i f$ in $L^1$. Passing to a common almost surely convergent subsequence and applying Fatou's lemma gives the upper bound for all tests. In the quadratic expansion use bounded $h$ first, then approximate centered $L^2$ functions by centered truncations. Thus both comparisons hold on arbitrary measurable alphabets.
+\end{IEEEproof}
+
+\par\smallskip\noindent\emph{Why the KL ribbon is the HC ribbon.}\enspace 
+Writing $r=dQ/dP$ on the joint space gives the equivalent condition
+\[
+ \sum_i\lambda_i D(Q_i\|P_i^{\rm law})\le D(Q\|P)
+ \quad\text{for all }Q\ll P,
+\]
+where $P_i^{\rm law}$ denotes the $i$th marginal. By the entropy
+variational formula this is equivalent to
+\[
+ \log\E\exp\left(\sum_i\lambda_i h_i(X_i)\right)
+     \le \sum_i\lambda_i\log\E e^{h_i(X_i)}.
+\]
+Indeed, optimize first over joint laws for the forward implication.
+For the converse fix $Q$ of finite divergence and optimize each $h_i$ separately. In detail, the variational lower bound on the left gives
+\[
+ \sum_i\lambda_i\big(\E_{Q_i}h_i-\log\E e^{h_i(X_i)}\big)\le D(Q\|P).
+\]
+Taking the supremum over bounded $h_i$ yields the marginal divergences, by truncating their log likelihood ratios.
+Taking $u_i=e^{\lambda_i h_i}$ gives
+$\E\prod_i u_i(X_i)\le\prod_i\|u_i\|_{1/\lambda_i}$ for nonnegative
+$u_i$, with the usual limiting conventions for zeros and $\lambda_i=0$.
+
+
+\section{Power Ribbons and Strict Interpolation}\label{powers}
+For $1<p\le2$ put $\RB_p=\RB_{t^p}$ on $[0,\infty)$ and let
+$\RB_1=\RB_{\HC}$. Define $C_p$ analogously.
+By \cite[Theorem 15]{BG}, the same ribbons result from the symmetric
+generators $(1+t)^p+(1-t)^p$ on $[-1,1]$ for $1<p\le2$.
+
+\begin{theorem}\label{power}
+For $1\le p<q\le2$,
+\[
+ \RB_{\HC}\subseteq\RB_p\subseteq\RB_q\subseteq\RB_{\MC}.
+\]
+For finite alphabets and any direction $w$, $C_p(w)$ is continuous
+on $[1,2]$. Moreover,
+\begin{equation}\label{strict}
+ C_p(w)>C_2(w)\quad\Longrightarrow\quad C_p(w)>C_q(w).
+\end{equation}
+Thus a direction can stop changing only when it has reached the
+variance value.
+\end{theorem}
+\begin{IEEEproof}
+Write $\phi_1(t)=t\log t-t+1$ and
+$\phi_p(t)=(t^p-pt+p-1)/(p(p-1))$ for $p>1$.
+Then $\phi_p''(t)=t^{p-2}$. If $p<q<2$, the beta integral gives
+\[
+ t^{q-2}=\frac1{\mathrm B(q-p,2-q)}
+  \int_0^\infty u^{q-p-1}(t+u)^{p-2}\,\dd u.
+\]
+Integrate twice, subtracting the tangent at one on both sides.
+The integrands are then nonnegative, so Tonelli and continuity at zero
+give the entropy identity
+\begin{equation}\label{beta}
+ H_{\phi_q}(f)=\frac1{\mathrm B(q-p,2-q)}
+  \int_0^\infty u^{q-p-1} H_{\phi_p}(f+u)\,\dd u .
+\end{equation}
+The same holds for $P_i f$. Thus $C_q(w)\le C_p(w)$.
+For unbounded tests first truncate at height $n$ and use convergence in $L^q$ of both the truncations and their conditional expectations. The endpoint $q=2$ follows by the quadratic expansion. On a finite source any real test can be shifted to be nonnegative without changing variances. On a general source the same conclusion follows by bounded approximation.
+
+In finite dimensions normalize all nonconstant nonnegative tests to be densities. This is possible since scaling by a positive factor $a$ multiplies both entropies by $a^p$ (by $a$ at $p=1$). The density
+simplex is compact after discarding null atoms. The ratios are jointly
+continuous in the density and the exponent away from the constant one.
+Near one the ratios equal the variance ratios up to $o(1)$ uniformly
+in $p\in[1,2]$, by Taylor expansion, since $\phi_p''(1)=1$ and
+$\phi_p'''$ is uniformly bounded near one. This proves continuity of
+the suprema by subsequence compactness and the lower bound $C_p\ge C_2$.
+
+If $C_p=C_q>C_2$, then $q<2$ and a nonconstant optimizer $f$ exists
+for $q$. Equality in \eqref{beta} for the integrated deficits forces
+$f+u$ to optimize the $p$-ratio for every $u>0$, by continuity.
+As $u\to\infty$ its ratio converges to the variance ratio of $f$,
+a contradiction.
+\end{IEEEproof}
+
+\subsection{A binary pair with strict separation}\label{binary}
+Let $B(a,r)$ denote the law of $(X,Y)$ with identical Bernoulli$(a)$
+marginals and Pearson correlation $r$, where $0<a<1/2$ and $0<r<1$.
+Equivalently, copy $X$ with probability $r$ and otherwise resample $Y$
+independently from the common marginal.
+
+\begin{theorem}\label{biased}
+For $B(a,r)$ and any $w=(\alpha,\beta)$ with $\alpha,\beta>0$,
+$\alpha+\beta=1$, every nonquadratic $\Phi\in\mathcal F$ satisfies
+$C_\Phi(w)>C_{\MC}(w)$. In particular, for every $1<p<q<2$,
+\[
+ \RB_{\HC}\subsetneq\RB_p\subsetneq\RB_q\subsetneq\RB_{\MC}.
+\]
+The four radial boundaries are strictly ordered on every positive ray.
+\end{theorem}
+
+\begin{IEEEproof}
+Let $A=(X-a)/\sqrt{a(1-a)}$, $B=(Y-a)/\sqrt{a(1-a)}$.
+Write $\kappa=\E A^3=\E B^3=(1-2a)/\sqrt{a(1-a)}>0$.
+The operator $\alpha P_X+\beta P_Y$ on centered functions has range
+in $\operatorname{span}\{A,B\}$ and largest eigenvalue
+\[
+ \mu=C_{\MC}(w)=\frac{1+\sqrt{1-4\alpha\beta(1-r^2)}}{2}.
+\]
+An associated eigenfunction $h=uA+vB$ has $u,v>0$ with
+$\mu u=\alpha(u+rv)$ and $\mu v=\beta(v+ru)$.
+Using $\E[B\mid X]=rA$, $\E[A\mid Y]=rB$, and the eigenvector equations,
+\begin{align*}
+ \Delta&=\mu\E h^3-\alpha\E(P_Xh)^3-\beta\E(P_Y h)^3\\
+ &=\mu\kappa\{u^3+v^3+3ruv(u+v)-u(u+rv)^2-v(v+ru)^2\}\\
+ &=\mu\kappa r(1-r)uv(u+v)>0.
+\end{align*}
+Since $g$ is nonconstant and concave, there is an interior point $c$
+where $g'$ exists and is nonzero. Thus $\Phi'''(c)=-g'(c)/g(c)^2\ne0$.
+For $f=c+\epsilon h$, cancellation of the second-order terms gives
+\[
+ \mu H_\Phi(f)-\alpha H_\Phi(P_X f)-\beta H_\Phi(P_Y f)
+ =\tfrac16\Phi'''(c)\Delta\epsilon^3+o(|\epsilon|^3).
+\]
+One sign of $\epsilon$ makes the deficit negative. This proves the claim,
+and Theorem~\ref{power} gives strict ordering for every pair of powers.
+\end{IEEEproof}
+
+\noindent
+For instance, $B(1/5,1/2)$ has joint probabilities
+$\left(\begin{smallmatrix}18/25&2/25\\2/25&3/25\end{smallmatrix}\right)$.
+Its MC boundary on the diagonal is $(2/3,2/3)$.
+For any two nonconstant variables the MC formula of \cite[Proposition 29]{BG}
+is $(1-\lambda_1)(1-\lambda_2)\ge\rho_{\rm m}^2\lambda_1\lambda_2$
+inside the unit square.
+
+
+\section{Universal Endpoint Characterizations}\label{endpoints}
+Define the number
+\begin{equation}\label{theta}
+ \theta=\theta_\Phi:=
+ \sup_{\substack{x,y\in I^\circ\\g'(x)\ {\rm exists}}}
+       \frac{(x-y)g'(x)}{g(x)},\qquad g=1/\Phi'' .
+\end{equation}
+Concavity implies $(x-y)g'(x)\le g(x)-g(y)$, so $0\le\theta\le1$.
+On $(0,\infty)$, $g$ is nondecreasing, hence
+$\theta=\sup_x xg'(x)/g(x)$ at differentiability points. For
+$t^p$ on $[0,\infty)$ we have $\theta=2-p$.
+
+\begin{theorem}\label{classification}
+For a fixed generator and its specified interval,
+\begin{align*}
+ \RB_\Phi=\RB_{\HC}\ \text{for every finite source}
+    &\quad\Longleftrightarrow\quad \theta=1,\\
+ \RB_\Phi=\RB_{\MC}\ \text{for every finite source}
+    &\quad\Longleftrightarrow\quad \theta=0.
+\end{align*}
+For $0<\theta<1$, both inclusions in \eqref{chain} are strict for the
+same binary pair $B(a,r)$ when $r$ is fixed in $(0,1)$ and $a>0$
+is sufficiently small.
+\end{theorem}
+
+\begin{IEEEproof}
+The condition $\theta=0$ is equivalent to $g$ being constant, since
+a concave function is locally absolutely continuous. Thus the MC
+assertion follows from Theorem~\ref{biased}.
+
+If $\theta=1$, choose $x_n,y_n$ such that
+$\theta_n=(x_n-y_n)g'(x_n)/g(x_n)\to1$ with $x_n\ne y_n$.
+The chord and tangent inequalities give, for $0<t\le1$,
+\[
+ t\le G_n(t):=\frac{g(y_n+(x_n-y_n)t)}{g(x_n)}
+    \le 1-\theta_n(1-t).
+\]
+Let $\Psi_n$ have second derivative $1/G_n$ and value and derivative
+zero at one. These are affine changes of the argument of $\Phi$, followed
+by positive scaling and an affine addition. By integrating twice,
+$\Psi_n\to t\log t-t+1$ uniformly on $[0,1]$, since the uniform error
+is bounded by $\int_0^1 t|1/G_n(t)-1/t|\,dt\to0$.
+Every $\Phi$-ribbon inequality therefore implies the KL inequality
+on $[0,1]$ and, by homogeneity, on all nonnegative finite tests.
+
+For the converse we use the bound proved in Theorem~\ref{bound}. At equal
+weights it gives $C_\Phi\le1-(1-\theta)(1-r)/2$ on $B(a,r)$.
+Tilting onto the atom $(1,1)$ gives
+\[
+ C_{\HC}\ge\frac{\log(1/a)}{\log(1/[a(r+(1-r)a)])}\longrightarrow1
+ \qquad(a\downarrow0).
+\]
+If $\theta<1$ the two values eventually differ. For $\theta>0$ the
+strict comparison to MC holds by Theorem~\ref{biased}.
+\end{IEEEproof}
+
+
+\subsection{A quantitative comparison with variance}\label{quant}
+\begin{theorem}\label{bound}
+For every finite source and every probability vector $w$,
+\begin{equation}\label{comparison}
+ 1-C_\Phi(w)\ \geq\ (1-\theta_\Phi)\big(1-C_{\MC}(w)\big).
+\end{equation}
+\end{theorem}
+\begin{IEEEproof}
+Assume $\theta<1$. Take $K'(t)=1/\sqrt{g(t)}$ and write
+$D_\Phi(x,y)=\Phi(x)-\Phi(y)-(x-y)\Phi'(y)$.
+We first show
+\begin{equation}\label{metric}
+ \frac{2-\theta}{4}(K(x)-K(y))^2
+ \le D_\Phi(x,y)\le
+ \frac{2-\theta}{4(1-\theta)}(K(x)-K(y))^2.
+\end{equation}
+Work in the interior and orient the segment from $y$ to $x$.
+An affine change of variable reduces the segment to $[0,1]$ with
+$y=0$, $x=1$, also when $x<y$. The bound in \eqref{theta} is preserved.
+Writing $S(t)=\int_0^t g(u)^{-1/2}\dd u$, we have
+\[
+ -\frac{\theta}{1-t}\le\frac{g'(t)}{g(t)}\le\frac{\theta}{t}
+ \quad\text{a.e.},\qquad
+ S(t)\le\frac{t}{(1-\theta/2)\sqrt{g(t)}}.
+\]
+The last inequality follows by integrating
+$g(u)\ge g(t)(u/t)^\theta$ for $u\le t$. A reflected bound holds for
+$S(1)-S(t)$. Put $v=S(t)/S(1)$,
+$Q(v)=\sqrt{g(t)}$ and $\gamma=\theta/(2-\theta)$.
+The chain rule and the preceding bounds give
+\[
+ -\frac{\gamma}{1-v}\le(\log Q)'(v)\le\frac{\gamma}{v}.
+\]
+Consequently for $0<u<v<1$,
+\[
+ \left(\frac{1-v}{1-u}\right)^\gamma
+ \le\frac{Q(v)}{Q(u)}\le\left(\frac vu\right)^\gamma.
+\]
+Substitution in $D_\Phi(1,0)=\int_{0<s<t<1}g(s)^{-1}\dd s\,\dd t$
+expresses $D_\Phi(1,0)/S(1)^2$ as the integral of $Q(v)/Q(u)$ over
+$0<u<v<1$. Its bounds are $1/[2(1+\gamma)]$ and
+$1/[2(1-\gamma)]$, proving \eqref{metric}.
+
+Write $l,L$ for the two constants in \eqref{metric}. Minimizing
+$\E D_\Phi(f,y)$ over $y$ gives $H_\Phi(f)$ at $y=\E f$.
+Thus $l\Var(K(f))\le H_\Phi(f)\le L\Var(K(f))$.
+Apply the lower bound conditionally and the upper bound unconditionally.
+\begin{align*}
+ H_\Phi(f)-\sum_i w_iH_\Phi(P_i f)
+ &\ge l\sum_i w_i \E\Var(K(f)\mid X_i)\\
+ &\ge l(1-C_{\MC}(w))\Var(K(f)).
+\end{align*}
+Since $l/L=1-\theta$, the result follows. Tests at included endpoints
+follow by first shrinking the test towards an interior constant.
+\end{IEEEproof}
+
+
+\section{A Separation for Non-Interactive Simulation}\label{simulation}
+For finite sources $S$ and $T$, non-interactive simulation means that local functions of $n$ independent copies of $S$, with independent private randomness at each terminal, produce a joint law converging to $T$ in total variation. No communication is allowed. We recall the two properties of \cite[Theorem 12]{BG} that turn the ribbons into necessary conditions, and include the proof to specify precisely how they apply to interval-valued tests.
+
+\subsection{Independent products and local operations}
+If $A=(A_i)_{i=1}^k$ and $B=(B_i)_{i=1}^k$ are independent finite tuples, denote their componentwise product by $A\otimes B=((A_i,B_i))_{i=1}^k$. Then
+\begin{equation}\label{prod}
+ \RB_\Phi(A\otimes B)=\RB_\Phi(A)\cap\RB_\Phi(B).
+\end{equation}
+To prove this, first note that $H_\Phi$ is convex as a functional of the test on any fixed finite probability space. Indeed, for interior values its second derivative at $u$ in direction $v$ is
+\[
+ \E\frac{v^2}{g(u)}-\frac{(\E v)^2}{g(\E u)}\ge0,
+\]
+by Cauchy--Schwarz and $\E g(u)\le g(\E u)$. Shrinking toward an interior constant and passing to the limit proves the claim on the entire interval.
+
+Restriction to tests of $A$ or of $B$ gives one inclusion in \eqref{prod}. Conversely, fix $\lambda$ in the intersection and let $f=f(A,B)$. Use $H_A,H_B$ to denote $\Phi$-entropies over the specified variable only. For $h_i=\E[f\mid A_i,B_i]$, put $u_i=\E[f\mid A_i,B]$. Independence gives $h_i=\E_B[u_i\mid B_i]$ with $A_i$ held fixed. Thus
+\[
+ H_\Phi(h_i)=\E_B H_A(h_i)+H_B(\E_A h_i)
+ \le \E_B H_A(u_i)+H_B(\E_B[\E_A f\mid B_i]).
+\]
+Here the first term uses convexity of $H_A$ under averaging over the conditional law of $B$ given $B_i$. Multiply by $\lambda_i$ and sum. Applying the ribbon inequality of $A$ for each fixed $B$ and that of $B$ to $\E_A f$ bounds the result by
+$\E_B H_A(f)+H_B(\E_A f)=H_\Phi(f)$.
+
+For deterministic local maps $V_i=v_i(A_i)$, apply the inequality of $A$ to $f(V)$ and use conditional Jensen to replace conditioning on $A_i$ by conditioning on $V_i$. Hence $\RB_\Phi(A)\subseteq\RB_\Phi(V)$. A private random seed at just one terminal, with constants elsewhere, has the entire cube as its ribbon. By \eqref{prod}, adjoining independent private seeds does not change the source ribbon. Finite seeds suffice since a finite stochastic map is a mixture of finitely many deterministic maps. Finally, for any fixed test on a finite target alphabet, the entropy terms are continuous in the joint probabilities. A conditional term at a disappearing symbol tends to zero because its mean stays in the compact convex hull of the test values and its probability tends to zero. Thus the inclusion passes to the limit.
+
+\subsection{A pair of sources separating the tests}
+Consequently, simulation requires $\RB_\Phi(S)\subseteq\RB_\Phi(T)$.
+If the two endpoint ribbons of $S$ coincide, its HC test implies all
+the others by \eqref{chain}. A doubly symmetric binary source (DSBS)
+has this property by the two-point hypercontractivity theorem
+\cite{KA} and the MC formula. In general even both endpoint tests
+together can miss an obstruction.
+
+\begin{theorem}\label{nis}
+Fix $0<\theta_0<1$. There are finite pairs $S,T$ such that
+\[
+ \RB_{\HC}(S)\subseteq\RB_{\HC}(T),\qquad
+ \RB_{\MC}(S)=\RB_{\MC}(T),
+\]
+but $\RB_\Phi(S)\not\subseteq\RB_\Phi(T)$ simultaneously for every
+generator with $0<\theta_\Phi\le\theta_0$.
+In particular one example separates all powers $p\in[2-\theta_0,2)$
+from the two endpoint tests.
+\end{theorem}
+
+\begin{IEEEproof}
+Set $T=B(1/4,r)$, $b=4r^2$ and $D=B(\delta,b)$, where first
+$r\in(0,1/4)$ and then $\delta>0$ will be chosen small.
+Take $S$ to be the componentwise product of $D$ and an independent
+$\mathrm{DSBS}(r)$. As $b<r$, the MC formula and tensorization imply
+$\RB_{\MC}(S)=\RB_{\MC}(T)$.
+
+\par\smallskip\noindent\emph{HC comparison in all directions.}\enspace 
+For the target $T$, consider all pairs of ratios
+\[
+ (u,v)=\left(\frac{\Ent(P_X f)}{\Ent(f)},
+              \frac{\Ent(P_Y f)}{\Ent(f)}\right),\qquad
+ f\ge0,\quad \E f=1,\quad f\ne1 .
+\]
+In their closure, $u=1$ implies $v\le(8/3)r^2$. Indeed, for a
+nonconstant limiting density equality in conditional Jensen makes it
+a function of $X$. If the tilted input parameter is $z$ and $a=1/4$,
+then, writing $d$ for binary relative entropy,
+\[
+ \frac{d(a+r(z-a)\|a)}{d(z\|a)}
+ \le\frac{r^2}{2a(1-a)}=\tfrac83 r^2 .
+\]
+Here $\log x\le x-1$ gives the numerator bound, and
+$d''(z\|a)\ge4$ in the first argument gives the denominator bound.
+For densities converging to one, take a limit of
+$(f-1)/\|f-1\|_2$. The limiting ratios are variance ratios, so $u=1$
+forces the limiting direction to depend on $X$ alone and $v=r^2$.
+The same argument applies after swapping $u,v$.
+
+Choose $c$ strictly between $(8/3)r^2$ and $b$. Compactness gives
+$\epsilon>0$ such that every target ratio pair is coordinatewise bounded
+by one of $(1,c),(c,1),(1-\epsilon,1-\epsilon)$.
+
+
+\noindent
+For $D$, the density obtained by conditioning on $X=1$ gives
+$(1,d(b+(1-b)\delta\|\delta)/\log(1/\delta))$, tending to $(1,b)$.
+Conditioning on $Y=1$ gives the transpose. Conditioning on $(1,1)$
+gives a pair tending to $(1,1)$, by the calculation in
+Section~\ref{endpoints}. For small $\delta$ these three tests dominate
+the three target bounds, respectively. Thus
+$\RB_{\HC}(S)\subseteq\RB_{\HC}(D)\subseteq\RB_{\HC}(T)$.
+
+\par\smallskip\noindent\emph{A uniform upper bound for the diagonal of $D$.}\enspace 
+Put $p=2-\theta_0$ and use $w=(1/2,1/2)$. For any $\theta_\Phi\le\theta_0$
+and interior $m$, the function
+\[
+ F(x)=D_\Phi(x,m)^{1/p}
+\]
+is convex. To see this, write $A(x)=\Phi'(x)-\Phi'(m)$.
+Integrating $1/g$ along the segment from $m$ to $x$, using
+$g(m+t(x-m))\ge t^{\theta_0}g(x)$, gives
+$|A(x)|\le |x-m|/[(1-\theta_0)g(x)]$. Hence
+$g'(x)A(x)\le\theta_0/(1-\theta_0)$ almost everywhere, also when the
+two factors have opposite signs. Integrating
+\[
+ (g A^2)'=(2+g'A)A
+\]
+from $m$ to $x$, with the corresponding orientation on either side,
+gives $g A^2\le pD_\Phi(x,m)/(p-1)$. This is exactly the condition
+$F''\ge0$ off $m$. The two convex pieces join at their common minimum.
+
+For an interior test $f$ let $m=\E f$ and
+$x=F(f_{10}),\,y=F(f_{01}),\,z=F(f_{11})$.
+Write $d=b+(1-b)\delta$. For either coordinate let $s_1,s_0$ be the
+conditional means on its rare and common symbols. Then
+$s_0=m-\delta(s_1-m)/(1-\delta)$ and
+\begin{equation}\label{common}
+ D_\Phi(s_0,m)\le8\delta^{2-\theta_0}D_\Phi(s_1,m)
+ \qquad(0<\delta<1/2).
+\end{equation}
+Indeed, let $M$ be the maximum of $g$ on the segment from $s_0$ to $s_1$.
+At $m+t(s_0-m)$ the fractional distances to the two endpoints are at
+least $\delta(1-t)$. Integrating the logarithmic derivative bound from
+a maximum as in Section~\ref{quant} gives
+$g(m+t(s_0-m))\ge M[\delta(1-t)]^{\theta_0}$.
+The integral remainder for $D_\Phi$ therefore gives an upper bound
+$(s_0-m)^2\delta^{-\theta_0}/[M(2-\theta_0)]$ on the left, while
+$D_\Phi(s_1,m)\ge(s_1-m)^2/(2M)$. This proves \eqref{common}.
+
+Define $K_p(d)=[d+(1-d)2^{-1/(p-1)}]^{p-1}$.
+Convexity of $F$ and weighted H\"older give, for the first coordinate,
+\[
+ D_\Phi(s_1,m)\le((1-d)x+dz)^p
+ \le K_p(d)\left(2(1-d)x^p+dz^p\right).
+\]
+For the second coordinate replace $x$ by $y$.
+
+\noindent
+The input entropy is at least
+$\delta[(1-d)(x^p+y^p)+dz^p]$. Averaging both coordinate bounds,
+including the common symbols via \eqref{common}, proves
+\begin{equation}\label{rare}
+ C_\Phi^D(w)\le(1+8\delta^{1-\theta_0})K_p(d).
+\end{equation}
+Endpoint tests follow by approximation. Since $K_p(4r^2)=1/2+O_p(r^2)$
+as $r\downarrow0$, choose $r$ so that $K_p(4r^2)<(1+r)/2$ and then
+$\delta$ small enough for \eqref{rare} to be strictly below $(1+r)/2$
+and for the preceding HC comparison to hold.
+
+For clarity, a $\mathrm{DSBS}(r)$ is a pair of unbiased bits with correlation $r$. The two-point hypercontractive inequality gives
+$\E[u(X)v(Y)]\le\|u\|_{1+r}\|v\|_{1+r}$, so $(1/(1+r),1/(1+r))$ belongs to its HC ribbon. The MC formula makes this point a boundary point. Hence the diagonal
+coefficient is $(1+r)/2$. Tensorization of the ribbons thus gives
+\[
+ C_\Phi^S(w)=(1+r)/2<C_\Phi^T(w)
+ \qquad (0<\theta_\Phi\le\theta_0)
+\]
+by Theorem~\ref{biased}. In particular the single point
+$(1/(1+r),1/(1+r))$ is in $\RB_\Phi(S)$ and outside $\RB_\Phi(T)$.
+\end{IEEEproof}
+
+
+\section{Conclusion}
+The distinction between a density and an interval-valued test is central to the proof. Enlarging the optimization permits both affine variations of reciprocal curvature and unconstrained variations of the input. The resulting extremum reduces to relative entropy or variance. The same freedom permits a direct comparison of entire ribbons through a randomly revealed coordinate.
+
+The binary example shows that strict interpolation is possible in every positive direction. The simulation example addresses a different issue, since both sides of a ribbon inclusion change with the generator. A remaining question is whether testing all power ribbons suffices to imply the necessary inclusions for all admissible generators. The endpoint classification alone does not settle this comparison between two laws.
+
+\section*{Acknowledgment}
+ChatGPT was used to develop mathematical arguments and prepare the manuscript.
+
+
+\begin{thebibliography}{9}
+\bibitem{AGKN}
+V.~Anantharam, A.~Gohari, S.~Kamath, and C.~Nair,
+\emph{On maximal correlation, hypercontractivity, and the data processing
+inequality studied by Erkip and Cover},
+\href{https://arxiv.org/abs/1304.6133}{arXiv:1304.6133}, 2013.
+
+\bibitem{Rag} M.~Raginsky, \emph{Strong data processing inequalities and $\Phi$-Sobolev inequalities for discrete channels}, \href{https://arxiv.org/abs/1411.3575}{arXiv:1411.3575}, 2016.
+\bibitem{YA} L.~Yu and V.~Anantharam, \emph{On Tensorized $\Phi$-Strong Data Processing Inequality Constants}, manuscript, 2021. [Online]. Available: \url{https://github.com/lei-yu/lei-yu.github.io/blob/master/SDPI.pdf}
+\bibitem{KA} S.~Kamath and V.~Anantharam,
+\emph{Non-Interactive Simulation of Joint Distributions: The Hirschfeld--Gebelein--R\'enyi
+Maximal Correlation and the Hypercontractivity Ribbon}, Allerton, 2012.
+\bibitem{BG} S.~Beigi and A.~Gohari,
+\emph{$\Phi$-Entropic Measures of Correlation},
+\emph{IEEE Trans. Inf. Theory}, vol.~64, no.~4, pp.~2193--2211, Apr.~2018. Theorem numbers follow \href{https://arxiv.org/abs/1611.01335}{arXiv:1611.01335}.
+\end{thebibliography}
+\end{document}

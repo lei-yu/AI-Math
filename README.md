@@ -36,6 +36,10 @@ Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [a
 
 **Lei Yu**, December 19, 2026.
 
+### 7. [Extremal Strong Data Processing Inequalities and $\Phi$-Ribbons](ExtremalSDPI)
+
+**Lei Yu**, December 19, 2026.
+
 ## AI Use and Verification
 
 The manuscripts collected here have been developed with substantial assistance from generative AI, including mathematical exploration, proof discovery, computational verification, and manuscript preparation.
