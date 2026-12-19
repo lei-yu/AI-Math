@@ -32,7 +32,7 @@ Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [a
 
 **Lei Yu**, December 18, 2026.
 
-### 6. [OAsymptotic Nonnegative Rank and Fixed-Length Exact Common Information](NonnegativeRank)
+### 6. [Asymptotic Nonnegative Rank and Fixed-Length Exact Common Information](NonnegativeRank)
 
 **Lei Yu**, December 19, 2026.
 
