@@ -65,7 +65,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We characterize the zero-error capacity of a discrete memoryless channel without feedback by maximizing a conditional entropy under stationarity and a local recovery constraint. For a fixed number of sender states we eliminate the receiver variable and obtain a finite maximization of Perron roots. Three related formulas use exact common randomness, channel simulation, and graph comparison. All four allow finite auxiliary objects of unrestricted size. We construct a fixed channel of zero-error capacity $\log_2 240$ for which the logarithm of the minimum auxiliary size required to come within $\varepsilon$ bits of capacity has order $\varepsilon^{-1/2}$ in every model. The converse uses entropy deficits of component patterns at multiple time scales. A finite stack of unmatched inputs gives the matching construction. We also prove a restriction on perfect state graphs and give a computer-assisted lower bound for the seven-cycle by modifying a length-700 code.
+We characterize the zero-error capacity of a discrete memoryless channel without feedback by maximizing a conditional entropy under stationarity and a local recovery constraint. For a fixed number of sender states we eliminate the receiver variable and obtain a finite maximization of Perron roots. Three related formulas use exact common randomness, channel simulation, and graph comparison. All four allow finite auxiliary objects of unrestricted size. We construct a fixed channel of zero-error capacity $\log_2 240$ for which the logarithm of the minimum auxiliary size required to come within $\varepsilon$ bits of capacity has order $\varepsilon^{-1/2}$ in every model. The converse uses entropy deficits of component patterns at multiple time scales. A finite stack of unmatched inputs gives the matching construction. We further show that a perfect sender-state overlap graph cannot improve the one-shot rate.
 \end{abstract}
 \begin{IEEEkeywords}
 Zero-error capacity, Shannon capacity, stationary processes, finite-state coding, exact common randomness, graph products.
@@ -74,7 +74,7 @@ Zero-error capacity, Shannon capacity, stationary processes, finite-state coding
 \section{Introduction}
 \IEEEPARstart{A}{ receiver} required to decode without error must distinguish two messages whenever either could have been transmitted. Even a channel output of extremely small positive probability can rule out a pair of codewords. This makes the support of the channel law decisive. Shannon's graph formulation \cite{shannon} gives an exact answer in terms of independence numbers, but the required graph powers grow exponentially with block length.
 
-The pentagon illustrates both the gain from joint coding and the difficulty of a converse. Only two letters can be used without confusion in one use. In two uses the five words $(i,2i)$, with arithmetic modulo five, are distinguishable. A nonzero first-coordinate difference of $\pm1$ becomes a second-coordinate difference of $\pm2$. All remaining nonzero differences already separate in the first coordinate. Lov\'asz's semidefinite bound gives the matching growth factor $\sqrt5$ \cite{lovasz}. For the seven-cycle the analogous lower and upper bounds remain separated.
+The pentagon illustrates both the gain from joint coding and the difficulty of a converse. Only two letters can be used without confusion in one use. In two uses the five words $(i,2i)$, with arithmetic modulo five, are distinguishable. A nonzero first-coordinate difference of $\pm1$ becomes a second-coordinate difference of $\pm2$. All remaining nonzero differences already separate in the first coordinate. Lov\'asz's semidefinite bound gives the matching growth factor $\sqrt5$ \cite{lovasz}.
 
 \subsection{A local description and its cost}
 Consider a sender maintaining a private state $U$ and a receiver maintaining a state $V$. The receiver may be unable to identify the input from its current observation. We require that it could recover the previous sender state and the input if the next sender state were revealed. Repeating this requirement allows backward decoding from a terminal state. The terminal state is only a device in the proof. Conditioning on a small amount of boundary information produces an ordinary zero-error code without a side channel.
@@ -90,7 +90,7 @@ A second approach borrows a finite correlated pair, uses it in one channel use, 
 
 The main quantitative result, Theorem 8, uses a complementary graph pair from \cite{chen,zeiss}. Two types of letters become particularly efficient when paired. A nearly optimal stationary encoder must choose its type sequence with almost one bit of entropy per step. Over a sufficiently long interval such a sequence typically has an imbalance of order the square root of its length. The encoder needs memory to absorb this imbalance. We show that storing unmatched letters up to a fixed height is optimal in order.
 
-Theorems 10 and 11 concern finite-state restrictions for cycles. Theorem 12 gives a separate improvement for the unrestricted seven-cycle by changing 960 words in a constituent code of Abdul-Hadi \cite{nah}. The appendix studies additional functional dependencies on complete words. Its computability conclusion is conditional on two lemmas of Peng \cite{Peng} and applies only to the constrained problem.
+Theorem 10 shows that a gain over the one-shot rate requires an imperfect state overlap graph. The appendix studies additional functional dependencies on complete words. Its computability conclusion is conditional on two lemmas of Peng \cite{Peng} and applies only to the constrained problem.
 
 \section{Preliminaries and Stationary Coding}
 \subsection{Channel model}
@@ -840,14 +840,14 @@ The distinction concerns the feasible objects. The optimal value still equals Sh
 \lead{Why the distinction matters}
 The local relation in Theorem 2 exposes a structural obstruction to improving a one-shot code. Only the graph of overlaps of the sender states is needed for the next argument. No decoding horizon enters the bound.
 
-\section{State Overlap and the Seven-Cycle}
+\section{Perfect State Overlap Graphs}
 Write $H$ for the simple graph of the relation in Theorem 2, ignoring loops. For weights $w\ge0$ let $\alpha_w(H)$ be the maximum weight of an independent set.
 
 \Th{Theorem 10}{Perfect state overlap cannot increase the one-shot rate}
 If $H$ is perfect, every transition system obeying \eqref{eq:test} satisfies
 $\rho(A)\le\alpha(G)$. In particular
 \[
- \quad 2^{C_k^{\rm ent}(C_7)}=3\quad(1\le k\le4).\quad
+ 2^{C_k^{\rm ent}(G)}=\alpha(G)\qquad (1\le k\le4).
 \]
 \lead{Proof}
 Choose a nonzero nonnegative left Perron vector $w$. For an independent set $D$ of destination states, the incoming transitions ending in $D$ form an independent set of pairs $(u,x)$ in $H\st G$. Indeed, confusable pairs must have related destinations, and equality of destinations forces identical transitions. For a clique $K$ in $H$ at most $\alpha(G)$ of these transitions originate in $K$, by projection onto the input.
@@ -859,102 +859,13 @@ A perfect graph admits a fractional covering of the vertex demands $w_u$ by cliq
 \]
 Maximize over $D$. Graphs on at most four vertices are perfect, and a one-state code achieves $\alpha(G)$. 
 
-\Th{Theorem 11}{An explicit strict gap at every fixed sender size}
-Set $\tau=7\cos(\pi/7)/(1+\cos(\pi/7))=\vartheta(C_7)$ and let $\beta,\gamma$ be the other roots of $p(t)=t^3+7t^2-49t+49$. Then
-\[
- 2^{C_k^{\rm ent}(C_7)}
- \le \tau-\frac{2\tau}{[(2\tau)(|\beta|+\tau)(|\gamma|+\tau)]^k}.
-\]
-\lead{Proof}
-Substitution using the triple-angle identities (or the seventh roots of unity) gives $p(\tau)=0$. The rational-root test gives irreducibility. Signs at the endpoints isolate the three roots in $(-12,-11),(1,2),(3,4)$, with $\tau$ in the last interval. For an optimizing integer matrix of order $m\le k$, all eigenvalues have modulus at most $\lambda=\rho(A)\le\tau$ by Lov\'asz's bound. Its monic characteristic polynomial $f$ cannot vanish at $\tau$, since it would then vanish at the negative conjugate. The nonzero integer norm $|f(\tau)f(\beta)f(\gamma)|$ is at least one. Bounding the first factor by $(\tau-\lambda)(2\tau)^{m-1}$ and the others by $(|z|+\tau)^m$ gives the claim. 
-
-\subsection{Implications for the Seven-Cycle}
-Itty et al.~\cite{itty} construct $134753$ independent words of length ten. Thus a verified benchmark and the classical upper bound are
-\[
- 134753^{1/10}\le\Theta(C_7)\le\tau .
-\]
-Theorem 10 implies that any witness matching even this benchmark has an imperfect overlap graph. Theorem 11 implies a logarithmic memory requirement in the number of states if the Lov\'asz value can be approached. Specifically, to achieve a growth factor at least $\tau-\epsilon$ one needs
-\[
- k\ge \frac{\log(2\tau/\epsilon)}
- {\log[(2\tau)(|\beta|+\tau)(|\gamma|+\tau)]}.
-\]
-In particular, if $\Theta(C_7)=\tau$, no finite stationary witness attains it. The gap in Theorem 11 vanishes as $k$ grows. Taking a supremum therefore gives no strict improvement of the unrestricted upper bound.
-
-\lead{Deriving the polynomial}
-Put $z=2\cos(\pi/7)$. Dividing the cyclotomic identity for $e^{\mathrm i\pi/7}$ by its third power and pairing reciprocal terms gives $z^3-z^2-2z+1=0$. Since $z=2\tau/(7-\tau)$, substitution and cancellation give $p(\tau)=0$. None of $\pm1,\pm7,\pm49$ is a root. The integer norm used above is the resultant of the monic polynomials $p$ and $f$. Its integrality also follows by taking the determinant of multiplication by $f$ on $\mathbb Z[t]/(p)$ in the basis $1,t,t^2$.
-
-\lead{A dimensional reduction for the lower-bound search}
-For any length-$n$ code, form a prefix automaton with a reset after $n$ symbols. Within each layer merge prefixes having identical sets of completing suffixes. The resulting labeled transitions are deterministic, since a residual set and the next symbol determine the next residual set. Use as relation the existence of two confusable prefixes reaching the two states at the same layer. Confusable extensions stay related. If they reach the same residual set, append a common completing suffix. The zero-error property forces identical extended prefixes. At reset apply the same argument with the empty suffix. Thus \eqref{eq:test} holds. For a code of size $M$ the number of states is at most $\sum_{j=0}^{n-1}\min(7^j,M,2^{7^{n-j}}-1)$, and the growth factor is $M^{1/n}$ since each return gives exactly $M$ paths. This gives a finite starting witness for the benchmark. Section IX gives a larger certified spectral radius.
-
-\section{A Computer-Assisted Lower Bound for the Seven-Cycle}
-\Th{Theorem 12}{A lower bound for the unrestricted seven-cycle}
-\[
- \Theta(C_7)>3.258840828519477010498062307678.
-\]
-We modify Nazeeh Abdul-Hadi's length-700 construction \cite{nah}, whose growth factor lies strictly between $3.258840828519472217045278549235$ and $3.258840828519472217045278549236$. The gain is small. We give the precise data because decimal rounding can obscure it.
-
-\lead{Local exchange}
-Use zero-based indices and the unturned five-letter integers in the archived certificate. An integer $\sum_{j=0}^4 x_j7^j$ represents the indicated digits. Two integers conflict if every digit difference modulo seven lies in $\{0,1,6\}$. Write $F_i$ for factor $i$. Row 153 of book \texttt{5} is
-\[
- F_{329}\times F_{140}\times F_{332}\times F_{140}\times F_{333}.
-\]
-Use the four subsets
-\begin{align*}
- U&=\{24,8007,8693,8706,12029,12281\}, & V&=\{24,8007,8706,12281\},\\
- A&=\{10708,15075\},&D&=\{6110,12277,13065,13677,15910,16046\}.
-\end{align*}
-For each prefix in $(U\times A\times V\times A)\cup(U\times D\times V\times D)$ replace the last integer $15643$ by $15685$. All other words are unchanged. There are $6\cdot4(2^2+6^2)=960$ replacements. The first four factors of each box are contained in the corresponding original factors. The only neighbor of $15685$ in $F_{333}$ is $15643$. For each of the other 1013 rows and each of the two new boxes with final singleton $\{15685\}$, some coordinate has no conflicting pair between its two factors. These are finite tests, reproduced by the checker below. Hence the changed book is independent. Within a box separation follows from the unchanged prefixes, which are also separated across the two boxes.
-
-\lead{Change in the two counts}
-In the conventions of \cite{nah}, apply the isometry
-$(a,b,c,d,e)\mapsto(a,2-c,e,b,2-d)$ modulo seven. Mark a word by the parities it can meet in the seed, with $N$ even and $A_{\rm seed}\cup D_{\rm seed}$ odd. Use bits 1 and 2 for the two contacts. Direct neighborhood tests give mask 1 on $U,V,A$, mask 2 on $D$ and $15685$, and mask 3 on $15643$. Each chosen prefix thus has only even contact. The original word meets the even class and the new one does not. The outside class consequently gains 960 words, with no change to total size. In the terminology of the original certificate the new pair is
-\[
- (\text{total},\text{outside})=(6682859228271,\ 2171271877835).
-\]
-
-\subsection{Global Verification and Stationary Realization}
-\lead{Global separation}
-The outside class is defined by absence of even contact. The inside and outside classes of a given book are disjoint subsets of a code. These are the separation properties used for that book in the original construction. Keep the original switches, variants, and layout. We recompute the certificate from the modified factors, including the separation checks. In particular, no assumption that the global count is monotone in the outside size is needed.
-
-For clarity, split a rectangle with prefix factors $P_i$ along subfactors $S_i\subseteq P_i$. For each $j$ retain the product with $S_i$ before $j$, $P_j\setminus S_j$ at $j$, and the original factors thereafter, omitting empty products. The remaining box has the four $S_i$ as prefix factors. Replace its last factor by $(F_{333}\setminus\{15643\})\cup\{15685\}$. First apply this procedure with $U,A,V,A$, then with $U,D,V,D$ in the piece with first two factors $U,D$. This works because $F_{140}=A\sqcup D$.
-
-\lead{Integer calculation}
-Using the original verifier on this disjoint representation, products multiply counts and separated unions add counts. The 22,001 terminal rows have common length 700. Their total $M$ is the following integer, with line breaks ignored.
-{\small\begin{verbatim}
-139381175882294534856151976051285823567508215156568798378066607403603133
-804677247879639956932418853256357042551123471433241374356760776193944657
-910486977829079638678278314838902618887038435022150070956137157414590866
-466679369670538209726909530419833820715768773561880785012734823309872425
-598235792167610334712802869616832634109034701856870443551177358969287873
-\end{verbatim}}
-For $a=3258840828519477010498062307678$ direct integer arithmetic gives
-\[
- a^{700}<10^{21000}M<(a+1)^{700}.
-\]
-Independence therefore proves Theorem 12. The prefix construction in Section VIII gives a feasible stationary witness of Theorem 2 with spectral radius $M^{1/700}$. The improvement comes from modifying the finite code. The stationary representation certifies the same rate. 
-
-\lead{Reproducing the computation}
-Extract the \href{https://raw.githubusercontent.com/nazeeh111/open-mathematics/d71ea4a4d911b7b5bdbae20b9dfc9c2e08e400ff/problems/40-shannon-capacity-c7/paper/arxiv.tar.gz}{pinned source archive} of \cite{nah}. Copy the script into the archive's \texttt{anc} directory. From there run \texttt{python3 -B C7\_Exchange.py} there with Python 3.11 or later. The script checks the source data digest and uses the original \texttt{verify.py} without changes. The argument is computer-assisted and has not been formally verified in Lean.
-
-\subsection{Explicit one-use law for the modified code}
-Let $\mathcal D$ be the verified code of size $M$, and write $N(s)$ for the number of its words beginning with a prefix $s$, including $N(\varnothing)=M$. Take as sender states the proper prefixes with $N(s)>0$. Set
-\[
- P_U(s)=\frac{N(s)}{700M},\qquad P_{X|U}(x|s)=\frac{N(sx)}{N(s)}.
-\]
-The update appends $x$ and resets at length 700. Every nonempty state has incoming mass $N(s)/(700M)$ from its unique predecessor, and the total reset mass is $1/700$. The receiver retains the output prefix with the same length. Conditional on $s$, its law is the memoryless channel applied to $s$. Appending an output or simultaneously resetting the two prefixes preserves this joint law. Recovery at the reset follows from the independence of $\mathcal D$ in the strong power. Consequently
-\[
-  H(X|U)=\frac{1}{700M}\sum_s\sum_{x:N(sx)>0}N(sx)\log\frac{N(s)}{N(sx)}
-       =\frac{\log M}{700}.
-\]
-The last sum telescopes along each word because a complete word has count one. This construction uses the prefix embedding of Theorem 1. It makes no claim of an additional rate gain from stationarity.
-
 \section{Conclusion}
 Stationarity and one-step recovery characterize zero-error capacity with an explicit boundary cost. A fixed sender alphabet permits a finite search for the best stationary rate. The sharp memory example shows why this finite search cannot in general stop at an exact optimizer. Even integer multiplicative capacity can require unbounded memory. The proof uses the distribution of the component choices rather than only the sequence of independence numbers.
 
-Two questions remain. Does there exist a computable bound on the number of states sufficient for a prescribed positive error, as a function of the graph and the error? For the seven-cycle, can a stationary construction with unequal return lengths improve on the fixed-length exchange in Theorem 12? The finite-state strict gap in Theorem 11 is insufficient to separate the unrestricted capacity from the Lov\'asz number.
+Does there exist a computable bound on the number of states sufficient for a prescribed positive error, as a function of the graph and the error?
 
 \section*{Acknowledgment}
-OpenAI ChatGPT was used to develop mathematical arguments, draft and revise proofs, search for the local code exchange, and prepare verification code and the manuscript. The numerical check in Section IX uses the original certificate and verifier of Abdul-Hadi \cite{nah}.
+OpenAI ChatGPT was used to develop mathematical arguments, draft and revise proofs, and prepare the manuscript.
 
 \appendices
 
@@ -1070,10 +981,8 @@ IRE Trans. Inf. Theory, vol. 2, no. 3, pp. 8--19, 1956.
 \bibitem{chen} S. Chen, S. Chen, Z. Liang, S. Mao and J. Zuoning,
 \emph{Shannon Capacity of Finite Graphs: From Finite Codes to Product Laws}. \arxiv{2612.24294}, 2026.
 \bibitem{zeiss} J. A. Zeiss, \emph{Hedetniemi's conjecture for Shannon OR-capacity: counterexamples and asymptotic separation}. \arxiv{2610.41977}, 2026.
-\bibitem{nah} N. Abdul-Hadi, \emph{A larger zero-error code for the seven-cycle}, \href{https://raw.githubusercontent.com/nazeeh111/open-mathematics/d71ea4a4d911b7b5bdbae20b9dfc9c2e08e400ff/problems/40-shannon-capacity-c7/paper/main.pdf}{preprint and ancillary certificate}, repository revision \texttt{d71ea4a4d911}, 2026.
 \bibitem{Peng} X. Peng, \emph{Noncomputability of capacity in classical multiuser channels}, \href{https://hexagonmath.org/pdf/2612.02428v1}{Hexagon 2612.02428v1}, 2026.
 \bibitem{perfect} L. Lov\'asz, \emph{Normal hypergraphs and the perfect graph conjecture}, Discrete Math. 2 (1972), 253--267.
-\bibitem{itty} N. Itty, C. D. Rosin, C. Carstensen and D. Reichman, \emph{Improved lower bounds for the Shannon capacity of odd cycles}, \arxiv{2607.21517}, 2026.
 \end{thebibliography}}
 \end{document}
 
