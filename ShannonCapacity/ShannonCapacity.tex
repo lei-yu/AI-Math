@@ -1,0 +1,1079 @@
+\documentclass[12pt,journal,onecolumn]{IEEEtran}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Lei Yu},pdftitle={Single-Letter Characterizations of Zero-Error Capacity and the Cost of Finite Memory}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\IEEEQED}{}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\Th}[2]{\par\medskip\noindent\textbf{#1} (#2).\enspace\ignorespaces}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Uni}{\mathsf{Unif}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\mathsf{Id}}
+\newcommand{\st}{\boxtimes}
+\newcommand{\ind}{\perp\!\!\!\perp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{A.\arabic{theorem}}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\EE}{\mathbb E}
+
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\X}{\mathcal X}
+
+\newcommand{\A}{\mathcal A}
+\newcommand{\m}{\mathsf m}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\rate}{\mathsf C}
+\newcommand{\nf}{\mathsf N}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\dist}{\operatorname{dist}}
+
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}{\mathrm{cl}}
+\title{Single-Letter Characterizations of Zero-Error Capacity and the Cost of Finite Memory}
+\author{Lei Yu}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the zero-error capacity of a discrete memoryless channel without feedback by maximizing a conditional entropy under stationarity and a local recovery constraint. For a fixed number of sender states we eliminate the receiver variable and obtain a finite maximization of Perron roots. Three related formulas use exact common randomness, channel simulation, and graph comparison. All four allow finite auxiliary objects of unrestricted size. We construct a fixed channel of zero-error capacity $\log_2 240$ for which the logarithm of the minimum auxiliary size required to come within $\varepsilon$ bits of capacity has order $\varepsilon^{-1/2}$ in every model. The converse uses entropy deficits of component patterns at multiple time scales. A finite stack of unmatched inputs gives the matching construction. We also prove a restriction on perfect state graphs and give a computer-assisted lower bound for the seven-cycle by modifying a length-700 code.
+\end{abstract}
+\begin{IEEEkeywords}
+Zero-error capacity, Shannon capacity, stationary processes, finite-state coding, exact common randomness, graph products.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{ receiver} required to decode without error must distinguish two messages whenever either could have been transmitted. Even a channel output of extremely small positive probability can rule out a pair of codewords. This makes the support of the channel law decisive. Shannon's graph formulation \cite{shannon} gives an exact answer in terms of independence numbers, but the required graph powers grow exponentially with block length.
+
+The pentagon illustrates both the gain from joint coding and the difficulty of a converse. Only two letters can be used without confusion in one use. In two uses the five words $(i,2i)$, with arithmetic modulo five, are distinguishable. A nonzero first-coordinate difference of $\pm1$ becomes a second-coordinate difference of $\pm2$. All remaining nonzero differences already separate in the first coordinate. Lov\'asz's semidefinite bound gives the matching growth factor $\sqrt5$ \cite{lovasz}. For the seven-cycle the analogous lower and upper bounds remain separated.
+
+\subsection{A local description and its cost}
+Consider a sender maintaining a private state $U$ and a receiver maintaining a state $V$. The receiver may be unable to identify the input from its current observation. We require that it could recover the previous sender state and the input if the next sender state were revealed. Repeating this requirement allows backward decoding from a terminal state. The terminal state is only a device in the proof. Conditioning on a small amount of boundary information produces an ordinary zero-error code without a side channel.
+
+Our first question is whether this local condition can capture every achievable rate. Theorem 1 gives equality of the suprema and a finite-length extraction bound. Our second question concerns the size of the states. Theorem 2 replaces the probability optimization at bounded sender size by a finite search over labeled graphs. Proposition 3 shows that even for one fixed channel, imposing any prescribed finite state bound may lower the optimum.
+
+The word \emph{single-letter} here specifies the variables and constraints in the optimization. They involve one draw from the physical channel, and no block length is among the optimization variables. Every block code induces a stationary law, but there are stationary laws outside this image. Proposition 9 gives an explicit two-state example. The price of the local description is that the auxiliary alphabets are finite with no prescribed size bound.
+
+\subsection{Related work and principal results}
+Finite automata and variable-length zero-error codes connect capacity to growth rates of languages \cite{clt,meiburg}. The asymptotic spectrum instead expresses capacity as a minimum over graph parameters \cite{zuiddam}. We study which stationary laws can be certified by a local recovery test and how much memory such certificates require. The two descriptions in Theorem 2 are equivalent even when the receiver initially has an arbitrarily large finite alphabet.
+
+A second approach borrows a finite correlated pair, uses it in one channel use, and returns a pair with the same law. Independent return from a fresh common symbol is essential for reuse. This viewpoint is motivated by exact common information and asymptotic nonnegative rank \cite{yu}. Theorems 4 and 5 give three further expressions for capacity. Proposition 6 and Corollary 7 show how rationality enters when the auxiliary graph is bounded.
+
+The main quantitative result, Theorem 8, uses a complementary graph pair from \cite{chen,zeiss}. Two types of letters become particularly efficient when paired. A nearly optimal stationary encoder must choose its type sequence with almost one bit of entropy per step. Over a sufficiently long interval such a sequence typically has an imbalance of order the square root of its length. The encoder needs memory to absorb this imbalance. We show that storing unmatched letters up to a fixed height is optimal in order.
+
+Theorems 10 and 11 concern finite-state restrictions for cycles. Theorem 12 gives a separate improvement for the unrestricted seven-cycle by changing 960 words in a constituent code of Abdul-Hadi \cite{nah}. The appendix studies additional functional dependencies on complete words. Its computability conclusion is conditional on two lemmas of Peng \cite{Peng} and applies only to the constrained problem.
+
+\section{Preliminaries and Stationary Coding}
+\subsection{Channel model}
+Let $W(y\mid x)$ be a finite discrete memoryless channel without feedback. Write
+$M_n$ for the largest fixed-length zero-error code size, $C_0=\sup_n n^{-1}\log M_n$
+and $T=2^{C_0}$. All logarithms are in bits. Write $[m]=\{1,\ldots,m\}$. Two inputs are confusable, written
+$x\simeq_G\tilde x$, if they admit a common output. This includes equality.
+The simple confusability graph $G$ has these edges between distinct inputs.
+Thus $M_n=\alpha(G^{\st n})$ and $T=\Theta(G)$ \cite{shannon}.
+
+A code of length $n$ is a subset of $\cX^n$ whose distinct words have disjoint output supports under $W^{\otimes n}$. Disjointness is necessary since a decoder cannot assign two messages to the same output. It is sufficient by decoding on each support separately. We identify the vertices of $G$ with the input letters. The strong product $G\st H$ has vertex set $V(G)\times V(H)$, with two distinct vertices adjacent precisely when their coordinates are equal or adjacent in both factors. This agrees with the product of supports of independent channel uses.
+
+Concatenation gives $M_{n+m}\ge M_nM_m$. For fixed $m$, writing $n=am+b$ with $0\le b<m$ gives $\log M_n\ge a\log M_m$. Taking the lower limit and then the supremum over $m$ proves that $n^{-1}\log M_n$ converges to $C_0$. We use $C_0$ for the rate in bits and $\Theta(G)$ for the multiplicative growth factor. The notation $\rho(A)$ denotes the spectral radius of a matrix.
+
+\subsection{The local recovery condition}
+All random variables below are finite unless explicitly stated otherwise. Kernels need only satisfy the conditions on events of positive probability. The notation $H(A|B)=0$ means that $A$ is a deterministic function of $B$ almost surely. The sender may use private randomness to choose its input. It observes neither the current channel output nor the receiver state.
+
+\Th{Theorem 1}{A conditional entropy formula}
+Choose a finite pair $(U,V)\sim Q$, a kernel $P_{X|U}$ and functions $f,g$. Generate
+\[
+ P_{UVXY}=Q_{UV}P_{X|U}W_{Y|X},\qquad U'=f(U,X),\qquad V'=g(V,Y).
+\]
+Impose the two conditions
+\begin{equation}
+ P_{U'V'}=Q_{UV},\qquad H(U,X\mid U',V,Y)=0. \label{eq:local}
+\end{equation}
+Then
+\begin{equation}
+ \displaystyle C_0(W)=\sup H(X\mid U). \label{eq:main}
+\end{equation}
+For every feasible law and every $n\ge1$ we have
+\begin{equation}
+ \log M_n\ge n H(X\mid U)-\min\{H(U),H(V)\}. \label{eq:size}
+\end{equation}
+
+\lead{Proof of Theorem 1}
+We first embed each fixed block code. We then extract a block code from an arbitrary feasible stationary process. The constructions need not be inverses.
+
+\lead{From a code to one use}
+Choose a codeword $X^n$ uniformly in a zero-error code and pass it through $W^n$.
+Independently choose $J$ uniformly in $[n]$. Set
+\[
+ U=(J,X^{J-1}),\quad V=(J,Y^{J-1}),\quad X=X_J,\quad Y=Y_J.
+\]
+The past outputs carry no further information about $X_J$ given $U$. Both sides
+append their current letter and advance the phase, resetting to $(1,\varnothing)$
+at $J=n$. The updated pair has the original law. Before reset, $U'$ gives $(U,X)$
+directly. At reset, $(V,Y)$ gives the whole output and hence the codeword.
+Thus \eqref{eq:local} holds and $H(X\mid U)=H(X^n)/n$.
+
+\lead{From one use to an ordinary code}
+Start the local rules in law $Q$ and repeat with fresh randomness, writing
+$U_0,V_0$ for the initial states. Stationarity and the deterministic encoder update give
+\[
+ H(U_0,X^n\mid U_n)=H(U_0)+nH(X\mid U)-H(U_n)=nH(X\mid U).
+\]
+For fixed $V_0$ and $U_n$, any possible output word determines all $V_i$ forwards,
+then $(U_{i-1},X_i)$ backwards. Every output of positive channel probability for
+a candidate word is possible with its fixed endpoints, because the encoder sees no outputs.
+
+More explicitly, at time $i$ the triple $(U_i,V_{i-1},Y_i)$ determines $(U_{i-1},X_i)$ by \eqref{eq:local}. The deterministic receiver recursion supplies all $V_{i-1}$ before the backward pass. If the same input word arose with two different initial sender states for these endpoints, any output of that word would recover both initial states. Thus the projection to the input word is injective as well.
+
+At most $M_n$ pairs $(U_0,X^n)$ can occur for these endpoints. Conditioning
+on $V_0$ costs at most $H(V)$. Fixing $U_0$ instead costs at most $H(U)$, since
+one may then choose any compatible $V_0$ for all paths. This proves
+\eqref{eq:size} and \eqref{eq:main}. No state is transmitted. 
+
+For clarity, the boundary calculation just used can be written as
+\begin{align*}
+ nH(X|U)&\le H(V_0)+H(U_0,X^n|U_n,V_0)\le H(V)+\log M_n,\\
+ nH(X|U)&\le H(U_0)+H(X^n|U_n,U_0)\le H(U)+\log M_n .
+\end{align*}
+The minimum of these costs is paid once, regardless of how many transitions are run. Division by $n$ and passage to the limit remove it.
+
+\subsection{Eliminating the Receiver State}
+\lead{Mutual information}
+For every feasible law in Theorem 1, the chain rule gives
+\begin{equation}
+ H(X\mid U)=I(X;Y\mid V)-I(U';V,Y\mid V'). \label{eq:mi}
+\end{equation}
+Indeed, $H(U,X\mid V,Y)=H(U'\mid V,Y)$ by deterministic updating and recovery.
+The left side of this last equality is $H(U\mid V)+H(X\mid U)-I(X;Y\mid V)$.
+Use $H(U\mid V)=H(U'\mid V')$ and the definition of $V'$.
+In the prefix construction $I(U';V,Y\mid V')=0$, since $V'$ either records
+$(V,Y)$ or indicates a reset with constant $U'$. Hence $C_0$ is also the
+supremum of $I(X;Y\mid V)$ under \eqref{eq:local} and this additional equality.
+
+\subsection{Labeled transitions}
+For a feasible pair, put an edge between two distinct sender states whenever both can occur with the same receiver state. Add reflexivity to this symmetric relation. A receiver that has not yet distinguished two pasts may see a common next output. It must then be possible to keep the next states related, while merging them would destroy the backward reconstruction unless the incoming transitions were identical.
+
+\Th{Theorem 2}{A finite optimization when the sender has at most $k$ states}
+Let $C_k^{\rm ent}$ denote \eqref{eq:main} restricted to $|\supp U|\le k$, with no
+bound on $V$. Take a set of at most $k$ states, a reflexive symmetric relation
+$\sim$ on it, and a set of labeled transitions $u\xrightarrow{x}a$.
+There is at most one destination per $(u,x)$. For any two transitions
+$u\xrightarrow{x}a$ and $v\xrightarrow{z}b$ require
+\begin{equation}
+ u\sim v,\quad x\simeq_G z
+ \quad\Longrightarrow\quad a\sim b\quad\text{and}\quad
+ [\,a=b\ \Longrightarrow\ (u,x)=(v,z)\,]. \label{eq:test}
+\end{equation}
+Put $A_{ua}=|\{x:u\xrightarrow{x}a\}|$. Then
+\begin{equation}
+ \displaystyle 2^{C_k^{\rm ent}}=\max\rho(A). \label{eq:pf}
+\end{equation}
+The maximum is over a finite list. It can be realized with $|\supp V|\le 2^k-1$.
+
+\lead{Upper bound}
+For a feasible law take the positive transitions and declare $u\sim v$
+when the two rows of $Q$ have a common positive column.
+A common old column and a common channel output give a common new column.
+Equality of new sender states forces equality of both old transitions by
+\eqref{eq:local}. This yields \eqref{eq:test}. The stationary edge flow is a
+mixture of flows within strongly connected components, since flow conservation
+excludes positive flow between components of their acyclic quotient.
+Within a positive-flow component let $r>0$ be a right Perron vector of its count matrix
+with eigenvalue $\lambda$. The edge probabilities
+\[
+ p^*(x\mid u)=r_a/(\lambda r_u),\qquad u\xrightarrow{x}a,
+\]
+sum to one in each row. Nonnegativity of relative entropy bounds the conditional
+entropy by the mean of $-\log p^*(X\mid U)$, equal to $\log\lambda$ by
+stationarity. Average over components.
+
+In detail, if $P_u$ is the actual law of the label in row $u$, relative entropy gives
+\[
+ H(P_u)\le \log\lambda+\log r_u-\sum_{x:u\to a}P_u(x)\log r_a .
+\]
+Here and below a sum over outgoing labeled edges counts each label once. Averaging with the stationary state law cancels the last two terms. A stationary flow cannot feed a different component with positive mass, as one sees by successively deleting sources of the condensation graph and using equality of incoming and outgoing flow.
+
+\lead{Realization}
+Keep a component of maximal positive radius and use $p^*$. Let the receiver
+state be a nonempty clique $D$ of $\sim$ containing the current sender state.
+On seeing $y$, update it to
+\[
+ g(D,y)=\{a:\text{some }u\in D\text{ has }u\xrightarrow{x}a
+                     \text{ with } W(y\mid x)>0\}.
+\]
+For possible outputs this is a clique containing the new state by \eqref{eq:test}.
+For given $(D,y,a)$ the incoming transition is unique. Define the update
+arbitrarily on impossible events. A stationary law of the finite chain on
+$(u,D)$ proves feasibility and gives entropy $\log\lambda$. This proves
+\eqref{eq:pf}. The one-state value is $\log\alpha(G)$. 
+
+\lead{Other memoryless alphabets}
+For a classical probability kernel with zero probability of error, one may
+take the supremum over finite input subsets $S$. Every finite code uses such
+a subset. Put $\mu=\sum_{x\in S}W(\cdot\mid x)$ and replace $y$ by
+$\{x\in S:(dW(\cdot\mid x)/d\mu)(y)>0\}$. This finite observation
+preserves mutual singularity of every pair of rows and of their finite products,
+by the product density formula. A finite family of laws admits perfect
+decoding exactly when its members are pairwise mutually singular.
+Thus the same one-use tests apply after this reduction.
+
+\section{Cardinality and Arithmetic Obstructions}
+
+The receiver's alphabet may contain many identical support patterns. We first control the sender's rate by the number of rectangles needed to describe the joint support. A rectangle here is a Cartesian product of subsets of the two alphabets, entirely contained in the support. The nonnegative rank of $Q$ is the least number of nonnegative rank-one matrices summing to $Q$. The positive support of each such summand is a rectangle, so a rank decomposition gives a cover without any cancellation.
+
+\lead{A support bound}
+Let $h(Q)$ be the smallest number of rectangles whose union is $\supp Q$.
+It is at most each marginal support size and at most the nonnegative rank of $Q$.
+If $h(Q)\le h$, a feasible entropy rate $R$ is bounded by
+\begin{equation}
+ 2^R\le\rho(B)\le T,\qquad
+ B\text{ a nonnegative integer matrix of order at most }2^h-1. \label{eq:type}
+\end{equation}
+To see this, start with a maximal-radius component used in the upper bound of
+Theorem 2. Assign each state the nonempty set of covering rectangles whose
+row sets contain it. Two states are related precisely when their types intersect.
+Choose a positive left Perron vector $w$ on the component. For each type $b$
+retain all incoming edges to one state maximizing $w$ in that type. Replace
+both endpoints of every retained edge by their types and call the count matrix $B$.
+The resulting transitions obey \eqref{eq:test}, since two edges with the same
+destination type were selected at the same original destination. Identical
+triples cannot arise twice. Outgoing labels can now repeat.
+
+Let $z_b$ be the maximum of $w$ on type $b$. Then $B^{\mathsf T}z\ge\rho(A)z$,
+so $\rho(B)\ge\rho(A)\ge 2^R$. For fixed initial and final types, any two
+paths with confusable words stay related forward. Equality at the end forces
+identical paths backwards by \eqref{eq:test}. Thus every entry of $B^n$ is
+at most $M_n$, proving \eqref{eq:type}. This argument also bounds the size
+of a code directly from the spectral radius, even with repeated outgoing labels.
+
+For the last upper bound, if there are $d$ types, the maximum row sum of $B^n$ is at most $dM_n$. Thus $\rho(B)^n\le dM_n$. This argument uses local recovery rather than determinism of the compressed presentation.
+
+\Th{Proposition 3}{An explicit arithmetic obstruction}
+Let $P$ be the Petersen graph on the ten two-subsets of $[5]$, adjacent for
+disjointness. For $G=\overline P\sqcup P$ one has $T=13/2$
+\cite[Prop.~13.1]{chen}. Here is a verification. Write $D$ for the adjacency
+matrix of $P$, $L$ for the $5\times10$ incidence matrix and $J$ for an all-ones
+matrix. The two kernels
+\[
+ K_{\overline P}=\tfrac54L^{\mathsf T}L,\qquad K_P=4I+2D
+\]
+dominate $J$ in positive semidefinite order, have diagonals $5/2$ and $4$, and
+vanish on distinct nonedges of the respective graphs. The first assertion
+follows from $L^{\mathsf T}L=I+J-D$, $LL^{\mathsf T}=3I+J$ and the common
+row sum $10$ of the kernels. For any fixed component pattern with $j$ letters
+in $\overline P$, the tensor kernel still dominates $J$. On a code it is diagonal,
+so the size is at most $(5/2)^j4^{n-j}$. Summing gives $(13/2)^n$.
+For $j\le n/2$, pair each $\overline P$ coordinate with one $P$ coordinate
+and use the ten diagonal pairs. Use the four sets containing $1$ in every
+remaining position. This meets the pattern bound. Distinct patterns separate
+automatically, and their retained mass is $\Pr\{\mathrm{Bin}(n,5/13)\le n/2\}\to1$.
+
+A nonintegral rational cannot be an eigenvalue of an integer matrix. More
+precisely, for any such nonnegative count matrix of order $d$ and radius
+$\lambda\le T=13/2$,
+\[
+ 2^{-d}\le |\det(TI-B)|\le(T-\lambda)(2T)^{d-1}.
+\]
+The lower bound follows by clearing denominators and the upper bound by factoring over the eigenvalues. Consequently $C_0-C_k^{\rm ent}\ge-\log(1-2/26^k)>0$.
+By \eqref{eq:type} the same gap with $k=2^h-1$ holds at bounded $h(Q)$.
+This rules out bounded auxiliaries for this formula even though $M_n/T^n\to1$.
+
+\lead{Quantitative interpretation}
+Indeed, $2T=13$ and $T=13/2$, so the determinant estimate gives
+$(T-\lambda)/T\ge 2/26^d$. The rate deficit is at least
+$-\log(\lambda/T)$ when $\lambda>0$. In contrast, the binomial argument determines the exponential growth of the whole sequence without asserting attainment at any fixed length.
+
+\lead{Regular languages}
+It follows also that no single regular zero-error language on this graph can
+have exponential growth factor $13/2$. After removing inaccessible and
+nonproductive states from a deterministic automaton, its limsup growth factor
+is the maximal component radius. Indeed, a component of maximal radius has
+fixed entry and exit paths, and along a subsequence some fixed pair of states
+carries paths with that growth. This radius is an algebraic integer.
+
+\section{Exact Common Randomness with Independent Return}
+The next formula uses a correlated pair returned independently of the new
+common symbol. It follows the auxiliary model of Yu \cite[Secs.~II, VI]{yu}.
+The net rate of exact common randomness generation equals the ordinary communication capacity.
+
+\Th{Theorem 4}{Uniform common symbols}
+Choose positive integers $p,q$, a finite pair $(U,V)\sim Q$ and an independent
+$Z\sim\Uni[q]$. The sender and receiver use local stochastic kernels $K,L$.
+Under the joint law
+\begin{equation}
+ Q(u,v)\,q^{-1} K(m,u',x\mid u,z)W(y\mid x)L(\widehat m,v'\mid v,z,y)
+ \label{eq:law}
+\end{equation}
+require
+\begin{equation}
+ M=\widehat M\quad\text{a.s.},\qquad P_{MU'V'}=\Uni[p]\otimes Q. \label{eq:ind}
+\end{equation}
+Then, for $H_0(Z)=\log|\supp Z|$,
+\begin{equation}
+ \displaystyle C_0(W)=\sup\{H_0(M)-H_0(Z)\}=\sup\log(p/q). \label{eq:common}
+\end{equation}
+If $T>1$, every $p/q<T$ is feasible. If $T=1$, a given pair $(p,q)$ is feasible precisely when $p$ divides $q$. If $p_q$ is the largest feasible $p$ for fixed $q$,
+then $0\le T-p_q/q\le 1/q$. The auxiliary sizes in this statement are unrestricted.
+
+The requirement on the full joint law is stronger than stationarity of $(U',V')$. Merely preserving its marginal law could leave information about the released symbol in the two memories, so subsequent outputs would not have to be independent. The objective uses order zero because both alphabets carry uniform laws.
+
+\lead{Converse}
+Iterate with fresh independent seeds. The product return in \eqref{eq:ind}
+makes the $n$ common outputs independent and uniform, and independent of the
+last pair. Fix a seed sequence and an initial sender state. All possible
+output messages at the sender must be separated by the channel. Indeed, fix
+one compatible initial receiver state. If two distinct messages could yield
+a common channel output sequence, the receiver with the same local data
+would have to return both messages with certainty. The absence of feedback
+guarantees that all possible channel outputs of a chosen input path can occur.
+Selecting one input word per message gives a code. Thus
+$p^n\le q^n |\supp U| M_n$ and $p/q\le T$.
+
+\lead{A conversion from blocks to one use}
+Suppose \eqref{eq:law}--\eqref{eq:ind} hold with $W^m,p^m,q^m$ and an
+auxiliary pair $(A,B)$. The following implementation uses a uniform phase
+$i\in\{0,\ldots,m-1\}$. At the start of a block keep a shared buffer of $m$
+independent uniform $p$-symbols, independent of $(A,B)$ and of an already
+collected uniform $q^m$-seed. The sender samples the entire block kernel.
+At phase $i$ transmit its $(i+1)$st input, release the next buffered symbol and
+append the new common $q$-symbol to a separate seed list. The receiver records
+the output. At the last phase apply the block decoder. Its $m$ decoded symbols
+become the new buffer, the returned pair becomes $(A,B)$, and the collected
+seeds supply the next block. All three objects again have the independent
+start law. The phase mixture is stationary, and each released symbol is
+uniform and independent of the next states, also conditional on the phase.
+All sampled sender data can be stored locally. For fixed $W$ the logarithm
+of the larger state alphabet is at most
+\begin{equation}
+ O\big(\log(|\mathcal A||\mathcal B|)+m\log(2pq)+\log m\big).
+ \label{eq:batch}
+\end{equation}
+
+At a phase before the last, the unconsumed buffer entries are independent of the released entry. The updated states keep only these unused entries and data sampled independently of the original buffer. At the last phase the previous buffer is exhausted. The product condition on the block kernel gives the independent new buffer and pair. Hence conditioning on the phase and then averaging gives exactly \eqref{eq:ind}. A sender state needs at most one input block, a bounded number of symbol buffers and the old and returned local states. A receiver state similarly needs at most one output block. For fixed channel alphabets this gives \eqref{eq:batch}.
+
+\lead{Achievability}
+When $T>1$ and $p/q<T$, choose $m$ with $M_m\ge(p/q)^m+2$. Such a length exists since $M_m^{1/m}$ eventually exceeds some fixed number strictly between $\max(1,p/q)$ and $T$. Partition $[0,1)$
+into $q^m$ equal seed intervals and separately into $p^m$ equal message intervals.
+Sample uniformly in the given seed interval and use its message index. This
+finite kernel has at most $(p/q)^m+2$ possible messages per seed. Send the local
+index by a zero-error code. This is the required block conversion with constant
+$(A,B)$.
+
+\lead{The endpoint $T=1$}
+If $T=1$, every two inputs are confusable, and one can always take $p=q$ by copying the seed. More precisely, a pair $(p,q)$ is feasible in this model if and only if $p$ divides $q$. Sufficiency follows by splitting the $q$ seeds into $p$ equal classes and using constant auxiliary states.
+
+For necessity, form the bipartite support graph of $Q$ on the two state alphabets and write $C$ for the connected component containing the current pair. Define $C'$ in the same way for the returned pair. Fix $z$ and $v$. For any two compatible choices of $u$ and any two sender outcomes of positive probability, the two chosen inputs share at least one channel output $y$. At that output the receiver can use the same outcome of its kernel for the two experiments. Exact agreement forces their messages to coincide, and their two new sender states share the receiver's new state as a common column. They therefore lie in the same new component. Varying $v$ with $u$ fixed cannot change the message or the component because the sender kernel is unchanged. Connectivity now gives a deterministic map
+\[
+ (C,Z)\longmapsto(M,C').
+\]
+With $\pi$ the component distribution, this map pushes $\pi\otimes\Uni[q]$ to $\Uni[p]\otimes\pi$. These are rational linear equations in $\pi$ together with nonnegativity and normalization. A nonempty rational polytope has a rational vertex. Take a rational solution with common denominator $D$. Iterating the map from this solution with independent seeds produces $n$ independent uniform $p$-symbols. Each output word has probability $p^{-n}$ and is a union of atoms with masses in $(Dq^n)^{-1}\mathbb Z$. Hence $p^n$ divides $Dq^n$ for every $n$. Comparing prime exponents proves the assertion. In particular $(p,q)=(2,3)$ is impossible on a constant channel. This divisibility restriction concerns independent return in Theorem 4. The noiseless conversion in Theorem 5 can discard excess input symbols.
+
+\lead{Rounding}
+For $T>1$ the largest integer strictly below $qT$ is $\lceil qT\rceil-1\ge1$. It is feasible by the interval construction. Together with the converse this yields $0\le T-p_q/q\le 1/q$. For $T=1$ equality $p_q=q$ holds.
+
+\section{Catalytic Comparison of Channels and Graphs}
+For channels write $D\preceq_{\rm ch} F$ when a deterministic encoder and
+decoder turn one use of $F$ into $D$ exactly, for every input. Write $\id_p$
+for the noiseless channel on $[p]$. The direct sum of channels transmits the
+summand index along with the selected channel output. The product uses
+the two channels independently.
+
+For graphs let $D\preceq F$ mean that there is a map from $V(D)$ to $V(F)$
+taking every distinguishable pair to a distinguishable pair. This is the
+cohomomorphism preorder \cite{zuiddam}. Write $pH$ for $p$ disjoint copies
+of $H$. Both preorders respect products and direct sums. In particular,
+confusability graphs take independent products of channels to strong
+products of graphs and take channel direct sums to disjoint unions.
+
+\Th{Theorem 5}{Two exact comparisons}
+With $K$ ranging over finite nonempty channels and $H$ over finite nonempty graphs,
+\begin{align}
+ T&=\sup\{p/q:\ \id_p\otimes K\preceq_{\rm ch}
+               \id_q\otimes W\otimes K\} \label{eq:channels}\\
+  &=\sup\{p/q:\ pH\preceq q(G\st H)\}. \label{eq:graphs}
+\end{align}
+These equalities hold also if local stochastic maps are allowed in
+\eqref{eq:channels}. In both formulas every strict rational lower bound is feasible.
+
+\lead{Upper bounds}
+An exact channel simulation gives the graph comparison by choosing a possible
+encoded input for each target input. A common physical output could only
+produce a common simulated output. Iterating the graph comparison gives
+$p^n H\preceq q^n(G^{\st n}\st H)$. Consequently
+\begin{equation}
+ p^n\alpha(H)\le q^n\alpha(G^{\st n}\st H)\le q^n\kappa(H)M_n, \label{eq:cohom}
+\end{equation}
+where $\kappa(H)$ is the smallest number of cliques covering its vertices.
+For the second inequality, partition the vertices of $H$ into cliques using
+the cover. Over each clique, projection of an independent set to the first
+factor is injective and independent. Take $n$th roots and let $n$ grow.
+
+To justify the iteration, apply the comparison to one remaining copy of $pH$ at a time, leaving the already generated factors unchanged. Monotonicity under products gives the claim by induction. Also $p^nH$ consists of $p^n$ disjoint copies, so its independence number is exactly $p^n\alpha(H)$. The constant $\kappa(H)/\alpha(H)$ in the resulting rate bound disappears upon taking $n$th roots.
+
+\lead{The direct sum}
+Suppose $p/q<T$. Set $D=\id_p$, $F=\id_q\otimes W$. Some $n$ has
+$p^n\le q^n M_n$, so a zero-error code supplies $D^{\otimes n}\preceq_{\rm ch}
+F^{\otimes n}$. With a one-point zeroth power, put
+\begin{equation}
+ K=\bigoplus_{j=0}^{n-1} D^{\otimes j}\otimes F^{\otimes(n-1-j)}. \label{eq:sum}
+\end{equation}
+In $D\otimes K$ and $F\otimes K$ the mixed terms match after permutations.
+The remaining comparison is exactly the block code. This is the direct-sum
+argument of \cite[Sec.~II]{yu} applied in the direction that extracts noiseless
+symbols. It gives both lower bounds. 
+
+\lead{Why the same catalyst returns}
+Index the direct sum by $j$. The source branch $j<n-1$ has $j+1$ noiseless factors and $n-1-j$ factors of $F$. These are exactly the resources in target branch $j+1$. Source branch $n-1$ uses the block simulation in target branch zero. The direct sum reveals the selected branch, so the receiver can undo this cyclic relabeling. This also explains why the auxiliary channel can depend on the desired rational lower bound.
+
+\lead{A bridge from Theorem 4}
+Let $H_Q$ have vertex set $\supp U$, with two rows confusable when they
+share a positive column of $Q$. In \eqref{eq:law} choose for each $(m,u')$
+one possible $(z,x,u)$. Two chosen triples confusable in $q(G\st H_Q)$ have
+the same $z$, a common $y$ and a common old $v$. Any possible output of
+$L(\cdot\mid v,z,y)$ forces equal messages and a common new column.
+Thus $pH_Q\preceq q(G\st H_Q)$. In particular \eqref{eq:cohom} applies
+and $\kappa(H_Q)\le h(Q)$.
+
+\subsection{A Linear Program for a Fixed Graph Catalyst}
+Fix $H\ne\varnothing$ and set $F=G\st H$. A piece is a nonempty subset
+$S\subseteq V(H)$. Use the following two finite families of count vectors
+with coordinates indexed by pieces.
+
+\lead{Partitions}
+A vector $d\in\cP$ lists the pieces of a partition of $V(H)$, each exactly once.
+
+\lead{Packings}
+A vector $s\in\cL$ counts a list of pieces $S_i$, with repetitions allowed,
+for which there are maps $H[S_i]\preceq F$ whose different images are
+pairwise distinguishable across the list. In other words, every vertex in
+one image is distinct from and nonadjacent to every vertex in another.
+One vertex from each image forms an independent set, so the list length
+is at most $\alpha(F)$.
+
+\Th{Proposition 6}{An exact LP for a fixed graph catalyst}
+The value $r_H(G)=\sup\{p/q:pH\preceq qF\}$ is the rational optimum
+\begin{equation}
+ \begin{aligned}
+  \max_{a,b\ge0}\quad &\sum_{d\in\cP} a_d\\
+  \text{subject to}\quad &\sum_{s\in\cL}b_s=1,\qquad
+             \sum_{d\in\cP}a_d d\ \le\ \sum_{s\in\cL}b_s s .
+ \end{aligned} \label{eq:lp}
+\end{equation}
+
+\lead{Proof}
+Given a comparison, partition each source copy of $H$ by its target copy of
+$F$. Within a target copy all pieces coming from distinct source copies
+have mutually distinguishable images. Count the partitions and packings
+and divide by $q$.
+
+Conversely, the program is feasible since $H\preceq G\st H$. It is bounded
+because each partition has at least one piece and each packing has at most
+$\alpha(F)$. Clear the denominators of a rational optimum by a common $q$.
+Create the indicated source copies with their partitions and the $q$ target
+copies with their packing witnesses. Match occurrences of every required
+piece to distinct available occurrences of that same subset. Unused pieces
+can be discarded. Within a piece the chosen map preserves distinguishability.
+Different pieces in the same target copy have mutually distinguishable
+images, even when they came from the same source copy. Different target
+copies always separate. This constructs the desired comparison. 
+
+\Th{Corollary 7}{A five-input obstruction for the order-zero formula}
+Fix $h$. If $h(Q)\le h$ then $H_Q$ is equivalent under $\preceq$ to a graph
+on at most $2^h-1$ vertices. Indeed, use the row types from Section III, join
+intersecting types, and take the type map in one direction and one representative
+per type in the other. Equivalent graphs have the same $r_H(G)$ by composition.
+All ratios from Theorem 4 at this support bound are therefore at most
+\[
+ \max_{1\le |V(H)|\le 2^h-1} r_H(G)\ \le\ \Theta(G).
+\]
+The maximum is rational by \eqref{eq:lp}. For $G=C_5$ the right side is
+$\sqrt5$ by Lov\'asz \cite{lovasz}, so the inequality is strict for every finite
+$h$. This also applies to channel catalysts whose confusability graphs arise
+from at most $h$ support rectangles. It places no restriction on $p,q$.
+
+The two obstructions differ. A pentagon already has an entropy realization
+using a length-two code $\{(i,2i\bmod 5):i\in\mathbb Z/5\mathbb Z\}$.
+The rational LP obstructs its order-zero realization at bounded support size.
+The nonintegral rational in Proposition 3 obstructs the entropy realization.
+
+\section{Sharp Memory Growth for a Fixed Channel}
+For a witness in Theorem 1 or 4 write $k=\max\{|\supp U|,|\supp V|\}$.
+For \eqref{eq:channels} use the larger of the two alphabet sizes of $K$, and
+for \eqref{eq:graphs} use $k=|V(H)|$. In each model let $b(\eps)$ be the
+minimum $\log k$ among witnesses of rate at least $C_0-\eps$.
+No restriction is placed on $p,q$.
+
+\Th{Theorem 8}{A sharp two-sided estimate}
+There is a fixed channel $W_*$ with $1,376$ inputs and $C_0(W_*)=\log 240$
+for which, in each of the four models, there are constants $c,C>0$ with
+\begin{equation}
+ c\eps^{-1/2}\le b(\eps)\le C\eps^{-1/2}
+ \qquad (0<\eps<\eps_0). \label{eq:sharp}
+\end{equation}
+In the two probabilistic models the same order holds if $k$ is replaced by
+the rectangle cover size $h(Q)$ or the nonnegative rank of $Q$.
+
+\lead{The channel}
+Use the complementary pair in \cite[Sec.~8.1, Lemma~8.2]{chen}, based on
+\cite{zeiss}. On the 32 elements $(x,s)\in\F_2^4\times\F_2$ let
+$Q_0(x)=x_0x_1+x_2x_3$. Distinct $(x,s),(z,t)$ are adjacent in $A$ when
+$Q_0(x+z)+s+t=0$. Set $B=\overline A$. Define
+\[
+ G_*=18A\sqcup25B .
+\]
+For either graph use the channel that, given a vertex, chooses uniformly
+among its singleton and its incident edges, using those sets as output symbols.
+Denote the two channels by $W_A,W_B$. Take their indicated disjoint copies,
+revealing the copy label to the receiver. This fixes $W_*$ completely.
+
+\lead{The cost of an imbalance}
+For a pattern $w\in\{A,B\}^n$ let $r$ be its number of $A$'s, $s=n-r$
+and $S(w)=r-s$. The maximum size $M(w)$ with this pattern, allowing all
+copy labels, is given by the mixed-product identity of \cite[Lemma~8.2]{chen}.
+For completeness we verify the identity at the end of this section. It gives
+\begin{align}
+ M(w)&=18^r25^s32^{\min(r,s)}6^{(r-s)_+}4^{(s-r)_+}\notag\\
+ &=120^n(9/10)^{(r-s)_+}(5/6)^{(s-r)_+}
+ \ \le\ 120^n2^{-a|S(w)|},\quad a=\log(10/9). \label{eq:pattern}
+\end{align}
+Distinct patterns always separate, so $M_n=\sum_w M(w)\le240^n$.
+For even $n$ the balanced patterns alone give $\binom{n}{n/2}120^n$,
+proving $T=240$. In fact $M_n/240^n$ has order $1/\sqrt{n+1}$ by the
+central binomial estimate and summability of the imbalance penalty.
+The memory lower bound below uses the penalty for each pattern separately.
+
+For the upper estimate on $M_n/240^n$, each binomial mass is at most the central mass, which is $O((n+1)^{-1/2})$ by Stirling's formula. The sum of $2^{-a|j|}$ over integers $j$ is finite. A central term with imbalance zero for even $n$, or one for odd $n$, proves the lower estimate.
+
+\lead{A bound common to the four models}
+Every witness of rate $R$ induces a stationary process of component labels
+$D_i\in\{A,B\}$. For all $n$, writing $S_n=S(D^n)$, we claim that
+\begin{equation}
+ nR\le b+H(D^n)+n\log120-a\E|S_n|. \label{eq:budget}
+\end{equation}
+Here $b=\log h(Q)$ for the probabilistic models. For the graph model take
+$b=\log\kappa(H)$ and for the channel model take $b$ from its confusability
+graph. In every case $b\le\log k$. We prove the claim next.
+
+\subsection{Converse via Fluctuations of Component Counts}
+\lead{Stationary entropy witnesses}
+Use the repeated law of Theorem 1 with $D_i$ the component of $X_i$.
+As in its proof, $H(U_0,X^n\mid U_n)=nR$. Cover the rows of $Q$ by the
+row sets of $h(Q)$ support rectangles and assign each initial row to one of
+its covering rectangles. Denote the index by $J_0$. For fixed $U_n,J_0$,
+all candidate initial states admit a common receiver state. Recovery shows
+there are at most $M(w)$ possible pairs $(U_0,X^n)$ of pattern $w$. Thus
+\[
+ nR\le H(J_0)+H(D^n)+\E\log M(D^n),
+\]
+which gives \eqref{eq:budget}.
+
+\lead{Graph witnesses}
+For $pH\preceq q(G_*\st H)$ fix a witnessing map and write its action as
+$(m,u)\mapsto(z,x,u')$. Feed it independent uniform $p$-symbols, starting
+the induced state chain in a stationary law. Given $Z^n$ and a covering
+clique containing $U_n$, distinct message strings require distinguishable
+input words. Indeed, a difference in messages forces a difference in the
+slot, a distinguishable input pair, or distinguishable next states. The last
+alternative propagates forward as long as the slots coincide and the inputs
+remain confusable. This contradicts membership in one terminal clique.
+Assign a fixed clique index $J_n$ to each final state. For fixed
+$Z^n,J_n,D^n=w$ at most $M(w)$ messages are possible, so
+\[
+ n\log p\le n\log q+\log\kappa(H)+H(D^n)+\E\log M(D^n).
+\]
+This proves \eqref{eq:budget}. The channel model and Theorem 4 reduce to
+this case by Section V. In particular the argument for Theorem 4 uses the
+process induced by its graph map, which suffices for the bound on $h(Q)$.
+
+\lead{Fluctuations}
+Let $\delta=\log240-R$ and $d_n=n-H(D^n)$, the relative entropy in bits
+from the fair product distribution. Equation \eqref{eq:budget} gives
+\[
+ d_n+a\E|S_n|\le b+n\delta.
+\]
+By stationarity and subadditivity of entropy, $d_{mn}\ge m d_n$.
+Use the preceding bound at length $mn$, divide by $m$ and let $m$ grow.
+It follows that $d_n\le n\delta$ for every $n$, without the additive cost $b$.
+
+Under the fair product law $\E S_n^2=n$ and $\E S_n^4=3n^2-2n$.
+The Paley--Zygmund inequality for $S_n^2$ gives probability at least $1/12$
+to $|S_n|\ge\sqrt{n/2}$. Pinsker's inequality changes this probability by
+at most $\sqrt{(\ln 2)d_n/2}$. Hence when $n\delta\le10^{-3}$,
+\begin{equation}
+ b\ \ge\ \frac{a}{24}\sqrt{n/2}-n\delta. \label{eq:quant}
+\end{equation}
+For $0\le\delta\le\eps$ choose $n=\lfloor 10^{-3}/\eps\rfloor$.
+This proves the lower bound in \eqref{eq:sharp}. Taking $\delta=0$ and
+letting $n$ grow also excludes every finite witness at capacity.
+
+For example, if $0<\eps\le 1/2000$, then $n\ge 1/(2000\eps)$ and $n\delta\le 10^{-3}$. Thus the right side of \eqref{eq:quant} is at least $a/(24\sqrt{4000\eps})-10^{-3}$. Decreasing $\eps_0$ absorbs the constant. This choice of $n$ explains why a finite-length count alone misses the power of $\eps$ in the converse.
+
+\lead{Why the pattern matters}
+Using only the total count $M_n$ would give $b\ge nR-\log M_n$,
+of order at most $\log(1/\eps)$ after optimization for this example.
+The stronger conclusion follows because small loss forces almost one bit
+of entropy per component choice at every observation length.
+
+\subsection{Matching Construction with a Finite Stack}
+Fix an integer $L\ge 2$. Store at most $L$ vertices of $A$ on a stack.
+An opening sends any vertex in any $A$ copy and pushes the vertex.
+A closing sends the top vertex in a $B$ copy and removes it.
+Openings are allowed below height $L$ and closings above zero. Since
+$A,B$ are complementary, the two outputs belonging to a matched pair
+determine its common vertex uniquely. The receiver can tell the operation
+and copy label from each output.
+
+\lead{Entropy model}
+The sender state is the stack. The receiver state is a stack of the same
+height holding the $W_A$ observations of the unmatched openings.
+On an opening the receiver appends the new observation. On a closing
+the receiver discards the top observation. Given the old receiver state,
+the current output and the new sender stack, an opening is inverted by
+reading the new top. A closing is inverted by decoding the matched pair.
+In either case the input copy label is known. This proves the recovery
+condition in Theorem 1.
+
+The count matrix on heights $0,\ldots,L$ has entries
+\[
+ F_{i,i+1}=18\cdot32=576,\qquad F_{i,i-1}=25
+\]
+when the indices are in range, and zero otherwise. Let
+$\theta=\pi/(L+2)$. Right and left eigenvectors and their common eigenvalue are
+\begin{equation}
+ r_i=(5/24)^i\sin((i+1)\theta),\quad
+ l_i=(24/5)^i\sin((i+1)\theta),\quad \lambda=240\cos\theta. \label{eq:stack}
+\end{equation}
+These identities follow by the sine addition formula, including both boundaries.
+At height $i$ assign each allowed input leading to height $j$ probability
+$r_j/(\lambda r_i)$. It is a probability law since $Fr=\lambda r$. Take any
+stationary distribution on compatible stack pairs. Its conditional entropy
+is $\log\lambda$ by cancellation of the mean log eigenvector ratio.
+Both stack alphabets have logarithmic size $O(L)$, while the rate loss is
+$-\log\cos\theta=O(L^{-2})$.
+
+To check the eigenvalue formula directly, set $s_i=\sin((i+1)\theta)$, extended by $s_{-1}=s_{L+1}=0$. Substitution gives $(Fr)_i=120(5/24)^i(s_{i-1}+s_{i+1})$. This equals $240\cos\theta\,r_i$. All entries of $r$ are positive. The sender has at most $\sum_{i=0}^L32^i$ stacks and the receiver has at most $\sum_{i=0}^L|\cY_A|^i$, where $\cY_A$ is the output alphabet of $W_A$. Periodicity of the height chain causes no problem because we initialize in a stationary law.
+
+\lead{Exact channel model}
+Define a channel $K$ as the direct sum of $c_i$ copies of $W_A^{\otimes i}$
+for each $0\le i\le L$. Among the branches of $W_*\otimes K$, an $A$ use with
+$i-1$ old copies yields $i$ copies. A $B$ use with $i+1$ old copies yields $i$
+copies and a noiseless 32-symbol channel by diagonal pairing. Thus
+$\id_p\otimes K\preceq_{\rm ch}\id_q\otimes W_*\otimes K$ whenever
+\begin{equation}
+ p c_i\le q(18c_{i-1}+800c_{i+1}),\qquad c_{-1}=c_{L+1}=0. \label{eq:alloc}
+\end{equation}
+Each target branch is assigned a distinct available branch, counting the
+decoded diagonal index as part of the label. All unused outputs may be
+discarded. The kept channel uses have the required independent product law.
+
+Take $v_i=(3/20)^i\sin((i+1)\theta)$, so the expression in parentheses
+applied to $v$ is $\lambda v_i$. Set $c_i=\lceil L^2v_i/\min_j v_j\rceil$.
+The relative rounding error is at most $L^{-2}$ and $\max_i c_i\le 2^{O(L)}$.
+Choosing $q=L^2$ and $p=\lfloor q\lambda/(1+L^{-2})\rfloor$ ensures
+\eqref{eq:alloc}. This proves the required upper bound for exact channels
+and therefore also for graphs. The independent return of a random pair
+requires a separate uniformity argument.
+
+\subsection{Uniform Output Independent of the Returned Pair}
+We construct a block conversion as in Section IV. Take $L$ sufficiently large and
+\[
+ m=\lceil 3\log L\rceil,\qquad q=L^2,\qquad
+ p=\lfloor q\lambda(1-5/L^2)\rfloor .
+\]
+Count a factor of $32$ when a pair is decoded. This gives the matrix $J_*$ on
+heights with upward entry $18$ and downward entry $25\cdot32=800$.
+This is the transpose of the operator in \eqref{eq:alloc}. Its right and left Perron vectors, with the same $\lambda$ as in \eqref{eq:stack}, are
+\[
+ u_i=(20/3)^i\sin((i+1)\theta),\qquad v_i=(3/20)^i\sin((i+1)\theta).
+\]
+Choose the initial height with law $\pi_i=v_i u_i/\sum_j v_j u_j$. Given
+height $i$, both terminals know it and a uniform index in $[d_i]$, where
+$d_i=\lceil L^2v_i/\min_j v_j\rceil$. Independently given $i$, they hold a
+stack of $i$ independent pairs $(X_A,Y_A)$ with $X_A$ uniform on the 32
+vertices and $Y_A$ the output of $W_A$. The sender holds the inputs and the
+receiver the observations. This specifies the block auxiliary law.
+The extra seed is uniform on $[q^m]$.
+
+The stack convention is last-in, first-out. The old observations at height $i$ can be correlated with the popped letters. What matters for return is that all pairs below the minimum height are independent of these letters conditional on the path and initial height. The path is sampled using the height alone. Consequently the random allocation below cannot bias the pairs that survive.
+
+\lead{Choose the operations}
+Given $i$, the sender chooses an allowed path $\sigma=(i=i_0,\ldots,i_m=j)$
+independently of all other data. The stack rule pops $a=i-\min_t i_t$ old
+vertices, keeps $b=j-\min_t i_t$ new vertices and completes $c$ pairs
+entirely within the block. Thus $a+b+2c=m$. Put
+\[
+ D_\sigma=18^{b+c}25^{a+c}32^c,\qquad
+ P_i(\sigma)=\prod_{t=1}^m
+ \frac{(J_*)_{i_{t-1},i_t}u_{i_t}}{\lambda u_{i_{t-1}}}
+ = D_\sigma32^a\frac{u_j}{\lambda^m u_i}.
+\]
+This is a path probability law by the right eigenvector equation.
+The left eigenvector equation gives final height law $\pi$.
+
+\lead{Allocate the uniform output}
+The receiver learns the path from the copy labels and the initial height,
+and recovers the $a$ popped vertices $z$ and the $c$ internally paired
+vertices by diagonal decoding. The latter and all copy labels encode any
+one of $D_\sigma$ indices. The $b$ surviving new vertices are sampled
+independently and uniformly. Given $j$, partition $[0,1)$ into intervals
+indexed by $(i,\sigma,z)$ of lengths $\pi_i P_i(\sigma)/(\pi_j32^a)$.
+Subdivide each equally by the $d_i q^m$ old index and seed choices.
+A point drawn uniformly in its subinterval is uniform on $[0,1)$ given $j$,
+since subinterval lengths are exactly the conditional probabilities.
+Its bin among $p^m d_j$ equal bins specifies a common output and a new index.
+At most
+\[
+ 2+\frac{p^m d_j\pi_i P_i(\sigma)}{d_i q^m\pi_j32^a}
+ =2+D_\sigma\Big(\frac p{q\lambda}\Big)^m\frac{d_jv_i}{d_i v_j}
+ \ \le\ D_\sigma
+\]
+bins meet a subinterval in positive length. Indeed, $d_jv_i/(d_i v_j)\le1+L^{-2}$,
+the product of the two factors after $D_\sigma$ is at most $1-4/L^2$, and
+$D_\sigma\ge18^m$. The sender knows the subinterval before transmission
+and conveys the local bin index with the $D_\sigma$ choices above. The receiver
+can identify the same subinterval after decoding.
+
+Conditional on the path, the popped vertices and the allocation, the untouched
+old pairs and the surviving new pairs have exactly the prescribed independent
+stack law at height $j$. In particular the copy labels do not alter $W_A$. The bin identifies a uniform common symbol and an independent uniform new index, also independent of the returned stack given the height.
+This proves the independent product return. Since $\log\max_i d_i=O(L)$,
+\eqref{eq:batch} gives one-use log size $O(L+(\log L)^2)=O(L)$ at loss
+$O(L^{-2})$. Taking $L$ of order $\eps^{-1/2}$ completes Theorem 8. 
+
+\subsection{Proof of the Mixed-Product Identity}
+
+We give the argument of \cite[Lemma~8.2]{chen} in the notation of Section VI.
+With $x,z\in\F_2^4$ put $D_{xz}=(-1)^{Q_0(x+z)}$. The polar form
+$B(x,z)=Q_0(x+z)+Q_0(x)+Q_0(z)=x_0z_1+x_1z_0+x_2z_3+x_3z_2$
+of $Q_0$
+is nondegenerate, so $D^2=16I$ by character orthogonality. Indeed,
+\[
+ (D^2)_{xz}=(-1)^{Q_0(x)+Q_0(z)}
+ \sum_{y\in\F_2^4}(-1)^{B(x+z,y)}.
+\]
+When $x\ne z$, translating $y$ by any vector on which the nonzero functional $B(x+z,\cdot)$ equals one reverses every sign. When $x=z$ there are sixteen positive terms. Thus $4I\pm D$ are positive semidefinite. For a matrix $L$
+on four-bit strings define $L^\circ_{(x,s),(z,t)}=L_{xz}$ and
+$L^\pm_{(x,s),(z,t)}=(-1)^{s+t}L_{xz}$. Both lifts preserve positivity.
+Writing $J$ for an all-ones matrix of the appropriate size, the kernels
+\[
+ K_A=J+\tfrac15\big(4(4I+D)^\pm+(16I-J)^\circ\big),
+ \qquad K_B=J+(4I-D)^\pm
+\]
+dominate $J$, have diagonals $8,4$, and vanish on the respective distinct
+nonedges. For $x\ne z$ the entries are $4(1+(-1)^{s+t}D_{xz})/5$ and
+$1-(-1)^{s+t}D_{xz}$. For $x=z$ and $s\ne t$ the first entry is zero.
+The tensor argument of Section III gives the bound $8^r4^s$.
+
+Over $\F_2$ the matrix with entries $1+Q_0(x+z)+s+t$ has ones on the
+diagonal and zeros on nonedges of $A$. Its columns lie in the span of
+$1,x_0,x_1,x_2,x_3,Q_0(x)+s$, giving rank at most six. Encode $(x,s)$ by
+$x_0+2x_1+4x_2+8x_3+16s$. Direct substitution shows that
+\[
+ E=\{0,3,13,18,21,25\}\quad\text{and}\quad F=\{0,1,4,5\}
+\]
+are independent in $A$ and $B$, respectively. The translates of $E$ by
+vector addition are cliques in $B$, and each vertex occurs six times.
+For each $B$ coordinate restrict to one such translate. Projecting away the
+restricted coordinates is injective on a code, and the remaining code
+has size at most $6^r$ by the tensor rank bound. Summing over all choices
+gives $6^s|\cC|\le32^s6^r$. The smaller of the two bounds is attained by
+pairing opposite coordinates diagonally and using $E$ or $F$ in leftover
+positions. The $18^r25^s$ copy labels yield \eqref{eq:pattern}.
+
+For completeness, the kernel argument works because $K\succeq J$ and $L\succeq J$ imply $K\otimes L-J\otimes J=(K-J)\otimes L+J\otimes(L-J)\succeq0$. On an independent set of size $m$ the restricted kernel is $dI_m$, where $d$ is the product of the diagonal constants. Testing against the all-ones vector gives $dm\ge m^2$. For the binary rank bound the restriction is an identity matrix, so its size is at most the rank of the ambient tensor power. Finally, pairing two coordinates uses the 32 diagonal pairs because a distinct pair of vertices cannot be adjacent in both complementary graphs. The two bounds cross at $r=s$, as is seen by dividing $8^r4^s$ by $6^r(32/6)^s$ to obtain $(4/3)^{r-s}$.
+
+\lead{Scope}
+Finite automata and regular languages already give a supremum representation
+of capacity \cite{clt,meiburg}. Theorem 1 expresses it through local stochastic
+constraints and Theorem 2 gives the fixed-state optimization. The graph
+spectrum gives a complementary minimum representation \cite{zuiddam}.
+The results here give increasing lower bounds. They supply no general
+computable upper error bound at a prescribed state size and do not exclude
+different bounded-variable characterizations.
+
+\section{Stationary Processes Beyond Block Resets}
+\Th{Proposition 9}{Strict enlargement of the class of witnesses}
+For every graph with two distinguishable inputs, the stationary optimization in Theorem 1 admits a finite irreducible aperiodic witness whose entropy rate is different from the uniform rate of every finite block code, even one of arbitrary length.
+
+\lead{Proof}
+Call the two inputs $0,1$. Use sender states $a,b$ and the three edges
+\[
+ a\xrightarrow{0}a,\qquad a\xrightarrow{1}b,\qquad b\xrightarrow{0}a.
+\]
+Use equality as the state relation. Distinct labels in a row are distinguishable, so \eqref{eq:test} holds. Put $\phi=(1+\sqrt5)/2$. Give the first two edges probabilities $\phi^{-1},\phi^{-2}$ and the last probability one. Start in the stationary distribution proportional to $(1,\phi^{-2})$. The receiver tracks the state exactly because the output identifies the label. The transition graph is irreducible with a self-loop, and the Perron calculation in Theorem 2 gives $H(X|U)=\log\phi$.
+
+A uniform block code of length $n$ and size $M$ would require $\phi^n=M$. Conjugating gives $(-1/\phi)^n=M$, which is impossible. Even finite time sharing with rational weights among uniform block rates cannot give this value, by clearing denominators. The observed binary process also has no deterministic block boundary across which consecutive blocks are independent. Both marginals assign positive mass to $1$, whereas consecutive ones are forbidden. 
+
+\lead{Meaning of single-letter}
+The constraints use one occurrence of $W$, a stationary joint distribution and two local updates. A proposed finite witness can be checked without specifying a block length or constructing a power graph. The prefix embedding proves one direction of equality of the suprema. Proposition 9 proves that the reverse direction cannot simply invert that embedding. The converse in Theorem 1 runs a stationary process and pays a boundary entropy cost. These facts distinguish the variational problem from a reindexing of uniform block codes.
+
+The distinction concerns the feasible objects. The optimal value still equals Shannon's regularization. Auxiliary alphabets may encode long histories, and Section III rules out a finite universal cardinality bound for exact attainment in this formulation. This is a stationary single-letter formula with unrestricted finite auxiliaries. It gives no general algorithm deciding a prescribed approximation error.
+
+\lead{Why the distinction matters}
+The local relation in Theorem 2 exposes a structural obstruction to improving a one-shot code. Only the graph of overlaps of the sender states is needed for the next argument. No decoding horizon enters the bound.
+
+\section{State Overlap and the Seven-Cycle}
+Write $H$ for the simple graph of the relation in Theorem 2, ignoring loops. For weights $w\ge0$ let $\alpha_w(H)$ be the maximum weight of an independent set.
+
+\Th{Theorem 10}{Perfect state overlap cannot increase the one-shot rate}
+If $H$ is perfect, every transition system obeying \eqref{eq:test} satisfies
+$\rho(A)\le\alpha(G)$. In particular
+\[
+ \quad 2^{C_k^{\rm ent}(C_7)}=3\quad(1\le k\le4).\quad
+\]
+\lead{Proof}
+Choose a nonzero nonnegative left Perron vector $w$. For an independent set $D$ of destination states, the incoming transitions ending in $D$ form an independent set of pairs $(u,x)$ in $H\st G$. Indeed, confusable pairs must have related destinations, and equality of destinations forces identical transitions. For a clique $K$ in $H$ at most $\alpha(G)$ of these transitions originate in $K$, by projection onto the input.
+
+A perfect graph admits a fractional covering of the vertex demands $w_u$ by cliques with total cost $\alpha_w(H)$. For integral demands this follows by replicating each vertex of the complement into a clique of size $w_u$, then optimally coloring the resulting perfect graph \cite{perfect}. Its clique number is $\alpha_w(H)$. Scaling and approximation suffice for real demands. Summing the preceding transition bound against the covering gives
+\[
+ \rho(A)w(D)=\sum_{a\in D}\sum_u w_u A_{ua}
+ \le\alpha(G)\alpha_w(H).
+\]
+Maximize over $D$. Graphs on at most four vertices are perfect, and a one-state code achieves $\alpha(G)$. 
+
+\Th{Theorem 11}{An explicit strict gap at every fixed sender size}
+Set $\tau=7\cos(\pi/7)/(1+\cos(\pi/7))=\vartheta(C_7)$ and let $\beta,\gamma$ be the other roots of $p(t)=t^3+7t^2-49t+49$. Then
+\[
+ 2^{C_k^{\rm ent}(C_7)}
+ \le \tau-\frac{2\tau}{[(2\tau)(|\beta|+\tau)(|\gamma|+\tau)]^k}.
+\]
+\lead{Proof}
+Substitution using the triple-angle identities (or the seventh roots of unity) gives $p(\tau)=0$. The rational-root test gives irreducibility. Signs at the endpoints isolate the three roots in $(-12,-11),(1,2),(3,4)$, with $\tau$ in the last interval. For an optimizing integer matrix of order $m\le k$, all eigenvalues have modulus at most $\lambda=\rho(A)\le\tau$ by Lov\'asz's bound. Its monic characteristic polynomial $f$ cannot vanish at $\tau$, since it would then vanish at the negative conjugate. The nonzero integer norm $|f(\tau)f(\beta)f(\gamma)|$ is at least one. Bounding the first factor by $(\tau-\lambda)(2\tau)^{m-1}$ and the others by $(|z|+\tau)^m$ gives the claim. 
+
+\subsection{Implications for the Seven-Cycle}
+Itty et al.~\cite{itty} construct $134753$ independent words of length ten. Thus a verified benchmark and the classical upper bound are
+\[
+ 134753^{1/10}\le\Theta(C_7)\le\tau .
+\]
+Theorem 10 implies that any witness matching even this benchmark has an imperfect overlap graph. Theorem 11 implies a logarithmic memory requirement in the number of states if the Lov\'asz value can be approached. Specifically, to achieve a growth factor at least $\tau-\epsilon$ one needs
+\[
+ k\ge \frac{\log(2\tau/\epsilon)}
+ {\log[(2\tau)(|\beta|+\tau)(|\gamma|+\tau)]}.
+\]
+In particular, if $\Theta(C_7)=\tau$, no finite stationary witness attains it. The gap in Theorem 11 vanishes as $k$ grows. Taking a supremum therefore gives no strict improvement of the unrestricted upper bound.
+
+\lead{Deriving the polynomial}
+Put $z=2\cos(\pi/7)$. Dividing the cyclotomic identity for $e^{\mathrm i\pi/7}$ by its third power and pairing reciprocal terms gives $z^3-z^2-2z+1=0$. Since $z=2\tau/(7-\tau)$, substitution and cancellation give $p(\tau)=0$. None of $\pm1,\pm7,\pm49$ is a root. The integer norm used above is the resultant of the monic polynomials $p$ and $f$. Its integrality also follows by taking the determinant of multiplication by $f$ on $\mathbb Z[t]/(p)$ in the basis $1,t,t^2$.
+
+\lead{A dimensional reduction for the lower-bound search}
+For any length-$n$ code, form a prefix automaton with a reset after $n$ symbols. Within each layer merge prefixes having identical sets of completing suffixes. The resulting labeled transitions are deterministic, since a residual set and the next symbol determine the next residual set. Use as relation the existence of two confusable prefixes reaching the two states at the same layer. Confusable extensions stay related. If they reach the same residual set, append a common completing suffix. The zero-error property forces identical extended prefixes. At reset apply the same argument with the empty suffix. Thus \eqref{eq:test} holds. For a code of size $M$ the number of states is at most $\sum_{j=0}^{n-1}\min(7^j,M,2^{7^{n-j}}-1)$, and the growth factor is $M^{1/n}$ since each return gives exactly $M$ paths. This gives a finite starting witness for the benchmark. Section IX gives a larger certified spectral radius.
+
+\section{A Computer-Assisted Lower Bound for the Seven-Cycle}
+\Th{Theorem 12}{A lower bound for the unrestricted seven-cycle}
+\[
+ \Theta(C_7)>3.258840828519477010498062307678.
+\]
+We modify Nazeeh Abdul-Hadi's length-700 construction \cite{nah}, whose growth factor lies strictly between $3.258840828519472217045278549235$ and $3.258840828519472217045278549236$. The gain is small. We give the precise data because decimal rounding can obscure it.
+
+\lead{Local exchange}
+Use zero-based indices and the unturned five-letter integers in the archived certificate. An integer $\sum_{j=0}^4 x_j7^j$ represents the indicated digits. Two integers conflict if every digit difference modulo seven lies in $\{0,1,6\}$. Write $F_i$ for factor $i$. Row 153 of book \texttt{5} is
+\[
+ F_{329}\times F_{140}\times F_{332}\times F_{140}\times F_{333}.
+\]
+Use the four subsets
+\begin{align*}
+ U&=\{24,8007,8693,8706,12029,12281\}, & V&=\{24,8007,8706,12281\},\\
+ A&=\{10708,15075\},&D&=\{6110,12277,13065,13677,15910,16046\}.
+\end{align*}
+For each prefix in $(U\times A\times V\times A)\cup(U\times D\times V\times D)$ replace the last integer $15643$ by $15685$. All other words are unchanged. There are $6\cdot4(2^2+6^2)=960$ replacements. The first four factors of each box are contained in the corresponding original factors. The only neighbor of $15685$ in $F_{333}$ is $15643$. For each of the other 1013 rows and each of the two new boxes with final singleton $\{15685\}$, some coordinate has no conflicting pair between its two factors. These are finite tests, reproduced by the checker below. Hence the changed book is independent. Within a box separation follows from the unchanged prefixes, which are also separated across the two boxes.
+
+\lead{Change in the two counts}
+In the conventions of \cite{nah}, apply the isometry
+$(a,b,c,d,e)\mapsto(a,2-c,e,b,2-d)$ modulo seven. Mark a word by the parities it can meet in the seed, with $N$ even and $A_{\rm seed}\cup D_{\rm seed}$ odd. Use bits 1 and 2 for the two contacts. Direct neighborhood tests give mask 1 on $U,V,A$, mask 2 on $D$ and $15685$, and mask 3 on $15643$. Each chosen prefix thus has only even contact. The original word meets the even class and the new one does not. The outside class consequently gains 960 words, with no change to total size. In the terminology of the original certificate the new pair is
+\[
+ (\text{total},\text{outside})=(6682859228271,\ 2171271877835).
+\]
+
+\subsection{Global Verification and Stationary Realization}
+\lead{Global separation}
+The outside class is defined by absence of even contact. The inside and outside classes of a given book are disjoint subsets of a code. These are the separation properties used for that book in the original construction. Keep the original switches, variants, and layout. We recompute the certificate from the modified factors, including the separation checks. In particular, no assumption that the global count is monotone in the outside size is needed.
+
+For clarity, split a rectangle with prefix factors $P_i$ along subfactors $S_i\subseteq P_i$. For each $j$ retain the product with $S_i$ before $j$, $P_j\setminus S_j$ at $j$, and the original factors thereafter, omitting empty products. The remaining box has the four $S_i$ as prefix factors. Replace its last factor by $(F_{333}\setminus\{15643\})\cup\{15685\}$. First apply this procedure with $U,A,V,A$, then with $U,D,V,D$ in the piece with first two factors $U,D$. This works because $F_{140}=A\sqcup D$.
+
+\lead{Integer calculation}
+Using the original verifier on this disjoint representation, products multiply counts and separated unions add counts. The 22,001 terminal rows have common length 700. Their total $M$ is the following integer, with line breaks ignored.
+{\small\begin{verbatim}
+139381175882294534856151976051285823567508215156568798378066607403603133
+804677247879639956932418853256357042551123471433241374356760776193944657
+910486977829079638678278314838902618887038435022150070956137157414590866
+466679369670538209726909530419833820715768773561880785012734823309872425
+598235792167610334712802869616832634109034701856870443551177358969287873
+\end{verbatim}}
+For $a=3258840828519477010498062307678$ direct integer arithmetic gives
+\[
+ a^{700}<10^{21000}M<(a+1)^{700}.
+\]
+Independence therefore proves Theorem 12. The prefix construction in Section VIII gives a feasible stationary witness of Theorem 2 with spectral radius $M^{1/700}$. The improvement comes from modifying the finite code. The stationary representation certifies the same rate. 
+
+\lead{Reproducing the computation}
+Extract the \href{https://raw.githubusercontent.com/nazeeh111/open-mathematics/d71ea4a4d911b7b5bdbae20b9dfc9c2e08e400ff/problems/40-shannon-capacity-c7/paper/arxiv.tar.gz}{pinned source archive} of \cite{nah}. Copy the script into the archive's \texttt{anc} directory. From there run \texttt{python3 -B C7\_Exchange.py} there with Python 3.11 or later. The script checks the source data digest and uses the original \texttt{verify.py} without changes. The argument is computer-assisted and has not been formally verified in Lean.
+
+\subsection{Explicit one-use law for the modified code}
+Let $\mathcal D$ be the verified code of size $M$, and write $N(s)$ for the number of its words beginning with a prefix $s$, including $N(\varnothing)=M$. Take as sender states the proper prefixes with $N(s)>0$. Set
+\[
+ P_U(s)=\frac{N(s)}{700M},\qquad P_{X|U}(x|s)=\frac{N(sx)}{N(s)}.
+\]
+The update appends $x$ and resets at length 700. Every nonempty state has incoming mass $N(s)/(700M)$ from its unique predecessor, and the total reset mass is $1/700$. The receiver retains the output prefix with the same length. Conditional on $s$, its law is the memoryless channel applied to $s$. Appending an output or simultaneously resetting the two prefixes preserves this joint law. Recovery at the reset follows from the independence of $\mathcal D$ in the strong power. Consequently
+\[
+  H(X|U)=\frac{1}{700M}\sum_s\sum_{x:N(sx)>0}N(sx)\log\frac{N(s)}{N(sx)}
+       =\frac{\log M}{700}.
+\]
+The last sum telescopes along each word because a complete word has count one. This construction uses the prefix embedding of Theorem 1. It makes no claim of an additional rate gain from stationarity.
+
+\section{Conclusion}
+Stationarity and one-step recovery characterize zero-error capacity with an explicit boundary cost. A fixed sender alphabet permits a finite search for the best stationary rate. The sharp memory example shows why this finite search cannot in general stop at an exact optimizer. Even integer multiplicative capacity can require unbounded memory. The proof uses the distribution of the component choices rather than only the sequence of independence numbers.
+
+Two questions remain. Does there exist a computable bound on the number of states sufficient for a prescribed positive error, as a function of the graph and the error? For the seven-cycle, can a stationary construction with unequal return lengths improve on the fixed-length exchange in Theorem 12? The finite-state strict gap in Theorem 11 is insufficient to separate the unrestricted capacity from the Lov\'asz number.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT was used to develop mathematical arguments, draft and revise proofs, search for the local code exchange, and prepare verification code and the manuscript. The numerical check in Section IX uses the original certificate and verifier of Abdul-Hadi \cite{nah}.
+
+\appendices
+
+\section{The cost of imposing functional dependencies}\label{sec:price}
+
+All alphabets are finite, all graphs nonempty and simple, and all logarithms base two. Write
+\[
+ \rate(G)=\log\Theta(G)=\sup_{n\ge1}\frac1n\log\alpha(G^{\boxtimes n}).
+\]
+Two different members of a code must be distinguishable at some coordinate, where distinguishable means distinct and nonadjacent. For vertex maps $(P_j,Q_j)_{j=1}^m$, a code is \emph{normalized} if on it $P_j^n$ determines $Q_j^n$ for every $j$. Superscripts denote word extensions and will often be suppressed. Write $\rate_{\nf}$ for the supremal normalized log-rate. Both code classes are closed under concatenation.
+
+\begin{theorem}[Exact normalization cost]\label{th:cost}
+With the infimum over all $n$ and laws of $X$ supported on independent sets of $G^{\boxtimes n}$,
+\[
+ \rate(G)-\rate_{\nf}=
+ \inf_{n,X}\left(\rate(G)-\frac{H(X)}n+
+              \frac1n\sum_{j=1}^{m}H(Q_j^n(X)\mid P_j^n(X))\right).
+\]
+The same identity holds with only uniform laws on codes.
+\end{theorem}
+\begin{IEEEproof}
+For each $j$ and each occurring word $p$, independently draw $f_j(p)$ according to the conditional law of $Q_j^n(X)$ given $P_j^n(X)=p$. Keep a word $x$ of positive probability if all its labels agree with these functions. Its survival probability is
+$w(x)=\prod_j\Pr\{Q_j^n(X)=Q_j^n(x)\mid P_j^n(X)=P_j^n(x)\}$.
+Jensen's inequality gives
+\[
+ \log\sum_x w(x)\ge \EE\log\frac{w(X)}{p_X(X)}
+ =H(X)-\sum_j H(Q_j^n(X)\mid P_j^n(X)),
+\]
+where the denominator denotes the mass at the sampled word. Some choice retains at least the expected number. The reverse bound follows from uniform laws on normalized codes.
+\end{IEEEproof}
+
+\noindent
+In particular, vanishing defects on \emph{some} near-optimal sequence suffice for extraction. A universal statement about all near-optimal sequences is stronger.
+
+\subsection{One dependency on a disjoint union of cliques}
+Write $R$ for the clique index of a vertex, so a word code is independent exactly when $R^n$ is injective on it. The maps $P,Q$ may have arbitrary finite ranges.
+
+\begin{theorem}\label{th:one}
+For the sole constraint $P^n\to Q^n$ one has
+\[
+ \rate_{\nf}=\max_{p\text{ on }V(G)}
+ \min\{H_p(R),\ H_p(P)+H_p(R\mid P,Q)\}.
+\]
+In particular this value is uniformly computable.
+\end{theorem}
+\begin{IEEEproof}
+Take a uniform codeword. Its entropy is $H(R^n)$, bounded both by $\sum_i H(R_i)$ and by $H(P^n)+H(R^n\mid P^n,Q^n)$. Subadditivity, conditioning and concavity give the claimed upper bound at the average one-letter law.
+
+For a rational law use lengths of integral type and its induced joint type on $(R,P,Q)$. For every word $p^n$ of the prescribed marginal type, draw one word $q^n$ of the conditional type given $p^n$, uniformly and independently across $p^n$. Let $N_R,N_P$ be the two marginal type sizes and $N_{R|PQ}$ the number of compatible $r^n$ per chosen pair. The expected number of chosen pairs covering any fixed $r^n$ of the marginal type equals $\mu=N_P N_{R|PQ}/N_R$, by coordinate symmetry. Coverage events from distinct $p^n$ are independent. Thus the expected number of covered words is at least
+\[
+ N_R(1-\exp(-\mu))\ge (1-\e^{-1})\min\{N_R,N_P N_{R|PQ}\}.
+\]
+Keep one witnessing pair per covered word. Each occurring triple has a representative vertex, so coordinatewise lifting is possible. The resulting code obeys the dependency. Multinomial type estimates and rational approximation finish the proof. Entropies of finite laws admit a computable uniform modulus of continuity, so a rational grid gives an algorithm. For example, couple laws at total variation $\eta$ and bound each entropy difference by $h_2(\eta)+\eta\log|\X|$ on alphabet $\X$, using the mismatch indicator.
+\end{IEEEproof}
+
+\subsection{Peng's inputs and a two-dependency reduction}\label{sec:input}
+We specify the external inputs precisely. A test consists of a nonempty finite generator set $S$, a finite set $\WW$ of reduced free-group words and a Boolean predicate $P$ on $\WW$-indexed bits. A finite action is a collection of permutations $\rho_s$ of a nonempty finite set, extended by $\rho(uv)=\rho(u)\rho(v)$. A point $i$ passes if
+\[
+ P\big((\one_{\rho(w)i=i})_{w\in\WW}\big)=1.
+\]
+Call the action perfect if every point passes. Put $L=\max(\{0\}\cup\{|w|:w\in\WW\})$, $c_0=2|\WW|+1$, and let $\WW_j$ contain all reduced words of length at most $j$. All word products below are freely reduced.
+
+We use the following two inputs from Peng~\cite[Lemmas 2.1 and 2.2]{Peng}. The reduction in Theorem~\ref{th:two} is conditional on those inputs. We do not reprove the gap or the selection lemma.
+\begin{enumerate}[label=(\roman*)]
+\item A machine effectively gives a test with a perfect action in the halting case. In the nonhalting case every action fails on a fraction at least $\gamma>0$ of its points. The gap may depend on the machine.
+\item For each test and power of two $q\ge2$ one effectively obtains a selector. Write $\TT$ for its root alphabet, $R=|\TT|$, $h=\log R$ and $u:\TT\to[q]$ for the identifier. A local table $D=(t_w,c_w)_{w\in\WW_{L+1}}$ has $t_w\in\TT$, $c_w\in[c_0]$, root $t=t_e$ and labels $v_w=(u(t_w),c_w)$. It is legal if
+\begin{equation}\label{eq:legal}
+ P\big((\one_{v_w=v_e})_{w\in\WW}\big)=1.
+\end{equation}
+Each table chooses two $k$-subsets $A,B$ of a set $J$ of $r$ slots. Over $n$ letters write $\Omega=[n]\times J$ and also $A,B$ for the combined masks. The root word is $T$. Fix the selector. For $n\ge\ell\to\infty$ consider arrays $Y,Z$ of $\ell$-bit entries on $\Omega$, arbitrary finite side information $U$ and random legal table words. The three hypotheses are
+\begin{align}
+ H(Y\mid U)&\ge nr\ell-o(n\ell),\label{eq:p1}\\
+ H(T\mid Y,Z,U)&\ge nh-o(n),\label{eq:p2}\\
+ H(Y_A\mid Z_B,U)+H(Z_B\mid Y_A,U)&=o(n\ell).\label{eq:p3}
+\end{align}
+Selected lists are read in fixed orders. The conclusion is a sequence of actions on $[n]$ with failure fraction at most $\sum_{w\in\WW}(|w|+1)/q+o(1)$.
+\end{enumerate}
+
+For completeness we recall why a perfect action supplies a useful encoding. Properly color the pairs $i,\rho(w)i$ that are distinct for $w\in\WW$ using at most $c_0$ colors, possible by the degree bound $2|\WW|$. For every root word $t$ set
+\begin{equation}\label{eq:shift}
+ t_w(i)=t(\rho(w)i),\qquad c_w(i)=\chi(\rho(w)i).
+\end{equation}
+Then \eqref{eq:legal} holds. Peng's selector uses the same rule for each type $s$ on the original record and on its right shift by $s$. Thus the fixed slot permutation $\pi(i,j)=(\rho_s i,j)$ for $j$ of type $s$ satisfies $\pi(B)=A$.
+
+\begin{theorem}[Two dependencies]\label{th:two}
+Assume the two inputs above. Even on disjoint unions of equally sized cliques, normalized log-capacity for two supplied dependencies is not uniformly upper semicomputable. Strict loss from ordinary capacity is not semidecidable in this class. Both conclusions hold on instances where either single dependency alone permits the ordinary one-letter optimum.
+\end{theorem}
+\begin{IEEEproof}
+For each selector and length parameter $\ell$, use letters $(y,z,D)$ consisting of two local arrays and a legal table. Use $(y,t)$ as the clique index. A missing root tag certifies absence of a perfect action by \eqref{eq:shift}, so first handle that decidable case separately. Otherwise ordinary log-capacity is $c=r\ell+h$. Duplicating vertices inside cliques with identical labels equalizes clique sizes without changing any attainable code size. Impose
+\begin{equation}\label{eq:two}
+ Y\longrightarrow Z,\qquad (T,Z_B)\longrightarrow Y_A
+\end{equation}
+on complete words. The first condition alone permits constant $z$. For the second alone, fix a table per root and copy the selected entries of $y$ into the selected locations of $z$ in order. Both constructions use every $(y,t)$.
+
+A perfect action gives both conditions together by taking arbitrary $Y,T$, filling tables by \eqref{eq:shift} and putting $Z_a=Y_{\pi(a)}$. Given $T$ one knows both masks and the reordering. Thus normalized capacity reaches $c$ for all parameters.
+
+Conversely, at fixed $q$ suppose all $\ell$ attain $c$ as a supremum. Choose uniform codes with $n\ge\ell$ and rate at least $c-1/\ell$ by concatenation. Injectivity gives $H(Y,T)\ge nc-n/\ell$. Consequently $H(Y)\ge nr\ell-n/\ell$ and $H(T\mid Y,Z)=H(T\mid Y)\ge nh-n/\ell$. Also $H(Y_A\mid Z_B)\le nh$. Specifying the mask and all unselected slots gives $H(Y_A)\ge nk\ell-O(n)$. Since $H(Z_B)\le nk\ell$, the other conditional entropy is $O(n)$ as well. These bounds imply \eqref{eq:p1}--\eqref{eq:p3} with constant $U$.
+
+In the nonhalting case take $q$ large enough to contradict the gap. Some parameter pair must therefore have a missing tag or strict loss. Dovetailing all pairs with a semidecision of strict loss would semidecide nonhalting. A uniform computable sequence of upper bounds converging to the normalized value would give exactly such a semidecision, by comparison with the known ceiling.
+\end{IEEEproof}
+
+{\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}\raggedright
+
+\bibitem{shannon} C. E. Shannon, \emph{The zero error capacity of a noisy channel}.
+IRE Trans. Inf. Theory, vol. 2, no. 3, pp. 8--19, 1956.
+\bibitem{lovasz} L. Lov\'asz, \emph{On the Shannon capacity of a graph}. IEEE Trans. Inf. Theory, vol. 25, no. 1, pp. 1--7, 1979.
+\bibitem{clt} N. Charpenay and M. Le Treust, \emph{Variable-Length Coding for Zero-Error Channel Capacity}. \arxiv{2001.03523}, 2020.
+\bibitem{meiburg} A. Meiburg, \emph{Bounding the Graph Capacity with Quantum Mechanics and Finite Automata}. \arxiv{2403.10985}, 2024.
+\bibitem{zuiddam} J. Zuiddam, \emph{The asymptotic spectrum of graphs and the Shannon capacity}. \arxiv{1807.00169}, 2019.
+\bibitem{yu} L. Yu, \emph{Asymptotic Nonnegative Rank and Fixed-Length Exact Common Information}. Manuscript, Secs.~II, V--VII.
+\bibitem{chen} S. Chen, S. Chen, Z. Liang, S. Mao and J. Zuoning,
+\emph{Shannon Capacity of Finite Graphs: From Finite Codes to Product Laws}. \arxiv{2612.24294}, 2026.
+\bibitem{zeiss} J. A. Zeiss, \emph{Hedetniemi's conjecture for Shannon OR-capacity: counterexamples and asymptotic separation}. \arxiv{2610.41977}, 2026.
+\bibitem{nah} N. Abdul-Hadi, \emph{A larger zero-error code for the seven-cycle}, \href{https://raw.githubusercontent.com/nazeeh111/open-mathematics/d71ea4a4d911b7b5bdbae20b9dfc9c2e08e400ff/problems/40-shannon-capacity-c7/paper/main.pdf}{preprint and ancillary certificate}, repository revision \texttt{d71ea4a4d911}, 2026.
+\bibitem{Peng} X. Peng, \emph{Noncomputability of capacity in classical multiuser channels}, \href{https://hexagonmath.org/pdf/2612.02428v1}{Hexagon 2612.02428v1}, 2026.
+\bibitem{perfect} L. Lov\'asz, \emph{Normal hypergraphs and the perfect graph conjecture}, Discrete Math. 2 (1972), 253--267.
+\bibitem{itty} N. Itty, C. D. Rosin, C. Carstensen and D. Reichman, \emph{Improved lower bounds for the Shannon capacity of odd cycles}, \arxiv{2607.21517}, 2026.
+\end{thebibliography}}
+\end{document}
+
