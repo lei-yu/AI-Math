@@ -13,15 +13,9 @@ The primary purpose of this archive is to document the capabilities and limitati
 
 ### Isoperimetry and Noise Stability
 
-1. **[Noise Stability on the Hypercube: Order 1/2](NoiseStability)**
+1. **[Relative Isoperimetry in the Five-Dimensional Cube](Isoperimetry/Cube5_Isoperimetry/)**
 
-   Lei Yu, December 14, 2026.
-
-   Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [arXiv:2611.00868](https://arxiv.org/abs/2611.00868).
-
-1. **[Exact Gaussian Isoperimetry in Infinite Product Spaces](Isoperimetry/GaussianIsoperimetry/)**
-
-   Lei Yu, December 14, 2026.
+   Lei Yu, December 26, 2026.
 
 1. **[Relative Isoperimetry in the Four-Dimensional Cube](Isoperimetry/Cube4_Isoperimetry/)**
 
@@ -31,27 +25,33 @@ The primary purpose of this archive is to document the capabilities and limitati
 
    Lei Yu, December 16, 2026.
 
-1. **[Relative Isoperimetry in the Five-Dimensional Cube](Isoperimetry/Cube5_Isoperimetry/)**
+1. **[Exact Gaussian Isoperimetry in Infinite Product Spaces](Isoperimetry/GaussianIsoperimetry/)**
 
-   Lei Yu, December 26, 2026.
+   Lei Yu, December 14, 2026.
+
+1. **[Noise Stability on the Hypercube: Order 1/2](NoiseStability)**
+
+   Lei Yu, December 14, 2026.
+
+   Earlier version: *Noise Stability on the Hypercube: Order 7/8*, October 2026. [arXiv:2611.00868](https://arxiv.org/abs/2611.00868).
 
 ### Information Theory
 
-6. **[Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel](UDCP)**
+6. **[Single-Letter Characterizations of Zero-Error Capacity and the Cost of Finite Memory](ShannonCapacity)**
 
-   Lei Yu, December 18, 2026.
-
-1. **[Asymptotic Nonnegative Rank and Fixed-Length Exact Common Information](NonnegativeRank)**
-
-   Lei Yu, December 19, 2026.
+   Lei Yu, December 20, 2026.
 
 1. **[Extremal Strong Data Processing Inequalities and $\Phi$-Ribbons](ExtremalSDPI)**
 
    Lei Yu, December 19, 2026.
 
-1. **[Single-Letter Characterizations of Zero-Error Capacity and the Cost of Finite Memory](ShannonCapacity)**
+1. **[Asymptotic Nonnegative Rank and Fixed-Length Exact Common Information](NonnegativeRank)**
 
-   Lei Yu, December 20, 2026.
+   Lei Yu, December 19, 2026.
+   
+1. **[Opposite-Order Couplings on Random Projections and Pentagon Codes for the Binary Adder Channel](UDCP)**
+
+   Lei Yu, December 18, 2026.
 
 ## AI Use and Verification
 
