@@ -1,0 +1,674 @@
+\section{The middle crossing with at most one missing face}\label{sec:joint}
+We now apply these bounds to the volume $b$ in the five-cube. We
+state the comparison hypothesis explicitly so the use of the global
+minimum can be checked.
+
+\begin{theorem}\label{thm:joint}
+Assume $I_4=M_4$ on the lower half, extended symmetrically. Suppose
+that $V=b$ in \eqref{eq:allcontact} in dimension five, with
+$0<\lambda\le1$. Then no fully active decreasing minimizer has
+zero or one missing upper face.
+\end{theorem}
+
+We prove the theorem in this section using the moment bound in
+Proposition~\ref{prop:capb}, proved in Section~\ref{sec:compressb}.
+Write $P=\lambda A_0,\ H=4.5\lambda q$. By
+\eqref{eq:one-sided}, $1/2\le q\le2/3$. The following two end
+conditions are useful in all directions with positive upper trace.
+
+\paragraph{The two contact roots.}
+For $z=\gamma_i$ set
+\[
+ f(x)=A_0(1-q-z)+4.5q x .
+\]
+Write $R(q,z),S(q,z)$ for the two solutions in $[0,1/2]$ bordering
+the component $I_4(x)>f(x)$ containing $b$. At $z=0$ use both values
+$b$. We need these definitions only for $0\le z\le .28$ here.
+The gap at $b$ is $A_0 z$. The endpoint gaps at $0,1/2$ are negative
+even in the slightly enlarged range $q\le .667$. Concavity gives
+uniqueness on either side. The endpoint inequalities of
+Section~\ref{sec:flux} and $\lambda\le1$ give
+\begin{equation}\label{eq:rootcontact}
+ r_i\le R(q,z),\qquad S_i\ge S(q,z),\qquad S_i-r_i\le A_0\sqrt z .
+\end{equation}
+For $q\le2/3$ the line at $z=0$ supports $I_4$ at $b$ and touches
+only there, by the two branch formulas. Both roots decrease as $q$
+increases at fixed positive $z$, by the sign of $x-b$. For fixed
+$q$, $R$ is decreasing and convex in $z$, and $S$ increasing and
+concave. In fact the region $I_4(x)\ge f(x)$ is convex in $(x,z)$.
+For the enlarged $q$ at the very top the continuous right-hand limit
+at $z=0$ of $R$ might be smaller than $b$. Raising $R(q,0)$ to $b$
+preserves convexity and monotonicity. For $S$ the limit is still $b$.
+
+For a price pair $(a,b')$ with nonnegative entries define
+\begin{equation}\label{eq:costroot}
+ C_{a,b'}(z)=a S(q_+,z)-(a+b')R(q_-,z)
+ \qquad(q_-\le q\le q_+).
+\end{equation}
+This is an increasing concave lower bound for
+$a(S_i-r_i)-b'r_i$. In the code \file{geometry.hpp} produces an outer
+pair of rational bounds on the roots by bisecting from $b$. Only a
+strictly verified \emph{positive} gap, with lower profile and upper
+flux, is used to move the bound inwards. At the two starting points,
+rounded respectively down and up from $b$, failure of the test returns
+the trivial outer bound on that side. Any positive gap point on the
+correct side of $b$ suffices. In particular no accuracy assumption
+about finding a root is needed.
+
+\subsection{Two integral comparisons on an outer slice}
+In either case we choose a nonmissing axis $i$ and use the notation
+of Section~\ref{sec:flux}. The identity $F=\lambda f(X)$ is exact.
+The four-dimensional sections are denoted by $D_s$. A linear combination
+of the variations and traces in these sections is denoted by
+$\Pi_s$ and its integral by $\Pi$. For instance
+\[
+ \Pi_s=a\sum_{k\ne i,j}V_k(D_s)-b'\sum_{k\ne i,j}T_k(D_s)
+                  +w V_j(D_s)-v'T_j(D_s).
+\]
+Then $\Pi$ is obtained by replacing $V_k,T_k$ by $S_k-r_k,r_k$.
+This uses the same coefficients at every height.
+
+\paragraph{An untilted comparison.}
+Suppose $p_s\ge K(X)+\Pi_s$. For an affine $B\le K$ over
+$[r_i,S_i]$ and $0<c_1<2$ define
+\[
+ D(h,c_1)=\inf_{0\le u<1}
+ \frac{1+(h-1)u^2-c_1u}{\sqrt{1-u^2}} .
+\]
+We use $h\ge c_1$. The numerator is then nonnegative because at
+$h=c_1$ it equals $(1-u)(1+(1-c_1)u)$. At $h=c_1$ the infimum is
+zero. The function $D$ is nondecreasing and concave in $h$.
+For Borel $K$ and a Borel majorant $f_+\ge f>0$, the necessary condition is
+\begin{equation}\label{eq:unt}
+ c_1(B(b)+\Pi)+
+ \int_{r_i}^{S_i}D\left(c_1+c_1\frac{K-B}{f_+},c_1\right)\dd x
+ \ \le\ A_0\big[c_1+(1-c_1)z\big].
+\end{equation}
+Indeed $W+c_1 F-c_1 B(X)-c_1\Pi_s$ is at least
+$W+c_1 F+c_1(K-B)-c_1\sqrt{FM}$. Put $u=\sqrt{F/M}$. Since
+$F\le f_+$, the last quantity dominates $D(h,c_1)\sqrt{WM}$
+with the displayed argument $h$. For $u=1$ use nonnegativity
+directly. Integrate and use $g\le\sqrt{WM}$ and $\lambda\le1$.
+One may restrict the infimum to
+$u\le\min(1,f_+/I_4)$ by \eqref{eq:basicineq}.
+
+\paragraph{A comparison allowing different coefficients at each volume.}
+In the one-face case denote the missing coordinate by $y$. In this
+paragraph set $Z_s=\int\nu_y^2\dd\mu_s$. The perimeter of $D_s$
+with vertical weight $h$ satisfies
+\[
+ p_h(s)=\int\sqrt{1-\nu_i^2+(h^2-1)\nu_y^2}\dd\mu_s
+ \ \le\sqrt{M\big(F+(h^2-1)Z_s\big)} .
+\]
+This follows from the projected unit normal in the section and
+Cauchy--Schwarz. We allow a collection of lower bounds
+\begin{equation}\label{eq:collection}
+ c_1p_h(s)\ge K(X)+\Pi_s,\qquad
+ K\ge0,\quad \mu_0,\nu_0>0,\quad
+ 4\mu_0\nu_0\ge c_1^2,\qquad \rho\le\nu_0(1-h^2).
+\end{equation}
+Only finite collections are needed. All functions of volume used in
+this comparison, including the minorant $G_*$ below, are taken Borel.
+We may discard one null set of heights common to the collection.
+The constants $\rho$ and the prices defining $\Pi_s$ are common to
+the entire collection. Other parameters, including $K$, can change.
+Choose $\tau,\sigma$ and an affine $B$ such that at every
+$x\in[r_i,S_i]$ at least one member satisfies
+\begin{equation}\label{eq:affinesafe}
+ A=\tau-\mu_0\ge0,\qquad
+ E(x)=K(x)+(\sigma-\mu_0-\nu_0)f(x)-B(x)\ge0.
+\end{equation}
+For any such member put
+\[
+ G(A,e)=\inf_{0<v\le1}\{(A-e)v+e/v\}
+ =\begin{cases}
+ A,&2e\ge A,\\
+ 2\sqrt{e(A-e)},&0\le2e<A .
+ \end{cases}
+\]
+At fixed $A$ it is concave and nondecreasing in $e$. Let $G_*(x)$
+be any nonnegative Borel function no greater than the largest admissible
+$G(A,E(x)/f(x))$. Then
+\begin{equation}\label{eq:tiltmaster}
+ \boxed{\quad
+ \Pi+\int_{r_i}^{S_i}G_*(x)\dd x\le
+ \lambda\left\{A_0\big[\sigma+(\tau-\sigma)z-\rho(1-q)\big]-B(b)\right\}.
+ \quad}
+\end{equation}
+In fact Young's inequality in \eqref{eq:collection} gives
+\[
+ \tau W+\sigma F-\Pi_s-\rho Z_s-\lambda B(X)
+ \ \ge\ A W+\lambda E(X) .
+\]
+Indeed, after the Young bound the surplus over the right side is
+\[
+ (1-\lambda)K+\big[\nu_0(1-h^2)-\rho\big]Z_s\ge0 .
+\]
+With $v=\sqrt{W/M}$ the quantity $A W+\lambda E(X)$ is
+$M(Av^2+(E/f)(1-v^2))\ge G(A,E/f)\sqrt{WM}$, also when $v=0$.
+Use the largest certified value and integrate, noting
+$\int Z_s=P(1-q)$. This proves \eqref{eq:tiltmaster}.
+
+The common prices are important. We will interpolate inequalities with
+different price vectors only after multiplying by factors that give
+one fixed vector, possibly weakening the variation coefficients
+downwards and the trace coefficients upwards. Thus the prices can be
+integrated by Fubini even when the best choice of Young's inequality
+or the vertical weight changes from one volume to another.
+
+\subsection{Ordering the other moments}
+Suppose first that no face is missing. Choose $i$ with smallest moment
+$z$ and $j$ with second smallest. Then $z\le1/5$. If $z\in[z_-,z_+]$
+and $M_0$ is a moment cap, the four remaining ordered moments lie in
+$[z_-,M_0]$ with sum at least $1-z_+$. To minimize the lower price
+from \eqref{eq:costroot}, we can impose equality of the sum to
+$\max(4z_-,1-z_+)$ by decreasing the entries in order-preserving
+fashion. A sum of concave functions with possibly different
+coefficients in the four positions has a minimum at a vertex of this
+ordered polytope. Such vertices have a block at each bound with all
+remaining entries equal. Indeed two distinct interior blocks could
+be shifted oppositely, preserving the sum. A block may be empty.
+Enumeration with one or more common entries allowed to equal an end
+bound includes the vertices having no interior block.
+This is the calculation in \file{Box::fill}. We use the ordered
+moment list only to bound the integral price. The distinguished
+direction in the sectional inequality need not have any geometric
+ordering in the original set.
+
+Now suppose only $y$ is missing. Name the horizontal moments in order
+\[
+ t\le u\le v\le w,\qquad t+u+v+w=q .
+\]
+They are positive and $w\ge q/4$.
+In the first one-face test take $i$ with moment $w$, work on a box
+$w\in[w_-,w_+]$, and impose $t\ge t_0,\ u\ge u_0\ge t_0$.
+All three remaining horizontal prices are equal and the price of $y$
+is zero. Define
+\[
+ x_1=\max(t_0,q_--3w_+),\quad
+ x_2=\max(x_1,u_0,q_--2w_+-x_1),\quad
+ x_3=\max(x_2,q_--w_+-x_1-x_2).
+\]
+Then $\sum_{j=1}^k x_j$ is at most the corresponding prefix sum of
+$(t,u,v)$ for $k=1,2,3$. For $k=1,2$ use the lower bounds on the
+entries and the caps on the remaining entries. For $k=3$, if the
+last maximum selects $x_2$ and $x_2$ comes from the sum constraint,
+then $x_1+2x_2\le q_--w_+$ since $x_2\le w_+$.
+Otherwise $x_2$ is an individual lower bound for $u,v$. In particular
+$x_j>w_+$ can be discarded as infeasible, since the successive
+individual bounds and the total capacity would then be incompatible.
+An increasing concave function has smaller sum on the $x_j$ than on
+the true entries. For a direct proof first use the functions
+$x\mapsto\min(x,d)$, whose sums are minima of the prefix sums plus
+$(3-k)d$, $0\le k\le3$. Linear interpolation of an increasing concave
+function on the finitely many entries is a constant plus a nonnegative
+linear combination of these functions and $x$. This proves the
+comparison used by \file{large.cpp} with \eqref{eq:costroot}.
+
+\subsection{The price at the two largest horizontal moments}\label{sec:supportcost}
+In the second one-face test we slice at the smallest moment $t$,
+give the second moment $u$ the distinguished price and charge all
+three other axes, including $y$, the same pair $(a,b')$.
+The payment for $y$ is $aU$, where $U=|\Omega|=S_y$.
+The estimates of the two strongest axes will use the fact that both
+traces belong to the same surface over the same support.
+
+Let $\Gamma=\partial\Omega\cap Q_4$ and write $p=\Per(\Omega;Q_4)$.
+We have
+\begin{equation}\label{eq:rangeU}
+ p=HU,\qquad \frac1H\le U\le P\sqrt{1-q}<1/2,\qquad
+ 1\le p\le\pi q\sqrt{1-q}<1.211.
+\end{equation}
+The equality is \eqref{eq:flux0} on the bottom seam. The upper
+bound on $U$ follows from \eqref{eq:basicineq}, using
+$\gamma_y=1-q$. Since $H\le3<\pi$, the ratio $I_4(x)/x$ on
+$0<x<1/\pi$ is at least $\pi$. Thus $U\ge1/\pi$, and $p\ge1$.
+The upper bound on $p$ now follows directly from $H P=\pi\lambda^2 q$.
+
+For each of the two strong axes $i$, set
+\[
+ \ell_i=|\Omega_{x_i=1}|,\qquad m_i=|\Omega_{x_i=0}|,\qquad
+ \delta_i=p^{-1}\int_\Gamma n_i^2\dd\HH^3,
+\]
+where $n$ is the outward unit normal to $\Omega$.
+In this paragraph $Z=\gamma_i$ and
+$F_i(x)=\lambda[A_0(1-q-Z)+4.5q x]$.
+At the top and bottom seams take $(x,\omega)=(r_i,\ell_i)$ and
+$(S_i,m_i)$ respectively. Slicing the corresponding trace in the
+$y$ direction gives
+\begin{equation}\label{eq:facelines}
+ F_i(x)\ \ge\ kx+\int_0^\omega
+ \sqrt{1-\big(kv/I_3(v)\big)^2}\dd v ,
+ \qquad 0\le k\le I_3(\omega)/\omega .
+\end{equation}
+Use the zero bound if $\omega=0$.
+This is \eqref{eq:layercalc} at unit weights with $L(v)=kv$,
+which is admissible by concavity. The other $y$-end is empty, and
+the bottom $y$-trace of the seam is precisely the corresponding trace
+of $\Omega$ by transversality. In particular $F_i(x)\ge\omega$.
+
+\paragraph{An upper bound from the rotation field.}
+We also use the following inequality from the supplied one-face notes,
+and give the proof for completeness.
+\begin{equation}\label{eq:faceangle}
+ F_i(r_i)\le (3\pi/2-2)\ell_i<2.713\,\ell_i .
+\end{equation}
+On a line of the graph of the upper trace write $v(s)$ for the height
+on $(0,L)$, $d=v(L-)$ and $B=(L^2+d^2)^{1/2}$.
+By \eqref{eq:angular0} we have $0\le-v'\le s/v$.
+The function $s^2+v^2$ is nondecreasing, so
+\[
+ \sqrt{1+v'^2}-1\le(-v')\sqrt{(B-v)/(B+v)}.
+\]
+Indeed the quotient of the left side by $-v'$ increases with $-v'$.
+Integrating first on compact subintervals and then taking limits
+bounds the excess by $B\int_{d/B}^1\sqrt{(1-z)/(1+z)}\dd z$.
+This is at most $B(1-d/B)(\pi/2-1)\le L(\pi/2-1)$ by monotonicity
+of the integrand. The area of the trace boundary on the zero edge of
+the graph is zero by transversality. Sum the three line estimates by
+Fubini, using subadditivity of $\sqrt{1+s}-1$ on $s\ge0$, and add
+the base area. The strict inequality follows because the upper face
+is nonmissing.
+
+\paragraph{A common-edge bound.}
+Let $i,j$ denote the two strong axes. Put
+$B_{ij}=|E_{x_i=0,x_j=1}|$, the three-dimensional volume of the
+common trace. The two orders of taking these traces agree almost
+everywhere by transversality at simultaneous seams. Apply
+\eqref{eq:diskminor} on the $j$-top along $i$.
+For a fixed pair of remaining horizontal coordinates let the height at
+$i=0$ be $v_0\in[0,1]$. The integral along $i$ is at least
+$\pi v_0^2/4$. Integrating over the other coordinates and using
+Cauchy--Schwarz gives
+\[
+ B_{ij}\le\sqrt{4r_j/\pi}.
+\]
+On the $i$-bottom use the field with $j$-component $x_j/2$ and
+$y$-component $\sqrt{1-x_j^2/4}$, all other components zero.
+It has norm one and divergence $1/2$. The $j$-top contributes
+$B_{ij}/2$, and the $y$-bottom contributes the negative of the
+integral of the square root over the support. The latter integral
+is at least $m_i-1+\sqrt3/4+\pi/6>m_i-.0434$.
+The $y$-top has zero trace. Thus
+\begin{equation}\label{eq:pairedface}
+ F_i(S_i)\ge m_i-.0434+\tfrac12\big(S_i-\sqrt{4r_j/\pi}\big).
+\end{equation}
+This bound is most useful when a large bottom projection in one
+direction coexists with a small top trace in the other.
+
+\paragraph{Sharing the perimeter of $\Omega$.}
+Enclose the two projection traces by
+$\ell_i\in[l,L]$, $m_i\in[m,M_1]$. Let $C$ be the chord of $I_3$
+on $[l,M_1]$, allowing smaller nonnegative heights at the endpoints.
+Write
+\[
+ D=\int_L^m\sqrt{1-(C(x)/I_3(x))^2}\dd x ,
+\]
+using zero for an empty interval. For any $h\ge1$, the bound
+\eqref{eq:layercalc} applied to $\Omega$, followed by Jensen's
+inequality for its anisotropic perimeter, gives
+\begin{equation}\label{eq:omeganorm}
+ p\sqrt{1+(h^2-1)\delta_i}\ \ge\ C(U)+hD,
+ \qquad p\sqrt{\delta_i}\ \ge\ m_i-\ell_i .
+\end{equation}
+The second estimate is Cauchy--Schwarz on $\Gamma$. Consider a bin
+$p_0\le p\le p_1$, and put $\xi_i=p_1\sqrt{\delta_i}$.
+For $h>1$ and $C$ with nonnegative intercept use the additional bound
+\begin{equation}\label{eq:projectionbudget}
+ \xi_i\ \ge\
+ \sqrt{\frac{\big[(C(p_1/H_*)+hD)^2-p_1^2\big]_+}{h^2-1}} .
+\end{equation}
+Here $H_*$ is an upper bound on $H$ for a nonnegative slope of $C$,
+a positive lower bound for a negative slope. The right side is
+taken as zero if $C(p_1/H_*)+hD<0$. To prove this, divide
+\eqref{eq:omeganorm} by $p$, substitute $U=p/H$, and minimize the
+resulting lower bound by taking $p=p_1$ and the indicated extreme
+curvature. For our two directions the common budget is
+$\xi_i^2+\xi_j^2\le p_1^2$, since the four normal moments on $\Gamma$
+sum to one. This last inequality couples the two calculations even
+when the two chords are quite different.
+
+\subsection{A finite lower bound for the joint price}\label{sec:coupling}
+Here are precise details of \file{support.hpp} and
+\file{coupling.hpp}. They are included to describe which relaxations
+are made and in particular which direction of rounding is safe.
+All lengths below are actual lengths in the unit cube.
+
+\begin{enumerate}
+\item Use a projection mesh of step $.001$. In a cell
+$\omega\in[\omega_0,\omega_1]$, compute the lines in
+\eqref{eq:facelines} with $k$ a downward-rounded fraction of
+$I_3(\omega_1)/\omega_1$, keeping the integral only to $\omega_0$.
+The 24 fractions, including zero and one, are in
+\file{ProjectionDB::make}. There are 188 subintervals with the cubic
+mesh of Section~\ref{sec:certpolygons}. Skip the first if it touches
+zero. The interpolants of the downward-rounded endpoint profiles
+are smaller than the true profile. At each quadrature node the code checks that
+the line height rounded up is at most the denominator rounded down.
+Hence the ratio of the affine numerator to the interpolated lower
+denominator stays in $[0,1]$ and \eqref{eq:meanlower} applies to the
+radical. The same assertion is checked for each chord of the
+projection comparison below.
+
+\item Use horizontal moment intervals $Z\in[g,h]$. Put
+$R_0=R(q_-,g)$, $S_0=S(q_+,g)$ with outward root bounds.
+We always have $S_i-2r_i\ge S_0-2R_0$.
+Only when $g\ge .165$ and
+$A_0(1-q_--g)+4.5q_- R_0$ is below the upper projection mesh cutoff
+do we refine this estimate. Otherwise we retain the elementary
+bound for every perimeter bin and every budget. The $k=0$ line and
+\eqref{eq:faceangle} ensure
+\[
+ .010\le\ell_i<.321,\qquad m_i\ge U\ge1/(4.5q_+)>.33
+\]
+when the refinement is used. These endpoint conditions are checked
+again in the program.
+
+For $\ell_i\in[l,L]$ reject the cell if a line $kx+d$ of
+\eqref{eq:facelines} has
+\[
+ d>A_0(1-q_--g)+(4.5q_--k)_+R_0 .
+\]
+This uses $r_i\le b$ when maximizing over $q$. Retain only the
+largest possibly allowed cell index and all earlier cells. For
+each retained index a nondecreasing bound on $r_i$ is
+\[
+ R_L=\min\left(R_0,\,
+ \frac{2.713L/.987-A_0(1-q_+-h)}{4.5q_-}\right)
+\]
+by \eqref{eq:faceangle}. A negative upper bound excludes that cell.
+For the bottom the analogous comparison is
+\[
+ k S_i+d\le D_0+H_+ S_i,\qquad
+ D_0=A_0(1-q_+-g),\quad H_+=4.5q_+ ,
+\]
+since $S_i\ge b$. When $k\ge H_+$ test this at $S_0$ to reject an
+impossible cell. Otherwise update the lower bound for $S_i$ using
+the line. Discard lower bounds exceeding $R_0+A_0\sqrt h$.
+
+\item For every pair of projection cells use \eqref{eq:omeganorm}
+at $h=1$ to test ranges of $p$. If $C(x)=a_0+b_0x$, the test uses
+\[
+ p(1-b_0/H_*)\ge a_0+D .
+\]
+A nonpositive coefficient with positive right side rejects the
+cell. Otherwise use the resulting lower bound when the coefficient
+and right side are positive. The quadrature has 95 subintervals.
+For bottom cells ending above $.85$, also apply
+\eqref{eq:projectionbudget} at the eight weights in
+\file{SupportLayer::initP} and use \eqref{eq:pairedface}. For the
+opposite moment round its lower endpoint down to the nearest of
+$.165,.190,.210,.230,.250$, disabling the common-edge bound below
+$.165$. With the resulting opposite upper trace bound $R'$ the
+extra price floor in this cell is
+\[
+ S_i-2r_i\ \ge\
+ \frac{m-.0434-D_0-\tfrac12\sqrt{4R'/\pi}}{H_+-1/2}-2R_L .
+\]
+
+\item For a fixed bottom cell and perimeter bin, the program
+records the largest top cell allowed by the preceding projection
+tests for each upper bound on $\xi_i$. For bottom cells ending at
+most at $.85$, it suffices to take the largest surviving index after
+the face and perimeter tests, since $\xi_i\ge m-L$ then weakens
+and $R_L$ increases. In the higher cells \file{events} stores
+successive increases in the largest index from the perimeter and
+budget tests. Clipping such an index down to the largest index
+from the face test can include spurious configurations. It still
+majorizes the index of every feasible configuration. Only the
+resulting $R_L$ enters the price at this stage.
+Taking minima over the bottom index and prefix minima over increasing
+budget bounds gives a lower bound for $S_i-2r_i$.
+
+\item Use closed bins of width at most $.006$ in $[1,1.211]$ for
+$p$. The list of upper budget bounds is increasing and ends at
+$1.211$. Given a first budget in an interval with lower endpoint
+$d$, round $\sqrt{p_1^2-d^2}$ upwards to the next available bound
+for the second budget. The code uses one extra unit before looking
+up that bound, capped at $p_1$ prior to this lookup. A pair can be
+omitted if the squares of its two upper bounds already sum to at
+most $p_1^2$ and there is a next first interval. In that case the
+next first interval has a larger first upper bound and its assigned
+second upper bound is at least as large. Thus every omitted pair
+is dominated by a retained pair. For each pair add the two
+directional lower bounds and $p_0/H_+$ for the missing direction.
+Take the minimum, denoted $C$, bounding
+$U+\sum_{i\in\{v,w\}}(S_i-2r_i)$.
+In the sums here indices are named by their moments.
+Also compute an upper bound $T$ for $r_v+r_w$ by the two root
+bounds, and a lower bound $C_2=C-T$ for
+$U+\sum_{i\in\{v,w\}}(S_i-3r_i)$.
+
+\item The two largest moments are in cells of width $\Delta$ with
+indices $j\le k$ from zero, the last interval being clipped at
+the moment cap. Group them by $s=j+k$. If the smallest moment lies
+in $[z_-,z_+]$, then
+\[
+ u\ge u_*=\max(z_-,q_--z_+-(s+2)\Delta).
+\]
+Discard $s$ for which this exceeds the known cap on $u$. For a
+fixed $s$ retain all $j\le\lfloor s/2\rfloor$ with
+$(j+1)\Delta\ge u_*$ and $s-j$ in range. Write $C_j,T_j$ for the preceding bounds at the pair $(j,s-j)$.
+The three entries of the grouped record, computed in decreasing $j$, are
+\[
+ C=\min_j C_j,\qquad C_2=\min_j(C_j-T_j),\qquad T=\max_j T_j .
+\]
+Here $C_2$ may exceed $C-T$. For the actual pair the second entry
+still bounds $U+\sum_{i\in\{v,w\}}(S_i-3r_i)$ from below.
+The resulting record for $s$ gives a lower bound for $\Pi$ of
+\begin{equation}\label{eq:tail}
+ C_{w',v'}(u_*)+
+ \max\{aC-(b'-a)T,\ aC_2-(b'-2a)T\}.
+\end{equation}
+Here $w',v'$ are the distinguished charges on $u$, to avoid
+confusion with the largest moment. The second option is used only
+for $b'\ge2a$, and always $b'\ge a$. Keeping a separate record for
+each $s$ allows different proofs of \eqref{eq:tiltmaster} to exclude
+different records at the same endpoint box.
+\end{enumerate}
+
+\subsection{Verification over continuous boxes}\label{sec:checkouter}
+We give the remaining details of the outside calculations. They
+also give an algorithm for verifying the result without trusting
+any floating-point choice of a multiplier.
+
+\paragraph{The domain of a check.}
+Use closed boxes for $(q,z)$. With the upper and lower root bounds
+$R_0,S_0$ at $z_-$ and
+$W_0\ge A_0\sqrt{z_+}$, enclose the actual endpoints of $X$ by
+\[
+ (r_i,S_i)\in [\max(0,S_0-W_0),R_0]\times[S_0,R_0+W_0].
+\]
+If this is empty or $S_0-R_0>W_0$ there is nothing to check.
+In a subrectangle $[l,L]\times[m,M_1]$ discard $m-L>W_0$.
+Otherwise prove a strict violation of the necessary condition using
+a comparison on the whole interval $[l,M_1]$ and keeping only the
+integral over $[L,m]$, taken as zero in case of overlap. If no
+comparison works, bisect one endpoint interval and require success
+on both closed children. Reaching the depth or width limit with no
+proof is an error. In particular the stopping widths are never
+treated as error tolerances on the inequalities.
+
+\paragraph{The no-face case.}
+On $[l,M_1]$ join the heights of a lower polygon $K$ from
+\file{prices.tab} at the two extremes, rounded down.
+Lower this line by the maximum of zero and its excess above $K$ at
+the intermediate grid nodes, rounding excess up. This defines
+$B\le K$, as required in \eqref{eq:unt}.
+At each integration node bound $K-B$ below by downward-rounded $K$
+less upward-rounded $B$, or zero if larger. For an upper bound on
+$f$ use the maximum at the two endpoints in $q$ with $z=z_-$.
+Interpolate these upper bounds, which works throughout each segment
+by affinity of the true flux. The nonnegative lower data for $K-B$
+can likewise be interpolated, since there are no interior knots of
+the polygon on the segment. Apply \eqref{eq:meanlower} to the
+concave function $D$ with these denominators. The values $c_1$ to
+try are in \file{OutDB::read}.
+
+For completeness the one-variable minimization in \file{radial}
+uses the sign of
+\[
+ (h-1)u(2-u^2)+u-c_1 .
+\]
+This is the sign of the derivative for $u<1$. When $h\ge1$ the
+expression is concave on $[0,1]$, negative at zero and nonnegative
+at one. When $h<1$ it is convex, with the same endpoint signs.
+For $h>c_1$ there is a single change from negative to positive.
+For $h=c_1$ the infimum on the unrestricted interval is zero,
+and the numerator factors as above. On a restricted interval with
+upper endpoint below one the derivative is nonpositive throughout
+when $h=c_1$, since $c_1<2$. Bisection thus encloses a minimizer.
+Round the numerator down and the denominator up on the last
+enclosure, replacing a negative lower bound by zero. Linear
+interpolation of lower bounds at fixed $c_1$ is safe by concavity
+in $h$, and the last node may be used beyond the table by
+monotonicity. For the optional restriction use a common upper
+bound on $f/I_4$ from the two endpoint upper ratios, capped at one.
+This follows by interpolating the upper flux and the lower profile,
+using the trivial cap at a zero of the profile. The left side of
+\eqref{eq:unt} uses the lower price from the vertex calculation.
+All terms on its right use upper rounding.
+
+\paragraph{The one-face case, slicing the largest moment.}
+Here $\rho=.33$, $\sigma=1.53$, $(a,b')=(.12,.24)$.
+In \eqref{eq:tiltprice} multiply the bound with index $k$ by
+$12/k$. For the second family of \eqref{eq:pricesq3}, namely
+family number 3, this gives exactly the required charges.
+With $h$ ranging from $.45$ to $.975$ in steps of $.015$, interpolate
+between two successive scaled inequalities at the same $h$ with
+weights $0,1/4,1/2,3/4$ on the next one. The coefficient $c_1$ is
+the corresponding combination of the scale factors, and $K$ the
+combination of the lower polygons, rounded down. Take $\nu_0$ rounded
+up from $\rho/(1-h^2)$, then $\mu_0$ rounded up from
+$c_1^2/(4\nu_0)$. Removing some choices on the grounds of their size
+is harmless. The component inequalities and the price identities
+are checked in \file{tilt_setup.hpp}. For the lower price in
+\eqref{eq:tiltmaster} use the three prefix bounds above.
+
+\paragraph{The one-face case, slicing the smallest moment.}
+Take $h=1$, $\rho=0$ and $\sigma=.86$. For a fixed three-digit
+index use the three scales $6/k$, $k=4,6,8$, of the inequalities
+from \file{prices.tab}. Fix common prices by rounding variation
+coefficients down to their minimum and trace coefficients up to
+their maximum over the three scaled choices. Interpolate adjacent
+scaled bounds with the same weights as above, retaining the
+last scale as well. This gives \eqref{eq:collection} with $c_1$
+the combined multiplier. For $d=1,.98,\ldots,.58$ take
+$\mu_0,\nu_0$ rounded up from $c_1 d/2,c_1/(2d)$ respectively.
+The code \file{low_setup.hpp} checks the price inequalities for
+each combination. Use \eqref{eq:tail} to evaluate the integral price
+for each record. In particular $v'$ is an upper charge and its
+contribution in \eqref{eq:tail} has negative sign.
+
+\paragraph{The shared test in \file{compare.hpp}.}
+At each grid node enclose $f$ by the two extreme values over the
+$(q,z)$ box, rounded outwards. For each member of the collection
+store lower nodal values of
+\[
+ J(x)=K(x)+(\sigma-\mu_0-\nu_0)f(x)
+\]
+using the correct flux bound for the sign. Their linear
+interpolants are lower bounds for fixed true values of the parameters
+on a whole grid segment. Sorting by $\mu_0$ or dropping choices only
+affects search speed. Given trial $\tau$, use only $\mu_0\le\tau$.
+Choose a proposed affine line from the largest available lower
+endpoint values of $J$ at $l,M_1$, allowing one end to be lowered.
+On each grid segment clipped to $[l,M_1]$, take a single member and
+bound the maximum excess of this line over its lower interpolant by
+the larger of the two endpoint excesses rounded up. Take the smallest
+such bound found on the segment, then lower the proposed line by
+the maximum of zero and the bounds for all segments. The result is
+$B$ in \eqref{eq:affinesafe}. This procedure avoids interpolating a
+pointwise maximum as if it were concave.
+
+For the integral on any complete elementary segment use any member
+whose two lower values for $E=J-B$ are nonnegative. Compute lower
+endpoint values of $G$ with $f$ replaced by its upper endpoint
+bounds. The exact test $2E\ge A f_+$ permits value $A$, and otherwise
+one may round $E/f_+$ down before taking the radical.
+Equation~\eqref{eq:meanlower} with the upper flux denominators
+now gives a lower mean, since $G$ is concave and nondecreasing in
+$e$. For a truncated segment the smaller endpoint bound is valid
+if the member works on the full segment. Zero remains valid
+in every case by the separate test of \eqref{eq:affinesafe}.
+Take the strongest of the certified means tried on each segment.
+For clarity, a member attaining that choice on a complete segment,
+with endpoint bounds $g_0,g_1$ for $G$ and upper fluxes $f_0^+,f_1^+$,
+provides the pointwise minorant
+\[
+ \frac{(1-t)f_0^+g_0+t f_1^+g_1}{(1-t)f_0^++t f_1^+},
+ \qquad 0<t<1 .
+\]
+Use this function on the open segment and zero at the finitely many
+breakpoints. Together with the constant bounds on truncated segments
+this gives a Borel $G_*$ in \eqref{eq:tiltmaster}. The certified mean
+itself is needed only after integration.
+On the right of \eqref{eq:tiltmaster}, take the maximizing box
+endpoints in $z,q$ and the smaller lower value of $B$ at the two
+rational bounds for $b$. If the resulting upper bound on the
+braces is negative, multiply by $.987$ with upward rounding using
+Proposition~\ref{prop:capb}. Otherwise use $\lambda\le1$.
+
+In the smallest-moment calculation, for each three-digit price
+index $k$ let $\pi_k(s)$ be the computed lower price on record $s$,
+and $\pi_k^*=\min_s\pi_k(s)$. Store the differences
+$\pi_k(s)-\pi_k^*$ exactly as integers. If $g_k$ is the largest
+certified left-minus-right gap obtained using $\pi_k^*$ on the
+current rectangle, the joint test is
+\begin{equation}\label{eq:jointlogic}
+ \min_s \max_k\{g_k+\pi_k(s)-\pi_k^*\}>15/Q .
+\end{equation}
+There is no subtraction of an uncomputed true minimum. The
+difference restores the actual \emph{lower bound} for that record.
+An index is considered only after a valid comparison has been
+computed with it. Individual or joint strict inequalities both
+exclude the whole rectangle. The choice of a different index,
+multiplier or affine line for another record is legitimate since
+one fixed true configuration must belong to at least one record.
+
+\subsection{Domains and conclusion}
+All endpoints in the next table for $q,t,u$ are in thousandths.
+The step column is the step in both $q$ and the sliced moment in
+these units, except in the first row where the moment step is two.
+For small-moment tests it is also the step for the two largest
+moments. A dash indicates no added restriction.
+\begin{center}
+\begin{tabular}{@{}lrrrcr@{}}
+\toprule
+Test & $q$ & $t$ & $u$ & Step & Initial boxes\\
+\midrule
+No missing face & $550$--$667$ & -- & -- & 1 & 11246\\
+Largest & $500$--$667$ & $\ge75$ & -- & 1 & 22482\\
+Largest & $580$--$615$ & $\ge65$ & $\ge90$ & 1 & 4589\\
+Smallest & $500$--$575$ & $0$--$75$ & -- & 1 & 5625\\
+Smallest & $575$--$580$ & $0$--$75$ & -- & $.5$ & 1500\\
+Smallest & $580$--$615$ & $0$--$44$ & -- & 1 & 1540\\
+Smallest & $580$--$615$ & $44$--$75$ & see text & $.5$ & 4340\\
+Smallest & $615$--$667$ & $0$--$75$ & -- & 1 & 3900\\
+\bottomrule
+\end{tabular}
+\end{center}
+The no-face lower cutoff follows because the five caps are
+strictly below $1/5$ up to $q=.550$. The moment of the sliced
+axis there ranges from $\max(0,1-4M_0)$ to $1/5$.
+The moment caps used by \file{none.cpp} are no smaller than the
+corresponding bounds of Proposition~\ref{prop:capb}.
+The largest-moment tests start at the lower strip endpoint divided
+by four and extend to $.28$. In the second such test the stated
+starting floor $.145$ is no larger than that quotient. In the
+smallest-moment tests discard $z_+\le q_--3M_0$ by strictness of
+the moment caps. In the penultimate row impose $u\le .090$ only
+when the box already has $t\ge .065$. The second largest-moment
+test covers all omitted configurations. The two families together
+therefore cover the closed parameter domain of interest, including
+ties between moments.
+
+The certificate \file{check.py} in \file{verification/joint}
+regenerates all the lower bounds and checks these rows. Each row
+succeeds with no unresolved box. In the no-face test the check
+requires a lower gap strictly greater than $12/Q$, and each one-face
+test requires a lower gap strictly greater than $15/Q$. These are
+strict inequalities after outward rounding. They violate
+\eqref{eq:unt} or \eqref{eq:tiltmaster}, respectively, proving
+Theorem~\ref{thm:joint} subject to the moment comparison proved
+next.\hfill$\square$

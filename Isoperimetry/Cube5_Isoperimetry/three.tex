@@ -1,0 +1,348 @@
+\section{The open three-ball branch}\label{sec:three}
+\begin{theorem}\label{thm:three}
+In dimensions four and five there is no fully active contact
+as in \eqref{eq:allcontact} at $a<V<b$.
+\end{theorem}
+Write $V=bw^3$, $81/(32\pi)<w<1$, $A=2\pi/9$. At such a contact
+$P=\lambda Aw^2$ and $q=2/3$. Three missing directions leave zero
+moment in all remaining directions, and Theorem~\ref{thm:disk} excludes exactly
+two. We combine compression and a normal energy bound with
+the global comparison \eqref{eq:allcontact}. The directory is
+\file{verification/three}.
+
+\subsection{The nonmissing moments}
+We claim for every nonmissing direction that
+\begin{equation}\label{eq:nonmiss3}
+ \gamma<7/30\quad(w\le.89),\qquad
+ \gamma<1/5\quad(w\ge.89).
+\end{equation}
+For this subsection $F=d+qx$, $d=1/3-\gamma$,
+$W$ is the density of \eqref{eq:flux0} divided by $P$, and $x$
+is normalized by $V$. Thus \eqref{eq:rescaled} holds with
+$\tau=2w/9$ and, up to $x=3$,
+\[
+ J(x)=M_4(Vx)/(Aw^2)=
+ \min\{(32\pi w x^3/81)^{1/4},x^{2/3},\sqrt{x/w},9/(2\pi w^2)\}.
+\]
+For $0<d\le.015$ use Section~\ref{sec:tiny}. When $w\ge.9$ the same
+$(c_0,T)=(1.027,2/9)$ works. When $w\le.9$ take $(1,1/5)$.
+In both dimensions $I_{n-1}(Vx)/(Aw^2)\ge J(x)$ by induction.
+The lower bound $c_0=1$ uses $w\ge81/(32\pi)$.
+The checks \file{tiny.py} in \file{joint} and \file{tiny2.py}
+here have respective margins above $.007$ and $.042$.
+
+Take $d\ge.015$, and assume the relevant bound in
+\eqref{eq:nonmiss3} fails. In the lower $w$ range (case 1)
+$d\le.1$, and in the upper range (case 2) $d\le2/15$.
+Take $0<u<1<s\le2.85$ with $J>F$ throughout $[u,s]$ and apply
+Section~\ref{sec:deform} with no protrusion. In case 1 take $p=1$,
+$H_p=0$, restoring all lost volume. In case 2 take $0\le p\le1$ and
+restrict the permitted loss by
+\[
+ Y=1-(.864/w)^3,\quad y_p=\min\{Y,1-(q/\kappa)^3\},\quad
+ H_p=\max_{0\le l\le Y}(\kappa l-1+(1-l)^{2/3}).
+\]
+The maximum is attained at $y_p$ by differentiation,
+$y_0=0$, and $V(1-y_p)\ge b(.864)^3>.1>a$. Thus exactly the same
+continuity and bottom cylinder argument applies. In both cases
+the competitor lives in $Q_n$. In case 2 the comparison is
+$I_n(V(1-y_p))\ge\lambda B_3(V(1-y_p))$, including for $n=4$.
+
+We specify the scalar estimates giving
+$\int L_p\dd t-\tau u/\lambda+H_p>0$, as needed in
+\eqref{eq:compcontr}.
+Choose $0<C<1$, $Z>0$, and set $\xi=Zd$. For $0\le x\le s$ put
+\[
+ \begin{gathered}
+ D=\frac{d(1-px/s)}F,\qquad G=\frac{Cd(1-x/s)}F,\\
+ g_p(x,z)=\frac{1+\xi+(D-G)z-\sqrt{1+(2D-D^2)z}}{\sqrt{1+z}} .
+ \end{gathered}
+\]
+At $z=F/W$ we have the identity
+\[
+ L_p+\xi W-Cd(1-x/s)=\sqrt{W(W+F)}\,g_p(x,z).
+\]
+For $x>s$ the left side is nonnegative. For $x\le u$ we certify
+$g_p\ge0$ for all $z\ge0$ by
+\[
+ 2(1-C)(1+\xi+\sqrt{\xi(2+\xi)})\ge2-d(1-u/s)/F(u).
+\]
+Indeed $D-G\ge(1-C)D$ and $D\ge d(1-u/s)/F(u)$, and the assertion
+follows by squaring and applying the arithmetic--geometric mean inequality
+to the constant and quadratic terms. For $x\in[u,s]$ it suffices
+to minorize $g_p$ by $m_p(x)\ge0$ on
+$0\le z\le((J/F)^2-1)^{-1}$, by \eqref{eq:rescaled}.
+Integration, $\int x=1$ and $\int W=\gamma$ reduce
+the sufficient condition above to
+\begin{equation}\label{eq:elastic-final}
+ E_p=\int_u^s m_p(x)\,dx-u>0,\qquad
+ d\big[C(1-1/s)-Z\gamma\big]+H_p+\tau E_p>0,
+\end{equation}
+Indeed $\sqrt{W(W+F)}\ge(\tau/\lambda)(-x')$ and $\lambda\le1$.
+
+\paragraph{Finite verification.}
+The source \texttt{elastic.cpp} works with rational boxes in $(w,d,q)$.
+The interval for case 1 is enlarged to $0.8057\le w\le0.89$
+for verification of the scalar inequalities. Use the lower endpoint of
+$w$ in the first term of $J$, the upper endpoint in the last two,
+and the upper endpoints of $d,q$ in $F$. The two tests $J>F$ at $u,s$
+suffice by concavity. On each mesh cell in $[u,s]$, take $T$ to be
+a positive lower bound on $(J/F)^2-1$ at both ends, which works
+throughout by the same argument.
+
+On that cell and a subinterval in $p$ take any $S\ge1$ and
+$D_0\in[0,1]$. The tangent inequalities for the radical and for
+$2D-D^2$ give
+\[
+ g_p\ge\frac{\alpha+\beta z}{\sqrt{1+z}},\quad
+ \alpha=1+\xi-\tfrac12(S+1/S),\quad
+ \beta=\left(1-\frac{1-D_0}S\right)D-G-\frac{D_0^2}{2S}.
+\]
+At either endpoint in $p$, the minimum of $\beta$ over $x,d,q$ is
+attained at a corner by linear-fractional dependence in each variable.
+For lower bounds $\alpha,\beta$ minimize the displayed quotient on
+$[0,1/T]$. Its derivative has the sign of $\beta(2+z)-\alpha$.
+The minimum, if interior, is $2\sqrt{\beta(\alpha-\beta)}$.
+For fixed $S,D_0$ the quotient is affine in $p$ at fixed $x,d,q,z$,
+so interpolation between the two certified endpoint bounds provides
+$m_p$ on the entire subinterval. In taking these two bounds the same
+$S,D_0$ are used for both endpoints of this cell's parameter interval.
+Alternatively the upper endpoint
+alone works since $g_p$ is nonincreasing in $p$. This alternative is
+used if the first test fails. Require both bounds to be nonnegative.
+For case 2 put $q_*=2/3$ and choose
+$q_*\le\kappa_0\le q_*w_{\min}/0.864$.
+Then $r=1-(q_*/\kappa_0)^3$ lies in $[0,Y]$ throughout the box.
+Substitution gives the affine minorant
+\[
+ H_p\ge\kappa-1+\frac4{27\kappa_0^2}
+       -\frac{8(\kappa-\kappa_0)}{27\kappa_0^3}.
+\]
+Its slope is nonnegative, so take the lower endpoints of $d,q$ in
+$\kappa$. Both inequalities in \eqref{eq:elastic-final} therefore
+reduce to affine tests at the endpoints in $p$.
+
+The code uses scale $10^8$, integer rounding outward and
+$3.14159265<\pi<3.14159266$. Floating point values only select
+$S,D_0$ and initialize integer roots checked by powers. Accepted boxes
+use $96$ to $800$ cells in $x$ and, in case 2, $6$ to $30$
+intervals in $p$. The following are the counts by initial $d$ interval.
+The smallest lower bound in \eqref{eq:elastic-final} was
+$32\cdot10^{-8}$.
+\[
+\begin{array}{c|cc|rr}
+d&C&Z&\text{case 1}&\text{case 2}\\\hline
+{[.015,.04]}&.42&2&458&1364\\
+{[.04,.06]}&.49&2&237&291\\
+{[.06,.08]}&.53&2&180&195\\
+{[.08,.10]}&.56&2&341&219\\
+{[.10,.115]}&.565&2&-&228\\
+{[.115,.13333334]}&.6&1.8&-&840
+\end{array}
+\]
+
+In \file{cell}, the lower bound on the factor
+$\eta=1-(1-D_0)/S$ is used in the numerator
+$(\eta-C)(s-x)+\eta(1-p)x$. Before subtracting the last loss in
+$\beta$, this numerator is multiplied by $d/(sF)$.
+For a nonnegative lower numerator, the lower $d$ and upper $q$ are
+used, with $F$ evaluated at these same parameters. For a negative one,
+the choices are reversed. This uses monotonicity of $d/(d+qx)$.
+The bound $\xi$ inside $g_p$ is rounded down from $Zd_-$, while the
+outside term $d[C(1-1/s)-Z\gamma]$ uses the sign of a lower bound
+on the bracket to choose an endpoint of $d$. Each test therefore
+applies to the full parameter box. This proves \eqref{eq:nonmiss3}.
+
+\subsection{The Dirichlet energy of the normal}\label{sec:energy3}
+Put $t_i=\gamma_i$, and $\mathcal E_i=\int_\Sigma
+|\nabla_\Sigma \nu_i|^2\dd\mu$ with the original surface measure.
+By \eqref{eq:energy} we have
+\begin{equation}\label{eq:cost3}
+ \sum_i\mathcal E_i=\int_\Sigma|\II|^2\dd\mu\le PH^2/2 .
+\end{equation}
+In what follows we use $dS$ for this area element. We use a normal energy comparison to derive a
+contradiction under precisely the two bounds just obtained.
+
+\paragraph{A square completion.}
+Fix $i$ and write $t=t_i$, $\nu=\nu_i$, $s=x_i$, and $u(s)$ for the
+section volume. Set $x=u(s)/V$. In section integrals write
+$d\mu_s=dS_s/\sqrt{1-\nu^2}$ for the coarea measure on the section of the
+surface. Define the following densities in the height variable.
+\[
+ F=\int(1-\nu^2)\,d\mu_s,\qquad W=\int\nu^2\,d\mu_s,\qquad
+ g=\int\nu\,d\mu_s=-u',\qquad M=\int\nu(1-\nu^2)\,d\mu_s .
+\]
+The flux identity reads
+\[
+ F=P f_t(x),\qquad f_t(x)=1/3-t+2x/3,\qquad
+ \int_0^1 W\,ds=Pt,\quad \int_0^1 F\,ds=P(1-t).
+\]
+For any bounded nondecreasing piecewise affine $\phi(x)$,
+\begin{equation}\label{eq:complete3}
+ \frac{\mathcal E_i}{H^2}\ge
+ \int_0^1 \left(2\phi W-\phi^2 F+
+                   \frac{2\phi'}{HV}\,g M\right)\,ds .
+\end{equation}
+Indeed, expand the nonnegative integral of
+$|\nabla_\Sigma\nu-H\phi(x)\nabla_\Sigma s|^2$ and integrate the cross
+term by parts, using $\Delta_\Sigma s=-H\nu$. At the $i$-seams $\nu=0$
+and at the other seams the conormal derivative of $s$ vanishes. For a
+nonsmooth height multiplier, approximate $\phi(u(s)/V)$ in
+$W^{1,1}(0,1)$ by smooth functions. The convergence is uniform and the
+derivative term is paired with $0\le M\le F$, which is bounded. The
+one-dimensional chain rule gives the claimed formula. A constant
+$\phi=t/(1-t)$ gives $\mathcal E_i/(PH^2)\ge t^2/(1-t)$. Thus a
+missing direction, with $t=1/3$, reaches at least $t/2$.
+
+\paragraph{The section variables.}
+Where $g>0$ define
+\[
+ y=W/g,\qquad z=F/g,\qquad m=M/F .
+\]
+For the directions below $t<1/3$, hence $F>0$. For $0<x\le3$ define
+\[
+ j_w(x)^2=\min\left\{
+ \frac{1}{A^2w^4},\ \frac{x}{w},\ x^{4/3},\
+ \sqrt{\frac{32\pi w x^3}{81}}\right\},
+ \qquad
+ R(x)^2=\left[1-\frac{f_t(x)^2}{j_w(x)^2}\right]_+ .
+\]
+Use $R=0$ elsewhere. Since $3b<1/2$, induction gives
+$I_{n-1}(Vx)\ge M_4(Vx)=Aw^2 j_w(x)$ on this range. Normalize $\mu_s$ to a probability
+and let $X$ denote $\nu$ under this law. Then
+$\mathbb E X=1/(y+z)$ and $T=\mathbb E X^2=y/(y+z)$.
+The sectional perimeter satisfies $p(s)^2\le F(F+W)$, so
+$T\ge R^2$ by $P\le Aw^2$. Also $T\le y^2$ by Cauchy--Schwarz.
+The key third-moment estimate is
+\begin{equation}\label{eq:third3}
+ m\ge\frac{\mathbb E X-T}{1-\mathbb E X}
+       =\frac{1-y}{y+z-1}.
+\end{equation}
+In fact $\mathbb E[(1-X)(X-a)^2]\ge0$ with
+$a=(\mathbb E X-T)/(1-\mathbb E X)$ gives
+$\mathbb E X^3\le T-(\mathbb E X-T)^2/(1-\mathbb E X)$.
+Substitute in $m=(\mathbb E X-\mathbb E X^3)/(1-T)$.
+Here $F>0$ ensures $\mathbb E X<1$.
+
+\paragraph{Two one-variable minima.}
+Choose constants $L,C$ with $B=L+2\phi\ge0$ and $D=C-\phi^2\ge0$
+everywhere. Set $G=3 f_t\phi'\ge0$. For $0<r\le R$ define
+\begin{align}
+ \mathcal D(r;B,D,G)=\min\Big\{ & B,\ 
+  \inf_{r\le v\le1}\big((B+G-D)v+D/v\big),\nonumber\\
+ &\inf_{r\le v\le1}\left(
+ \left[B+D(1/r^2-1)\right]v+G r^2\frac{1-v}{v-r^2}\right)\Big\}.
+ \label{eq:D3}
+\end{align}
+Set $\mathcal D(0;B,D,G)=0$. We claim
+$By+Dz+Gm\ge\mathcal D(r;B,D,G)$. At fixed $h=y+z-1>0$
+the lower bound from \eqref{eq:third3} is affine in $y$, and
+\[
+ \max\{1/(1+h),r^2(1+h)\}\le y\le1 .
+\]
+At the upper endpoint the bound is at least $B$. At the lower
+endpoint either $z=1/y-y$, giving the first infimum, or
+$z=y(1/r^2-1)$, giving the second. We may use any common lower
+bounds for $B,D,G$ in this comparison, by their nonnegative
+coefficients.
+
+Adding $LW+CF$ to the integrand in \eqref{eq:complete3} gives
+$g(By+Dz+Gm)$ where $g>0$, and a nonnegative quantity elsewhere.
+For $t>0$ the set where $R>0$ is traversed by the section volumes, because
+$j_w$ is concave, $j_w(1)=1>f_t(1)$, and at both extreme volumes
+the section perimeter equals the flux. More precisely the actual
+flux is at most $Aw^2 f_t(x)$, and on the open interval in question
+$I_{n-1}(Vx)$ exceeds this upper bound. Monotone substitution now yields
+\begin{equation}\label{eq:master3}
+ \frac{\mathcal E_i}{PH^2}-\frac t2\ge
+ \frac{2w}{9}\int_0^3 \mathcal D(R;B,D,G)\,dx
+ -Lt-C(1-t)-t/2 .
+\end{equation}
+
+\paragraph{Finite comparison.}
+The verifier in \texttt{energy.cpp} uses the following
+two bounds on the left side of \eqref{eq:master3}.
+\begin{align*}
+ &>0
+  &&(0.89\le w\le1,\quad 0.06666666\le t\le0.20),\\
+ &\ge h_*(t)
+  &&(0.8057\le w\le0.89,\quad 0\le t\le7/30),
+\end{align*}
+where
+\[
+ h_*(t)=\begin{cases}
+ -0.0024,&0\le t\le0.03,\\
+ \min\{0.32(t-0.03),\ 0.011,\ 0.072-0.32t\},& t>0.03 .
+ \end{cases}
+\]
+For $t\le0.0048$ the second bound follows from $\mathcal E_i\ge0$.
+For the rest it suffices to test \eqref{eq:master3} at one admissible
+choice of $\phi,L,C$ per parameter box. The supplied banks
+\texttt{bank.txt} and \texttt{lowerbank.txt} were designed by linear
+programming on finite meshes. No optimality of these choices is
+needed. The first line is the number of candidates. Each row lists
+nominal $t,w$ for search order, $L,C$, the number of knots, the knot
+indices and the values of $\phi$ there. The scale is $10^8$ except
+for counts and indices. Use linear interpolation in $x$ and constant
+continuations. The knot mesh and integration step are both $1/4000$.
+The code checks monotonicity and the inequalities $L+2\phi\ge0$,
+$C\ge\phi^2$ at every knot, which suffice on the intervening segments.
+
+On a parameter rectangle $[w_-,w_+]\times[t_-,t_+]$, the lower bound
+on $j_w^2$ takes $w_+$ in the first two branches and $w_-$ in the fourth.
+Use $t_-$ in the numerator of $f_t^2/j_w^2$. On a volume cell the
+maximum of the resulting upper bound occurs at an endpoint. Each quotient is a positive constant times
+$(1/3-t_-+2x/3)^2 x^{-\alpha}$, convex as a function of $\log x$.
+Take the smaller rounded lower bound $r$ on $R$ at the ends,
+using zero for a cell touching zero. With the selected $\phi$,
+bound $B$ below at the left end, $D$ using both ends, and $G$ by
+its value at $t_+$ and the left end, with the derivative of the
+current segment. Decreasing this last lower bound to at most $400$
+is harmless.
+
+Here are the exact tests in \eqref{eq:D3}. In the first infimum,
+put $K=B+G-D$. If $K\le D$, the minimum is $B+G$ and the comparison
+with $B$ suffices. Otherwise use the value at $r$ if $Kr^2\ge D$
+and the lower bound $2\sqrt{KD}$ in all other cases. For the second
+infimum set $E=B r^2+D(1-r^2)$. Use the value at $r$ if
+$E(1-r)\ge G r^2(1+r)$, by convexity and the right derivative there.
+In all other cases split the expression at $v-r^2$ and apply
+arithmetic--geometric mean to obtain
+\[
+ E-G r^2+2\sqrt{E G(1-r^2)}.
+\]
+A failed derivative test due to rounding simply uses the corresponding
+unconditional lower bound. Powers and divisions are rounded outwards,
+with $3.14159265<\pi<3.14159266$. Square and cube root estimates are
+adjusted by integer powers. Omitted cells contribute zero. The integral
+lower bound uses $w_-$ outside the sum and charges $Lt_++C(1-t_-)+t_+/2$.
+For an upper bound on $h_*$ take the upper bound of each affine piece
+before the minimum, splitting at $0.03$.
+
+The program uses 48 initial strips in $t$, then bisects in $t$ or $w$.
+It requires a margin greater than $100$ units of $10^{-8}$ above the
+target. All 48 strips pass on both ranges. For the higher $w$ range
+there are $3165$ accepted boxes, with minimum margin $199$ units.
+For the lower range, checked up to $t=0.23333334$, there are $23112$
+accepted boxes, with minimum margin $104$ units.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:three}]
+When all directions have positive upper traces their moments
+sum to one. When exactly one upper trace vanishes, the remaining
+$n-1$ moments sum to $2/3$. In dimension four a sum of one
+is impossible already by $4(7/30)<1$. In the higher $w$ range every positive
+trace moment is thus at least $1/15$, because the others are at
+most $1/5$. The strict first bound, with the constant test in a
+missing direction, contradicts \eqref{eq:cost3}.
+
+In the lower $w$ range, minimize $\sum_i h_*(t_i)$ for the positive
+traces subject to the indicated sum. Partition each coordinate at
+$0.03$ and use the smaller value at this shared endpoint. On the right piece lowering the value at the left endpoint preserves concavity. On each closed subinterval the resulting function is concave, so the sum is
+minimized at a vertex. All but at most one of the coordinates then
+belong to $\{0,0.03,7/30\}$. The rational enumeration in
+\texttt{vertices.py} gives minimum $1/375$ for three coordinates summing to $2/3$
+(attained at $(7/30,7/30,1/5)$), $1/3750$ for four such
+coordinates and $1/3000$ for five, attained respectively at
+$(0,7/30,7/30,1/5)$ and $(7/30,7/30,7/30,7/30,1/15)$.
+All three contradict \eqref{eq:cost3}.
+\end{proof}

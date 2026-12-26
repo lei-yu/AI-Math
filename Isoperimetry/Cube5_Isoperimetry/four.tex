@@ -1,0 +1,386 @@
+\section{The open four-ball branch and initial restrictions at the second crossing}
+\label{sec:four}
+Here $n=5$ and the induction hypothesis holds through dimension four.
+We combine two cuts with the variable compression of
+Section~\ref{sec:compressb}. The global comparison lets us join these arguments
+directly at $\tau=.17$. All programs here are in \file{verification/four}.
+
+\begin{proposition}\label{prop:elastic4}
+There is no fully active contact \eqref{eq:allcontact} in $v_*<V<a$.
+At $V=a$ a fully active contact must satisfy $\lambda>.993$ and
+\begin{equation}\label{eq:s5gap}
+  d_i=0\quad\text{or}\quad d_i>.405-q/2 .
+\end{equation}
+If at most two faces are missing there, exactly one or two are missing,
+$q<.736$, and all nonmissing moments are strictly less than $1/5$.
+\end{proposition}
+
+Write $A=B_4(V)$, $P=\lambda A$, $\tau=V/A$, $\tau_a=9/(16\pi)$.
+Thus $.1536<\tau\le\tau_a$. At an interior contact $q=3/4$, and at
+$a$ we have $2/3\le q\le3/4$. At most three upper faces can be
+missing as all moments are positive. With $m$ missing, choose a
+largest moment among the other directions. Then
+\begin{equation}\label{eq:bigg}
+ \frac{1-m(1-q)}{5-m}\le\gamma<1-q,\qquad d=1-\gamma-q>0.
+\end{equation}
+In particular in the interior $1/8\le\gamma<1/4$.
+
+For any active direction let $u(t)$ be the section volume, $z=u/V$
+and $Q(z)=d+qz$. For $0\le z\le(4/3)^4$, $Vz<1/\pi$ and
+\[
+ j(z)=\frac{I_4(Vz)}A=\min\left\{
+ z^{3/4},\ \left(\frac{9z^2}{16\pi\tau}\right)^{1/3},
+ \ \sqrt{\frac{z}{8\pi\tau^2}}\right\}.
+\]
+Write $\alpha=Q/j$, $R=\sqrt{[1-\alpha^2]_+}$, with value zero for
+$R$ at zero. By \eqref{eq:basicineq} with the traversal argument,
+\begin{equation}\label{eq:B4mass}
+ D:=\tau\int_0^{(4/3)^4}R(z)\dd z\le\lambda\gamma .
+\end{equation}
+
+\subsection{The lower end of the open branch}
+Assume $\tau\le.17$ and use the choice \eqref{eq:bigg}. In this
+subsection abbreviate $x=\gamma$.
+
+The remaining domain will be excluded by \eqref{eq:B4mass} and a second test. The latter is used only for $x\ge0.175$, $q\ge0.73$, $0<d\le0.07$. Choose
+\[
+ U=3d/2,\qquad M=9/4,\qquad \theta=0.11,
+ \qquad h(z)=(1-z/M)\mathbf 1_{[U,M]}(z).
+\]
+Suppose $R>0$ on $[U,M]$ and
+\begin{equation}\label{eq:B4angular}
+ \theta h(z)(\alpha^2+\alpha-1)_+\le Q(z)R(z)^2
+ \qquad(U\le z\le M).
+\end{equation}
+Choose $t_0$ with $u(t_0)=VU$, and write
+$\ell=1-t_0$ and $y=V^{-1}\int_{t_0}^1u(t)\,dt\le U\ell$.
+The weighted height inequality is
+\begin{equation}\label{eq:B4height}
+ \lambda(1-1/M)\le
+ \lambda(\ell-y/M)+G+(\lambda x-D)/\theta,
+ \qquad G=\tau\int_U^M\frac{h\alpha^2}{QR}\,dz .
+\end{equation}
+
+Indeed applying \eqref{eq:negative} with $\eta=\theta h/Q$ on
+$[U,M]$, and \eqref{eq:basicineq} elsewhere, gives
+$\lambda x-\lambda\theta\int h\dd t\ge D-\theta G$.
+Now $1\le z/M+h(z)$ before the cut. Integrating on that part gives
+\eqref{eq:B4height}.
+
+Let $A_T$ be the relative boundary area removed above $t_0$. The flux gives the integral of $r^2=1-\nu_i^2$ there as $P(d\ell+qy)$, and the coarea lower bound for $1-r^2$ there is $V\int_0^U R$. Since the cost of the new face is $VU$,
+\[
+ P(d\ell+qy)+V\int_0^U R\le A_T\le P+VU-I_5(V(1-y)).
+\]
+The cut may also be obtained as a limit of regular heights. Concavity of $I_5^{5/4}$ gives
+$I_5(V(1-y))\ge P(1-y)^{4/5}\ge P(1-0.81y)$ for $0\le y\le0.105$ by the secant inequality. Thus
+\[
+ \lambda\left(\ell-(0.81-q)y/d\right)\le T,
+ \qquad T=\tau\int_0^{3/2}
+ \left(1-\sqrt{\left[1-d^{1/2}\frac{(1+qv)^2}{v^{3/2}}\right]_+}\right)dv .
+\]
+Here we used $j(dv)=(dv)^{3/4}$. Maximizing the ratio of the two affine expressions in $y/\ell\in[0,U]$ gives
+\[
+ \lambda(\ell-y/M)\le
+ T\max\left\{1,\frac{1-U/M}{1-(3/2)(0.81-q)}\right\}.
+\]
+Since $x\ge\theta(1-1/M)$, the necessary consequence of \eqref{eq:B4height} and $\lambda\le1$ is
+\begin{equation}\label{eq:B4finish}
+ 1\le \frac1M+G+\frac{x-D}{\theta}+
+ T\max\left\{1,\frac{1-U/M}{1-(3/2)(0.81-q)}\right\}.
+\end{equation}
+
+\paragraph{Rational verification.}
+The program \file{check_B4.cpp} covers
+$[.125,.25]\times[.1536,.170]$ in $(x,\tau)$ with $q=.75$.
+
+Only $d>0$ is required. The limiting $d=0$ is included in the outer arithmetic bounds. Each box is excluded either by $D>x$ or by certifying \eqref{eq:B4angular}, $R>0$ on $[U,M]$ and strict failure of \eqref{eq:B4finish}. Here are the details.
+
+Use $z=w^4$, and write
+\[
+ L(w)=w^3/j(w^4)=\max\{1,(16\pi\tau w/9)^{1/3},\sqrt{8\pi}\,\tau w\},
+ \qquad \alpha(w^4)=(d/w^3+qw)L(w).
+\]
+Each term of this maximum for $\alpha$ is convex in $w>0$. Hence $R(w^4)$ is concave on its positive interval. At each node $i/N$ use the upper $\tau$, $\pi\le3.1416$, the lower $x$ and the lower $q$ below $w=1$ or upper $q$ above one, giving a lower bound for $R$. Integrate linear interpolants against $4w^3$ on cells with positive lower endpoint values and use zero on the others. The weights for the left and right endpoints of cell $i$ have common denominator $5N^4$ and numerators
+$10i^3-20i^2+15i-4$ and $10i^3-10i^2+5i-1$, respectively. The lower prefactor $\tau$ gives the bound for $D$.
+
+For $G$, include every cell meeting the possible range $[U,M]$ in $z$. On such a cell bound $\alpha$ above by the maximum of its two endpoint upper bounds. For $w\le1$ also use $\alpha\le w(2/3+q)$ on the retained range by $d\le 2z/3$. Use the left endpoint upper bound for $h$ from $1-z/M$ and the lower bound for $Q$ there, obtained using the lower $d$ and $q$. These bounds test \eqref{eq:B4angular} and give an upper sum for $G$ using the transformed integrand $4\tau h L(w)\alpha/R$ with $L$ bounded at the right endpoint. The integrand for $T$ is nonincreasing on $[0,3/2]$ since $qv\le3$ there. Use a left sum with upper $d,q,\tau$, replacing the integrand before the prefactor by one at nodes below $0.01$.
+
+The code uses integer scale $10^7$ and meshes of step $1/N$ for $N=180,600,1800$. Divisions for upper bounds are rounded up, and roots are checked by integer powers, with signed 128-bit intermediates. Failed tests trigger bisection or an explicit nonzero exit status. The cumulative run visited $80809$ boxes. Of the accepted leaves, $6191$ passed the mass test and $34214$ the cut test. The largest upper bound in the latter test was $0.9998982$.
+
+\subsection{Ratio and face flux estimates on the upper part}\label{sec:second5}
+Let $.17\le\tau\le\tau_a$. First choose a \emph{smallest} moment
+$x=\gamma\le.2$. If $\lambda\le\beta=.993$ then as in
+\eqref{eq:B4mass} we have
+\[
+ \beta x\ge\tau\int_0^{(4/3)^4}
+ \sqrt{[1-(\beta Q/j)^2]_+}\dd z.
+\]
+This fails on the two closed boxes in the following table, as checked
+in \file{mass.cpp}. Here the $\tau$ endpoints are in units of $10^{-7}$.
+\[
+ \begin{array}{ccrc}
+  10^7\tau&q& x&\text{visited boxes}\\ \hline
+ [1700000,1790494]&3/4&[0,.2]&677\\
+ {}[1790493,1790494]&[0,.8]&[0,.2]&16467
+ \end{array}
+\]
+To detail this comparison, let $C_i=B_i(V)^i/V^{i-1}$ for $2\le i\le4$
+and $k=4$. The coefficients in $j$ are
+$(C_i\tau^{i-k}/C_k)^{1/i}$, with the harmless additional constant
+branch $1/A$ and $A=C_4\tau^3$.
+
+The program encloses $10^7 C_i$ between $c_i$ and $c_i+1$ with
+\[(c_2,c_3,c_4)=(31415926,141371669,789568352).\] This follows using $3.14159265358<\pi<3.14159265360$. Throughout the paper such bounds can be checked by the alternating arctangent series in Machin's identity using terms through degrees 19 and 21.
+Each coefficient of $j$ is bounded below at the appropriate endpoint of the $\tau$ interval by its monotonicity. Use the lower numerator constant and the upper denominator constant, or the exact coefficient one when $i=k$. With $z=y^4$, the quotient is the maximum of convex functions of $y>0$, since its nonconstant power denominators give terms proportional to
+\[
+ (1-x-q)y^{-4+4/i}+q y^{4/i}.
+\]
+The constant denominator gives an affine function of $y^4$ with nonnegative leading coefficient. Use the smaller $x$ and the smaller $q$ for $z\le1$, the larger $q$ for $z>1$, clipped to $1-x_-$. Bound $R=\sqrt{[1-(\beta Q/j)^2]_+}$ below at mesh nodes. On a cell with two positive endpoint bounds use the linear interpolant integrated against $4y^3$ as in Section~\ref{sec:first}. Otherwise use zero. The mesh step is $1/N$ with $N\in\{72,156,408,900,1800\}$. All root estimates are checked by integer powers. Nonexcluded boxes are bisected until the desired strict inequality holds or the program signals a failure.
+
+We next exclude the following two ranges for any chosen direction
+with $d>0$.
+\[
+ \begin{array}{ccc}
+  \tau & q &d \\ \hline
+ [.17,\tau_a]& 3/4 & (0,.01]\\
+ \tau_a &[2/3,3/4]& (0,.405-q/2]
+ \end{array}
+\]
+In both use the lower bound $B$ on $j$ obtained at $\tau_a$. Return
+to $x=u/V$ and set
+\[
+ B(x)=\min\{x^{3/4},x^{2/3},(4\sqrt{2\pi}/9)\sqrt{x}\},
+ \quad\alpha=Q/B,\quad R=\sqrt{[1-\alpha^2]_+}.
+\]
+Then \eqref{eq:B4mass} holds with the modified $R$.
+
+\subsection{A cut followed by a dilation}
+Choose
+\[
+ U=2d,\quad M=7.42-7q-3.2d,\quad \theta=0.353,\quad
+ h(x)=(1-x/M)\mathbf 1_{[U,M]}(x).
+\]
+The checks below give $M\ge2$, $\gamma\ge\theta(1-1/M)$ and
+\[
+ \alpha<1,\qquad \theta h(\alpha^2+\alpha-1)\le QR^2
+ \quad (U\le x\le M).
+\]
+In particular the section volumes cross $VU$ and $VM$. Choose $t_0$
+with $u(t_0)=VU$. Put $\ell=1-t_0$, $y=V^{-1}\int_{t_0}^1u(t)\,dt$ and
+\[
+ G=\tau\int_U^M\frac{h\alpha^2}{Q R}\,dx,\quad
+ K=\tau\int_0^2(1-R(dz))\,dz,\quad
+ L=1-1/M-G-(\gamma-D)/\theta .
+\]
+By the angular comparison \eqref{eq:f5point} and its integration,
+\[
+ \lambda\gamma-\lambda\theta\int_0^1 h(u/V)\,dt\ge D-\theta G.
+\]
+On $[0,t_0]$ the integral of $u/(VM)$ is $(1-y)/M$.
+Retaining the term in $y$ and using $\lambda\le1$ gives
+\begin{equation}\label{eq:s5length}
+ \lambda(\ell-y/M)\ge L,\qquad 0\le y\le U\ell .
+\end{equation}
+
+We use the axial stretch comparison of the four-cube argument.
+Let $P_T$ denote the area above the cut,
+$Z=P_T-VU$ and $C=P(d\ell+qy)$.
+The flux identity gives $C=\int_{\Sigma\cap\{t>t_0\}}(1-\nu_i^2)\,dS$.
+By coarea,
+\[
+ C-Z\le V\int_0^U(1-R(x))\,dx=AdK .
+\]
+Truncate at $t_0$ and stretch the remainder by $1/(1-y)$ along the chosen
+axis. This restores the original volume and the new face stays inside the
+cube since $y\le U\ell<\ell$. The truncated region has perimeter $P-Z$
+and integral of $\nu_i^2$ equal to $P\gamma-Z+C$. Using the tangential
+Jacobian $(1-y)^{-1}\sqrt{1-(2y-y^2)\nu_i^2}$, and taking limits from
+regular heights if necessary, yields
+\[
+ P(1-y)\le P-Z-(y-y^2/2)(P\gamma-Z+C).
+\]
+After substitution and division by $Ad$ this implies
+\begin{equation}\label{eq:s5stretch}
+ \lambda(\ell-y)-\lambda\gamma y^2/(2d)-K(1-y+y^2/2)\le0.
+\end{equation}
+
+The numerical estimates give $D\ge0.9\gamma$, $L>0$, $K\le0.4$
+whenever $D\le\gamma$, and hence $\lambda\ge0.9$.
+Set $e=L/(1-U/M)$. Since $D\le\gamma$ and $G\ge0$, one has $L\le1-1/M$, hence $e\le1$.
+The left side of \eqref{eq:s5stretch} decreases in $y$.
+Substitute the upper bound $\min\{U\ell,M(\ell-L/\lambda)\}$.
+The meeting point $\ell=e/\lambda$ may exceed one. In that case
+extend the scalar expression to this point. On the extension
+$0\le U\ell\le0.144/0.9<1$.
+Before the two terms meet, the resulting derivative in $\ell$ is at most
+$\lambda-M(\lambda-K)<0$. After they meet, the derivative is at least
+$\lambda(1-U-\gamma U^2/d)>0$. At their meeting point
+$\ell=e/\lambda$ a lower bound on the expression is therefore
+\begin{equation}\label{eq:s5margin}
+ e(1-U)-\frac{2\gamma d e^2}{0.9}
+   -K\left(1-Ue+\frac{U^2 e^2}2\right).
+\end{equation}
+The strict positivity of \eqref{eq:s5margin} proved below contradicts
+\eqref{eq:s5stretch}.
+
+\subsection{Verification of the trace gap}
+For the crossing, \file{trace.cpp} uses scale $10^8$ and the bounds
+$0.17904931<\tau_a<0.17904932$ and $4\sqrt{2\pi}/9>1.114057$.
+Start with $2/3\le q\le3/4$, $0\le d\le0.072$, rounding outward.
+Discard boxes with $2d+q>0.81$ throughout. For the remaining boxes
+the program uses the following bounds, bisecting the longer side if
+the estimates are inconclusive. The verification covers positive $d$
+arbitrarily close to zero.
+
+For the integral $D$ put $x=z^4$, using a mesh of step $1/N$ on
+$[0,4/3]$. The ratio $\alpha(z^4)$ is the maximum of the three convex
+functions
+\[
+ d z^{-3}+qz,\qquad
+ d z^{-8/3}+qz^{4/3},\qquad
+ \frac9{4\sqrt{2\pi}}(d z^{-2}+qz^2).
+\]
+Use the upper $d,q$ and round $B$ down at mesh points.
+When both endpoint lower bounds for $R$ are positive, integrate the
+linear interpolant against $4z^3$. Convexity of the ratio and concavity
+of $\sqrt{1-\alpha^2}$ justify this lower sum. Else use zero.
+On cell $[(i-1)/N,i/N]$ the weights have denominator $5N^4$ and
+numerators $10i^3-20i^2+15i-4$ and $10i^3-10i^2+5i-1$, respectively.
+
+For $G$ include all cells meeting $[U,M]$ in the $x$ variable.
+The integrand in the $z$ variable, including its prefactor, is
+$4\tau h(z^4)(z^3/B(z^4))\alpha/R$. Bound $h$ above and $Q$ below
+at the left endpoint, and use the right endpoint for the increasing
+factor $z^3/B(z^4)$. For $\alpha$ use the larger of the endpoint
+upper bounds. On the relevant part with $z\le1$, the additional bounds
+$\alpha\le(q+1/2)z$ and $Q\ge d(1+2q)$ follow from $x\ge2d$.
+Check the angular condition on the same cells.
+For $K$, the ratio $d^{1/4}(1+qz)/z^{3/4}$ decreases for $0<z\le2$,
+so a left sum at the upper $d,q$ gives an upper bound.
+
+For \eqref{eq:s5margin} use the lower bound on $e$ obtained from the lower
+$L,U$ and upper $M$. The first two terms together increase in $e\in[0,1]$,
+and the last term is increasing in $Ue$ there. All arithmetic bounds use
+integer operations with signed 128-bit intermediates as needed.
+Floating point root guesses are corrected by integer comparisons.
+The run visits $6893$ boxes. The accepted leaf counts are
+$125,1296,1597,290$ at mesh sizes $N=180,480,1200,2400$, respectively.
+
+For the first row change only the lower prefactor for $D$ to
+$.17$ and take $q=.75$, $0\le d\le.01$. This gives nine visited
+nodes and respectively three and two leaves at $N=180,480$.
+This proves \eqref{eq:s5gap} at $a$ and gives $d>.01$ in the
+open branch on the stated range.
+
+\subsection{Exclusion by compression}\label{sec:elastic4}
+Use $x=u(t)/V$ and the notation of \eqref{eq:rescaled}, writing
+$F(x)=d+qx$ and $W$ for the normalized density $w$. Take $J=j$.
+Apply \eqref{eq:pchoice}--\eqref{eq:compcontr} with $r=3/4$,
+$k=4$ and no protrusion. For $0<u<1<s\le 5/2$ with $J>F$ on
+$[u,s]$ require
+\[
+ \tau r\ge .1536(q+d/s).
+\]
+This ensures $V(1-y_p)\ge v_*$ for every $p\in[p_0,1]$, since
+$V=8\pi^2\tau^4$ and
+$\tau r/K_p\ge .1536$ by $\tau\ge .17$ and
+$K_p\le\max(r,q+d/s)$. Here $H_p=K_p-1+27/(256K_p^3)$. We can use $\lambda\in[.9914,1]$
+by the stronger ratio bound just proved.
+
+\paragraph{A bound using the normal moment.}
+Fix $0<C<1$ and put
+\[
+ D=\frac{d(1-px/s)}{F},\quad v=\frac{DF}{W},\quad
+ B=2-D,\qquad c=1-C\,\frac{s-x}{s-px}.
+\]
+At $x=s,p=1$ set $c=1-C$. For $0\le x\le s$ the identity
+\[
+ L_p-Cd(1-x/s)=W\big(1+cv-\sqrt{1+Bv}\big)
+\]
+holds at almost every height. As in Section~\ref{sec:deform}, $W>0$
+almost everywhere in the active case with $d>0$.
+Partition $[u,s]$ into cells and include $[0,u]$ as an additional cell.
+On each cell $E$ take $\eta_E\ge0$ bounding
+$\sqrt{1+Bv}-1-cv$ above for all admissible $v$, and put
+$\xi=\max_E\eta_E$. By \eqref{eq:rescaled}, on $[u,s]$
+\[
+ R=\sqrt{1-(F/J)^2},\quad v\le D(1-R^2)/R^2,\quad
+ W\ge\frac{\tau}{\lambda}(-x')\sqrt{1-(\lambda F/J)^2}
+ \ge\frac{\tau}{\lambda}(-x')(1-\lambda+\lambda R).
+\]
+The last inequality uses concavity in $\lambda$. The left side
+$L_p+\xi W-Cd(1-x/s)$ is nonnegative also outside $[u,s]$.
+Let $\overline R_E$ be a lower bound on the cell average of $R$.
+Since $\int_0^1 W=\gamma$ and $\int_0^1 x=1$, it now suffices to check
+\begin{equation}\label{eq:elastic4test}
+ \lambda\left[Cd(1-1/s)-\xi\gamma+H_p\right]
+ +\tau\left[\sum_{E\subset[u,s]}|E|(\xi-\eta_E)
+    (1-\lambda+\lambda\overline R_E)-u\right]>0 .
+\end{equation}
+
+\paragraph{Verification.}
+The two tests of \texttt{elastic4.cpp} cover the following closed ranges,
+with $\tau_a=9/(16\pi)$.
+\[
+\begin{array}{c|c|c|l}
+ \tau&q&d&\text{extra restrictions}\\\hline
+ [0.17,\tau_a]&3/4&[0.01,0.125]&\text{none}\\
+ \tau_a&[2/3,3/4]&[0.03,0.134]&
+ 2d+q\ge0.81,\quad 3d+5q\le4,\\
+ &&&d+q\le0.8\ \text{or}\ q\ge0.736
+\end{array}
+\]
+For each box in $(d,q,\tau)$ take the lower profile using the upper
+$\tau$, and the upper flux using the upper $d,q$. Locate $u$ and
+a trial right endpoint by bisection on $[0,1]$ and $[1,5/2]$.
+Multiply the trial right endpoint by $0.9975$ to obtain $s$, rounding
+down. Check the strict gap $J>F$ at each mesh point, sufficient by
+concavity. Take $C=0.44+d_-+d_+$, with subscripts denoting box
+endpoints. Cover $[\min(1,(r-q_+)s/d_+),1]$ in $p$ by bisection.
+The mesh in $x$ divides $[u,s]$ using the fractions
+$3z^2-2z^3$ at $z=i/N$, with $128\le N\le3200$.
+
+For a cell $E=[x_0,x_1]\subset[u,s]$ take nondecreasing lower
+bounds $J_i$ for the two endpoint profiles and write $R_i$ for
+the corresponding lower bounds on $R$. Interpolate the lower
+$J_i$ and upper fluxes linearly. The ratio of these interpolants
+is a weighted average of the endpoint ratios with weights
+$(1-t)J_0,tJ_1$ at fraction $t$. By concavity of $\sqrt{1-z^2}$
+one can use
+\[
+ R\ge R_*=\min(R_0,R_1),\qquad
+ \overline R_E=R_*+\frac{J_0}{2J_1}|R_0-R_1|.
+\]
+Bound $D$ above at lower $x,p,q$ and upper $d$, and below at
+the opposite corner. Use upper $B$ and lower $c$ (the latter at
+lower $x$, upper $p$). Maximize $\sqrt{1+Bv}-1-cv$ on
+$[0,D_+(1-R_*^2)/R_*^2]$, taking an infinite upper limit on $[0,u]$
+or if $R_*=0$. If $B\le 2c$ the maximum is zero. Otherwise use the
+smaller of the upper limit and $(B^2-4c^2)/(4Bc^2)$, the latter giving
+$(B-2c)^2/(4Bc)$. Since $c\ge0.29$ and $B\le2$, the stationary point
+is below six, so capping the upper limit at $100$ is harmless.
+Use lower $d$, upper $\gamma$, and lower $\kappa$ for $H_p$, which
+is nondecreasing. The remaining expression in \eqref{eq:elastic4test}
+is affine separately in $\lambda,\tau$, so check endpoint values.
+
+The scale is $10^8$, using $\pi<3.14159266$,
+$0.17904930<\tau_a<0.17904932$, outward rounding and signed
+128-bit products where needed. Trial roots are checked by integer
+powers. The two tests respectively visit $5593$ and $52714$ boxes,
+with $2854$ and $25359$ certified leaves apart from parameter
+exclusions. The smallest certified lower bound in each test is
+$26\cdot10^{-8}$.
+
+\paragraph{Counting.}
+Apply this with the choice \eqref{eq:bigg}. In the open branch
+$0<d\le1/8$. This is excluded by the first row of the flux test
+and the first row of the compression test when $\tau\ge.17$.
+The lower end of the branch was already excluded.
+
+At $a$, if $m\le2$ then $\gamma\ge(2q-1)/3$, so $3d+5q\le4$.
+By \eqref{eq:s5gap} we have $2d+q>.81$, in particular $d>.03$.
+If $q\ge.736$ then $d\le(4-5q)/3<.134$, and if $\gamma\ge.2$
+then $d\le.8-q<.134$. Each alternative is excluded by the second
+compression test. With $m=0$ the largest moment is at least $.2$.
+This proves Proposition~\ref{prop:elastic4}.\hfill$\square$
+

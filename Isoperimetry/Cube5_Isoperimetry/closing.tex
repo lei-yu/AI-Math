@@ -1,0 +1,68 @@
+\section{Assembly of the proof and equality}\label{sec:assembly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use induction in $n$ for both assertions. The interval was dealt
+with in Section~\ref{sec:common}. Suppose the result holds in every
+smaller dimension, and let $2\le n\le5$. Denote the first transition
+in dimension $n$ by $v_n$, so that $(v_2,v_3,v_4,v_5)=(c,b,a,v_*)$.
+Apply \eqref{eq:allcontact}. We first show the following implication
+without assuming that $\lambda=1$.
+\[
+ \left.\begin{array}{c}
+  v_n\le V\le c,\quad\text{contact at }V\\
+  \text{all coordinates active}
+ \end{array}\right\}
+ \ \Longrightarrow\
+ V=v_n,\quad P=B_n(v_n),\quad E\text{ is a corner }n\text{-ball}.
+\]
+The case $H=0$ gives a slab as in Section~\ref{sec:common} and is
+incompatible with the hypothesis. For $H>0$ the reflections and
+stability in that section allow us to orient \emph{this very
+minimizer} so it is decreasing. For $n=2$ it has constant positive
+curvature and hence is the corner disk. In higher dimensions use
+the following exhaustive list.
+
+\begin{enumerate}[label=(\roman*),leftmargin=2.3em]
+\item At $V=b$, the cases $m=0,1$ are excluded by
+Proposition~\ref{prop:caplower} in dimensions three and four
+and by Theorem~\ref{thm:joint} in dimension five. The case $m=2$
+is excluded by Theorem~\ref{thm:disk}. If $m\ge3$, each of the
+$m$ moments is $1-q\ge1/3$. Positivity of all moments forces
+$n=m=3$ and $q=2/3$. All upper faces are then missed. Reflection
+in the lower faces and Euclidean isoperimetry give $P\ge B_3(b)$,
+which must be equality. The equality case in Euclidean space and
+the reflections give exactly the corner ball.
+\item On $b<V\le c$, use Theorem~\ref{thm:last} in all three
+dimensions.
+\item For $n=4,5$ use Theorem~\ref{thm:three} on $a<V<b$.
+At $V=a$ use Proposition~\ref{prop:first} for $n=4$
+and Theorem~\ref{thm:second} for $n=5$.
+\item For $n=5$ use Proposition~\ref{prop:elastic4} on $v_*<V<a$
+and Proposition~\ref{prop:first} at $V=v_*$.
+\end{enumerate}
+This proves the implication. It is important in (i) that the
+lower-dimensional application of Proposition~\ref{prop:caplower}
+uses only the already established sectional profile. Likewise, the
+slab rigidity used in Theorem~\ref{thm:disk} is in dimension $n-2$.
+
+If $\lambda<1$, no minimizer at a contact in $[v_n,c]$ could be
+independent of a coordinate. Such a product has perimeter at least
+$I_{n-1}(V)=M_{n-1}(V)=M_n(V)$. The implication just proved rules
+out full activity as well. Thus $\lambda=1$, and the upper competitors
+together with \eqref{eq:allcontact} prove the profile everywhere.
+
+Now every volume in $[v_n,c]$ is a contact, so the same implication
+applies to any fully active minimizer there. If a coordinate is
+inactive, its removal gives a minimizing set in $Q_{n-1}$ by equality
+of the two profiles there. By induction this gives exactly the
+products corresponding to the winning indices $k\le n-1$.
+For $0<V<v_n$ the smooth contact with $B_n$ gives $H>0$ and
+\eqref{eq:energy} with $k=n$. Since $|\II|^2\ge H^2/(n-1)$,
+equality holds pointwise and the umbilic case of
+Section~\ref{sec:common} gives the corner ball. For $c<V\le1/2$
+the profile is locally constant, including at $1/2$ by symmetry.
+Equation~\eqref{eq:support} forces $H=0$ and $\II=0$, hence a
+single slab. The constructed competitors realize all the listed
+possibilities, and complementation gives the rest. This closes the
+induction.
+\end{proof}

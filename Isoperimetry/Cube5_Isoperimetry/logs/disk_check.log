@@ -1,0 +1,74 @@
+Checking check_radial
+Heat integral < 497049586486 units of 1e-12
+62 rectangles certified. Minimum margin times 1e8 rounded down: 12309
+Checking branch
+coarse polynomials 14
+w<=.979, leaves 5
+lambda<=.99, leaves 2
+w in 979/1000 123/125 U>= 37/50 leaves 3
+w in 123/125 247/250 U>= 151/200 leaves 2
+w in 247/250 993/1000 U>= 767/1000 leaves 2
+w in 993/1000 1 U>= 39/50 leaves 2
+Checking initial
+projection 12800 13334 6800 6840 margin times 10^8 rounded down 22486
+projection 12800 13000 6840 7200 margin times 10^8 rounded down 310979
+Checking slices
+single 0 316 840 1000 200 312 8 leaves 124 minimum integer gap 38565
+single 0 316 840 1000 312 316 8 leaves 185 minimum integer gap 186730
+single 0 310 800 840 260 310 5 leaves 264 minimum integer gap 16397
+single 0 300 780 800 260 300 5 leaves 74 minimum integer gap 328116
+single 4 316 615 840 310 316 5 leaves 315 minimum integer gap 47195
+single 4 310 596 800 260 310 5 leaves 1082 minimum integer gap 1502
+double 60 452 615 840 310 316 18 leaves 51 minimum integer gap 927064
+double 60 443 596 800 300 310 18 leaves 60 minimum integer gap 25358
+double 40 429 596 780 260 300 12 leaves 277 minimum integer gap 88264
+Checking fibers
+base 914 range 684 800 b cap 1000 T cap 0 leaves 5534
+base 902 range 684 750 b cap 840 T cap 0 leaves 2895
+base 885 range 684 690 b cap 615 T cap 0 leaves 258
+base 882 range 690 700 b cap 596 T cap 0 leaves 517
+base 881 range 700 740 b cap 596 T cap 0 leaves 1505
+base 885 range 684 690 b cap 840 T cap 18 leaves 846
+base 882 range 690 700 b cap 800 T cap 18 leaves 1106
+base 881 range 700 740 b cap 780 T cap 12 leaves 4601
+Checking radial
+pointwise group 1 leaves [232, 243, 259, 258]
+pointwise group 2 leaves [265, 241, 261, 267]
+pointwise group 3 leaves [312, 262, 275, 270]
+pointwise group 4 leaves [373, 326, 340, 256]
+pointwise group 5 leaves [201, 182, 199, 188]
+pointwise group 6 leaves [235, 212, 236, 223]
+pointwise group 7 leaves [242, 224, 219, 232]
+pointwise group 8 leaves [233, 232, 241, 229]
+pointwise group 9 leaves [437, 322, 339, 275]
+pointwise group 10 leaves [227, 249, 252, 242]
+pointwise group 11 leaves [263, 232, 250, 231]
+pointwise group 12 leaves [224, 253, 255, 243]
+pointwise group 13 leaves [211, 242, 271, 248]
+pointwise group 14 leaves [262, 254, 249, 253]
+parameter range 171/250 69/100 177/200 0 leaves 1 groups [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0] margin times 10^9 rounded down 806576
+parameter range 69/100 7/10 441/500 0 leaves 3 groups [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1] margin times 10^9 rounded down 202680
+parameter range 7/10 18/25 881/1000 0 leaves 8 groups [2, 0, 0, 0, 0, 0, 0, 2, 0, 1, 0, 2, 1, 0] margin times 10^9 rounded down 78259
+parameter range 18/25 37/50 881/1000 0 leaves 2 groups [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0] margin times 10^9 rounded down 1477772
+parameter range 171/250 18/25 451/500 1/200 leaves 5 groups [1, 0, 0, 0, 0, 0, 1, 1, 0, 2, 0, 0, 0, 0] margin times 10^9 rounded down 200834
+parameter range 18/25 37/50 451/500 1/200 leaves 2 groups [0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0] margin times 10^9 rounded down 2447604
+parameter range 37/50 3/4 451/500 0 leaves 10 groups [0, 0, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] margin times 10^9 rounded down 104848
+parameter range 171/250 18/25 457/500 1/125 leaves 3 groups [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0] margin times 10^9 rounded down 482223
+parameter range 18/25 3/4 457/500 1/125 leaves 1 groups [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0] margin times 10^9 rounded down 504430
+parameter range 3/4 4/5 457/500 0 leaves 4 groups [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0] margin times 10^9 rounded down 1328082
+Checking monotone
+inverse-scale derivative, group 1 upper (in units of 10^-9) -296022354
+inverse-scale derivative, group 2 upper (in units of 10^-9) -614829422
+inverse-scale derivative, group 3 upper (in units of 10^-9) -2023983300
+inverse-scale derivative, group 4 upper (in units of 10^-9) -2389137892
+inverse-scale derivative, group 5 upper (in units of 10^-9) -2659823213
+inverse-scale derivative, group 6 upper (in units of 10^-9) -90308260
+inverse-scale derivative, group 7 upper (in units of 10^-9) -101283154
+inverse-scale derivative, group 8 upper (in units of 10^-9) -129692641
+inverse-scale derivative, group 9 upper (in units of 10^-9) -2914889998
+inverse-scale derivative, group 10 upper (in units of 10^-9) -280724758
+inverse-scale derivative, group 11 upper (in units of 10^-9) -551356261
+inverse-scale derivative, group 12 upper (in units of 10^-9) -255082580
+inverse-scale derivative, group 13 upper (in units of 10^-9) -353191269
+inverse-scale derivative, group 14 upper (in units of 10^-9) -999651450
+PASS. Disk fibers at b and on the three-ball branch.

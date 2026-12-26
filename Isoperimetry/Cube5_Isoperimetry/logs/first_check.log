@@ -1,0 +1,8 @@
+check_first.py
+mass boxes 2038
+ratio boxes 96
+length boxes 18 rounded up by 1e-6 982424
+check_first5.py
+Leaves {('height', 300): 585, ('height', 900): 356, ('height', 1800): 59, ('mass', 300): 5645, ('mass', 900): 1, ('mass', 1200): 3917} total 10563
+Largest height bound, units of 1e-9 rounded up 997997350
+PASS. Smallest crossing for n = 4, 5.

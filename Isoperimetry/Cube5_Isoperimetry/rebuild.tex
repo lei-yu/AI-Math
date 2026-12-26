@@ -1,0 +1,73 @@
+\clearpage
+\section{Reproducibility of the finite inequalities}\label{app:verification}
+The geometric arguments produce inequalities on closed parameter
+ranges. The accompanying programs certify the finite bounds invoked
+in the text. Each group has its own entry point. The files in
+\file{logs} record an earlier run on the verification sources included
+here. They are provided for comparison and are never inputs to the
+mathematical tests.
+
+\paragraph{Environment.}
+The recorded run used Python 3.12.14 with assertions enabled and
+GCC 14.2.0 with C++20, signed 128-bit integer support and
+undefined-behavior checks. The constant denoted $\beta$ in
+Section~\ref{sec:compressb} is named \file{beta_bound} in
+\file{joint/mass.cpp} to avoid a conflict with the standard library.
+From the directory containing \file{Cube5.tex}, for example, the
+first group can be run with
+\begin{verbatim}
+CXX=g++ JOBS=3 python3 -B verification/joint/check.py
+\end{verbatim}
+The package also includes \file{verify.py} to run all eight groups
+in sequence. Keep the subdirectories of \file{verification} intact.
+The paths in the first column are relative to that directory.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Entry point & Main estimates & Recorded output\\ \midrule
+\file{joint/check.py} & Five dimensions at $b$ & \file{joint_check.log}\\
+\file{joint/lower.py} & Lower dimensions at $b$ & \file{joint_lower.log}\\
+\file{disk/check.py} & Circular fibers & \file{disk_check.log}\\
+\file{three/check.py} & Open three-ball branch & \file{three_check.log}\\
+\file{last/check.py} & Disk branch and $c$ & \file{last_check.log}\\
+\file{first/check.py} & First transitions & \file{first_check.log}\\
+\file{four/check.py} & Four-ball branch and $a$ & \file{four_check.log}\\
+\file{crossing/check.py} & Remaining tests at $a$ & \file{crossing_check.log}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\paragraph{What the arithmetic establishes.}
+For subdivision arguments, a terminal box must either be excluded by
+a necessary condition or satisfy the required bound on the whole
+box. Both children include the common endpoint. Mesh widths set the
+resolution at which a bound is attempted. In the strict tests, a
+positive lower bound after outward rounding is required. Trial
+roots used for integer bounds are corrected by integer powers.
+Coefficients proposed by numerical searches are checked as data
+against the stated inequalities. No optimization solver is required
+to validate those coefficients.
+
+\paragraph{Reading the logs.}
+All eight groups completed in the recorded run. For example the
+eight outer comparisons in Section~\ref{sec:checkouter} together
+use $55\,222$ initial boxes, counting overlaps. Each row reports
+zero failures. For a joint exclusion, a logged margin of $16$ in
+units of $10^{-8}$ may simply record that the required threshold
+of $15$ was exceeded. Such entries cannot be interpreted as the
+least actual gap between geometric perimeters. Appendix~\ref{app:height}
+can be checked separately with \file{supplement/height.py}.
+The numerical checks concern the implemented scalar inequalities.
+The geometric reductions and their correspondence to the programs
+remain mathematical parts of the proof requiring independent review.
+
+\section*{Disclosure of generative AI use}\label{sec:ai}
+\addcontentsline{toc}{section}{Disclosure of generative AI use}
+ChatGPT (OpenAI) was used extensively to develop proof strategies,
+derive estimates, write and review verification programs, and
+identify possible gaps in the arguments. It also drafted and revised
+the text, prepared the figure and helped compile the references.
+The eight recorded runs concern the finite inequalities only.
+The geometric arguments and the correspondence between the proof
+and the code still require independent review.

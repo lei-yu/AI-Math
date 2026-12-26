@@ -1,0 +1,502 @@
+\section{Moment bounds by variable compression}\label{sec:compressb}
+We cut a region, compress it along one coordinate and attach a
+rounded cap. We use this deformation both at $b$ and at other
+volumes. In this section use the
+directory \file{verification/joint}.
+
+\begin{proposition}\label{prop:capb}
+Under the hypotheses of Theorem~\ref{thm:joint} on the volume and
+ratio and full activity, with no restriction on $m$, one has $\lambda>.987$. Every
+nonmissing moment is strictly below the cap in the following table,
+in units of $10^{-3}$ for both $q$ and the cap. Intervals are closed
+and both bounds hold at a shared endpoint. The range is always
+intersected with $1/2\le q\le 2/3$.
+\[
+\begin{array}{cc|cc|cc}
+ 10^3 q&\text{cap}& 10^3 q&\text{cap}& 10^3 q&\text{cap}\\ \hline
+500\text{--}510&150&545\text{--}550&199&575\text{--}580&262\\
+510\text{--}520&160&550\text{--}561&233&580\text{--}583&260\\
+520\text{--}530&166&561\text{--}565&240&583\text{--}586&262\\
+530\text{--}538&170&565\text{--}570&250&586\text{--}615&\text{below}\\
+538\text{--}545&174&570\text{--}575&255&615\text{--}667&280
+\end{array}
+\]
+The caps on the 29 successive unit intervals starting at 586 are
+\[
+\begin{array}{rrrrrrrrrr}
+262&263&264&265&266&267&267&268&269&270\\
+270&271&271&272&273&273&274&274&274&275\\
+275&276&276&276&277&277&278&278&279 .
+\end{array}
+\]
+\end{proposition}
+
+\subsection{Scale and a lower bound for the ratio}
+Use one direction at a time. Write $A=M_5(V)$, $\tau=V/A$, $x(t)=X(t)/V$,
+$\gamma=\gamma_i$, $d=1-q-\gamma$, $f(x)=d+qx$. Put $w=W/P$, where $W$
+is the density in \eqref{eq:flux0}, and $J(x)=I_4(Vx)/A$. Then
+\begin{equation}\label{eq:rescaled}
+ \int_0^1x=1,\quad \int_0^1w=\gamma,\qquad
+ J^2\le\lambda^2 f(f+w),\qquad
+ \tau(-x')\le\lambda\sqrt{w(f+w)}.
+\end{equation}
+At $b$, $\tau=2/9$ and for $0\le x\le3$ we have
+\[
+ J(x)=\min\big\{(32\pi x^3/81)^{1/4},x^{2/3},\sqrt x,9/(2\pi)\big\}.
+\]
+Choose a smallest moment, so $\gamma\le1/5$. If $\lambda\le\beta=.987$,
+then $J(1)>\beta f(1)$. The traversal property and \eqref{eq:basicineq}
+give
+\begin{equation}\label{eq:betamass}
+ \beta\gamma\ge \tau\int_0^3
+ \sqrt{[1-(\beta f/J)^2]_+}\dd x.
+\end{equation}
+In \file{mass.cpp}, the rectangle $[.500,.667]\times[0,.200]$ in
+$(q,\gamma)$ is divided at multiples of $.001$. At $x=i/3000$ take
+the lower $J$ evaluated at $x$ rounded down on scale $10^8$, and
+the upper $f=1-\gamma+q(x-1)$ at the exact node, maximizing over
+the box by choosing $q$ according to the sign of $x-1$. The radical
+has a lower bound on the entire mesh interval given by the lesser of
+the two lower endpoint values. Indeed a positive minimum bounds the
+ratio from above throughout by concavity of $J$ and affinity of $f$.
+A zero value is always safe. Use zero at $x=0$. In all $33400$ boxes,
+the right side minus the left side is at least $62123\cdot10^{-8}$.
+This proves the first claim.
+
+\subsection{Removing a short-volume tail}\label{sec:tiny}
+Assume $0<d\le .015$. We give the details in a form also useful on
+the three-ball branch. Suppose $q\le2/3$, $\gamma\le1/2$ and
+$\tau\le T$. For $M=2.1$ take a lower bound on $J$ on $[0,M]$ of the form
+\[
+ B(x)=\min\{c_0 x^{3/4},x^{2/3},\sqrt x,9/(2\pi)\},\qquad
+ 1\le c_0\le1.027 .
+\]
+At $b$ take $(c_0,T)=(1.027,2/9)$. Set $\delta=\lambda d$,
+$U=3\delta/2$. Then $B(x)>\delta+2x/3$ at $U,M$, hence in between.
+At $U$ this uses $U^{3/4}>2\delta$, and at $M$ it uses
+$9/(2\pi)>1.415$. Cut at $x=U$, discarding a tail of height $\ell$
+and volume $Vy$, $y\le U\ell$. Since $1\le x/M+(1-x/M)_+$ and
+$-X'\ge3.33(p_t-Pf)$, integration on the retained part gives
+\begin{equation}\label{eq:tinyl}
+ \ell\ge L=1-1/M-\frac{T}{3.33}
+ \int_U^M\frac{1-x/M}{B(x)-\delta-2x/3}\dd x .
+\end{equation}
+The strict gap forces traversal. On the relevant interval the derivative
+estimate is bounded away from zero. Regular cuts converging to this
+level give the same estimates by continuity and absolute continuity
+of all the tail integrals.
+
+Write $P_T$ for the discarded perimeter, $Z=P_T-VU$ for the saving
+after closing the cut, and $C_T=P(qy+d\ell)$ for the discarded integral
+of $1-\nu_i^2$. Then
+\[
+ D_T=C_T-Z=VU-\int_{\rm tail} W\dd t
+ \le V\int_0^U\big(1-\sqrt{[1-(\lambda f/J)^2]_+}\big)\dd x .
+\]
+Indeed this radical vanishes below $x(1)$ by the seam inequality
+and the interval property of the strict gap. Stretch the remainder
+by $1/(1-y)$ along the chosen axis. It fits, since $y\le U\ell<\ell$,
+and restores the volume. The integral of $\nu_i^2$ before stretching,
+including the new face, is $P\gamma+D_T$. The area factor multiplied
+by $1-y$ is $\sqrt{1-(2y-y^2)\nu_i^2}$. Minimality gives
+\[
+ P(1-y)\le P-Z-(y-y^2/2)(P\gamma+D_T),
+ \qquad
+ Pd(\ell-y)\le P\gamma y^2/2+(1-y+y^2/2)D_T .
+\]
+Use the nonnegative upper bound on $D_T$, the identity $Pd=A\delta$,
+$\delta\le d$, and $x=\delta z$. Since $B=c_0 x^{3/4}$ on $[0,U]$,
+\begin{equation}\label{eq:tinyk}
+ (1-3\delta/2)\ell-9\delta\ell^2/16
+ \le K=T\int_0^{3/2}\left(1-\sqrt{\left[1-
+ \frac{\sqrt\delta (1+2z/3)^2}{c_0^2 z^{3/2}}\right]_+}\right)\dd z.
+\end{equation}
+The left side is increasing on $[0,1]$.
+
+The integer verification in \file{tiny.py} uses mesh $1/3000$ and
+scale $10^9$. For $K$ take the upper $\delta$ and left endpoints
+(the ratio inside the square root decreases on this interval).
+For $L$ divide $\delta$ at multiples of $.001$. Above $x=1$ take
+the lower $B$ at the left endpoint and upper affine term at the right.
+Below $1$ use $x=z^4$. After dividing by $z^3$ the denominator is
+$\min(c_0,z^{-1/3})-2z/3-\delta/z^3$.
+Use right endpoints for the first two terms. Bound $\delta/z^3$
+above by $2z/3$ at the right endpoint, valid where $x\ge U$, and
+by the upper $\delta$ divided by the left endpoint cubed when positive.
+Use the larger integration interval consisting of all cells that may
+meet the domain. In both parts bound the numerator at the left endpoint.
+On the four ranges of $1000\delta$ cut by $0,1,3,9,15$, respectively,
+the lower bounds on $L$ are $.0644,.1178,.1318,.1450$, and the left
+side at the computed lower bound for $L$ exceeds $K$ by more than
+$.007$ in every case. This excludes the tail case.
+
+\subsection{Compression and choice of the comparison volume}\label{sec:deform}
+Let $n$ be the current ambient dimension. We use a direction
+with positive upper trace, so $d>0$. Assume $M_n(V)=B_k(V)$,
+$P=\lambda M_n(V)$ and $r=1-1/k\ge q$. We will use $k=3$
+at $b$, and $k=4$ at $a$ and on the four-ball branch. Take
+$0<u<1<s$ with $x(1)=z<u$, $x(0)>s$. For example, these inequalities
+follow from $J>f$ on $[u,s]$. Write
+\begin{equation}\label{eq:pchoice}
+ p_0=\min\{1,(r-q)s/d\},\quad p_0\le p\le1,\quad
+ \kappa=q+pd/s,\quad K_p=\max(r,\kappa),
+ \quad y_p=1-(r/K_p)^k .
+\end{equation}
+We require $I_n(V(1-y_p))\ge P(1-y_p)^r$ for the permitted $p$.
+Indeed, if $V(1-y_1)$ is no smaller than the left end of the
+$B_k$ branch of $M_n$, then $y_p\le y_1$ and \eqref{eq:allcontact}
+gives
+\[
+ I_n(V(1-y_p))\ge\lambda B_k(V(1-y_p))=P(1-y_p)^r .
+\]
+Put
+\begin{equation}\label{eq:Hp}
+ H_p=\kappa y_p-1+(1-y_p)^r
+     = K_p-1+\frac{r^{k-1}}{k K_p^{k-1}} .
+\end{equation}
+It is nonnegative and nondecreasing in $\kappa$.
+
+Make the coordinate change $t\mapsto\int_0^t\sigma$, $0\le\sigma\le1$,
+with the other coordinates fixed. Write
+$\ell=\int_0^1(1-\sigma)\dd t$ and $y=\int_0^1(1-\sigma)x\dd t$.
+The volume left is $V(1-y)$. The area factor on the free surface is
+$\sqrt{\nu_i^2+\sigma^2(1-\nu_i^2)}$. By Cauchy--Schwarz on each slice,
+closing with a flat cap, the perimeter divided by $P$ is at most
+\[
+ \int_0^1\sqrt{(f+w)(w+\sigma^2 f)}\dd t+\tau z/\lambda.
+\]
+For $x>s$ take $\sigma=1$. For $x\le s$ we have $\kappa x\le f$.
+Minimizing the integrand less $\kappa x\sigma$ gives
+\[
+ \sigma=\kappa x\sqrt{\frac{w}{f(f(f+w)-(\kappa x)^2)}}
+ \ \le\ \kappa x/f\ \le\ 1 .
+\]
+Here $w>0$ almost everywhere by activity and $F=P f>0$.
+The resulting saving in units of $P$ is at least
+\begin{equation}\label{eq:basicgain}
+ \kappa y+\int_0^1 L_p\dd t-\tau z/\lambda,\qquad
+ L_p=
+ \begin{cases}
+ f-\kappa x+w-\sqrt{w(w+f-(\kappa x)^2/f)},&x\le s,\\
+ 0,&x>s.
+ \end{cases}
+\end{equation}
+These estimates are valid in the limit by first taking
+$\sigma_\epsilon=\epsilon+(1-\epsilon)\sigma$. For the bi-Lipschitz
+coordinate maps the area formula applies, since the exceptional null
+set of heights has null surface preimage by coarea. Use dominated
+convergence and continuity of the profile as $\epsilon\downarrow0$.
+
+We may put a protrusion of volume $V\eta$ over the flat cap, at
+extra cost at most $P D_g$, with $0\le\eta\le y$ and maximum height
+$h\le\ell-y/x(0)$. The choice is fixed as $p$ varies, and may be zero.
+Then $y-\eta$ is continuous in $p$ by dominated convergence. Since
+$y_{p_0}=0$, there is either a point with $y-\eta=y_p$, or at $p=1$
+there is a surplus loss $y-\eta-y_1>0$. Restore this last amount of
+relative volume by translating up and inserting a cylinder on the
+bottom section, of height $(y-\eta-y_1)/x(0)$. The height constraint
+ensures that this fits and the cost in units of $P$ is at most
+$\kappa(y-\eta-y_1)$, since $f(x(0))/x(0)\le q+d/s$.
+Fix this $p$ before regularizing. Set $B_{\rm fill}=y-\eta-y_p$,
+$X_0=x(0)$ and $c_\epsilon=1-\epsilon$. We have
+$0\le B_{\rm fill}\le y$, and a positive fill occurs only at $p=1$.
+For $\sigma_\epsilon$ multiply both added heights by $c_\epsilon$.
+Translate the compressed set upwards by $c_\epsilon B_{\rm fill}/X_0$
+and fill below it with the cylinder. Its upper trace matches the
+bottom trace of the translated set. Hence the gluing formula for
+perimeter gives no jump term there. The total height is at most
+$1-c_\epsilon\ell+c_\epsilon(h+B_{\rm fill}/X_0)\le1$.
+The resulting volume is
+\[
+ V_\epsilon=V(1-c_\epsilon y+c_\epsilon\eta
+                    +c_\epsilon B_{\rm fill})=V(1-c_\epsilon y_p).
+\]
+The added cylinder costs at most $c_\epsilon P\kappa B_{\rm fill}$.
+For the protrusion used below the extra cost is at most $PD_g$ after vertical
+contraction. We charge the full upper graph, including any part
+on a wall. Comparing at $V_\epsilon$ and passing to the limit by
+continuity of $I_n$ gives
+\[
+ \frac{I_n(V(1-y_p))}{P}
+ \le 1-\kappa(y_p+\eta)-\int_0^1 L_p\dd t+\tau z/\lambda+D_g .
+\]
+Equivalently one can reach the exact comparison volume before taking
+the limit by a final axial contraction about the bottom of factor
+$(1-y_p)/(1-c_\epsilon y_p)$. This cannot increase the stated area
+bound, since the full upper graph has already been charged and the
+other walls remain walls. Therefore, if
+the following strict inequality holds for every $p$ in \eqref{eq:pchoice},
+one obtains a contradiction:
+\begin{equation}\label{eq:compcontr}
+ \lambda\left(\int_0^1 L_p\dd t+H_p\right)-\tau u+\mathcal G_p>0,\qquad
+ \mathcal G_p=\tau(u-z)+\lambda(\kappa\eta-D_g).
+\end{equation}
+Indeed the constructed perimeter in the limit is strictly below
+$P(1-y_p)^r$. When comparing only at volume $V$ one may use just
+$p=1,\ H_p=y_p=0$ and restore the entire loss by the same cylinder.
+
+\subsection{Using the curvature of the upper trace}\label{sec:capgeom}
+Let $Y$ be the top section after reflection in its transverse coordinates.
+If there are fewer than four transverse coordinates, take its product
+with extra unit factors before reflection. This preserves the normalized
+area and curvature sum, adding zero principal curvatures.
+Use cell-normalized measures there. The outward curvature sum on
+$\partial Y$ is at least $H$. In fact on the seam $e_i$ is tangent
+to $\Sigma$ and the derivative of $\nu_i$ along it is nonpositive
+by the sign on the lower side. The trace on the complementary three
+tangent directions is the curvature sum of $\partial Y$. Let $\rho$
+be distance to its boundary inside $Y$, $Y_t=\{\rho>t\}$, and $p(t)$
+the area of the level $\rho=t$. For almost every $t\in(0,.2)$ in
+the applications here,
+\begin{equation}\label{eq:shrinkY}
+ p(t)\le P f(z)(1-Ht/3)^3,\qquad
+ |Y_t|=Vz-\int_0^t p(l)\dd l .
+\end{equation}
+Indeed $Ht<3$. The inward normal map at distance $t$ covers the level
+from feet at which the segment minimizes distance. The second
+derivative test on squared distance gives $1-t k_j\ge0$ at such feet,
+for each principal curvature $k_j$ of $\partial Y$. The product is at
+most $(1-Ht/3)^3$ by the arithmetic--geometric mean inequality.
+The area formula, counting multiplicity for the upper bound, and
+coarea for the distance function prove \eqref{eq:shrinkY}.
+
+Take a nonnegative bounded Borel function $g$ supported in $[0,.2]$. Over
+$Y$ add the graph of the height $\int_0^\rho g(l)\dd l$ and use
+\[
+ h=\int g,\qquad \eta=V^{-1}\int g(t)|Y_t|\dd t,\qquad
+ D_g=P^{-1}\int\big(\sqrt{1+g(t)^2}-1\big)p(t)\dd t.
+\]
+The graph is Lipschitz and has zero height at its edge, so Fubini and
+the area formula apply. Require
+\begin{equation}\label{eq:fits}
+ h\le d(1-1/s)^2/(d+q),\qquad h(q+d/s)\le\tau .
+\end{equation}
+Since $\sigma\le\kappa x/f$ for $x\le s$, Cauchy--Schwarz gives
+\[
+ \ell-y/x(0)\ge \int(1-\sigma)(1-x/s)\dd t
+ \ge d\int\frac{(1-x/s)_+^2}{d+qx}\dd t
+ \ge\frac{d(1-1/s)^2}{d+q}.
+\]
+Thus the graph fits and $\eta\le zh\le z\ell\le y$.
+
+Let $H_-\le H$ and use an upper bound on $f(u)$ times
+$(1-H_- t/3)^3$ as an upper bound on $p(t)/A$. On mesh intervals
+of length $\Delta$ let $b_i$ be upper bounds computed at left endpoints.
+With $\tau_-\le\tau\le\tau_+$ take lower bounds
+$V_i\le\tau_-u-\Delta\sum_{j\le i} b_j$, and use only intervals with
+$V_i>0$. The estimate $|Y_t|/A\ge V_i-\tau(u-z)$ permits the use
+of $V_i$ for the volume coefficient. Indeed the error in
+$\lambda\kappa\eta$ is at most $\lambda\kappa h(u-z)\le\tau(u-z)$.
+Take $k_1,k_p$ lower bounds on $q+d/s,q+pd/s$ with $k_p\le k_1$.
+With $0\le v_i\le k_1 V_i/\tau_+$ and $v_i<b_i$, put
+\[
+ g_i=\frac{v_i}{\sqrt{b_i^2-v_i^2}},\quad
+ G_0=\Delta\sum_i(b_i-\sqrt{b_i^2-v_i^2}),\quad
+ C_0=\Delta\sum_i g_i V_i/\tau_+.
+\]
+Take $g=g_i$ on used intervals and zero elsewhere. Substitution gives
+\begin{equation}\label{eq:capgain}
+ \mathcal G_p\ge G_0-(k_1-\lambda k_p)C_0.
+\end{equation}
+In fact $\lambda k_p V_i/\tau_+\ge v_i-(k_1-\lambda k_p)V_i/\tau_+$.
+This argument uses a lower surrogate for the volume in both terms.
+It requires no upper bound on the true cap volume beyond the fit
+condition. For a flat cap one may simply take $\mathcal G_p\ge0$.
+
+\subsection{Eliminating the unknown moment density}\label{sec:loss}
+For $0<C<1$ and $0\le x\le s$ write
+\[
+ D=\frac{d(1-px/s)}{f},\quad v=\frac{Df}{w},\quad B=2-D,\quad
+ c_1=1-C\frac{s-x}{s-px}.
+\]
+Use $c_1=1-C$ when $p=1,x=s$. Directly from \eqref{eq:basicgain},
+\begin{equation}\label{eq:loss}
+ L_p-Cd(1-x/s)=-w\,e,\qquad e=\sqrt{1+Bv}-1-c_1v .
+\end{equation}
+At fixed $\zeta=f/w$ this loss $e$ is nondecreasing in $p$. Its
+$p$-dependent part is
+$\sqrt{1+(2D-D^2)\zeta}-D\zeta$, with derivative in $D$ at most
+zero for $0\le D\le1$, and $D$ decreases with $p$.
+
+Take a partition of $[u,s]$ into cells $E$ and include $[0,u]$ as one
+extra cell. On $[u,s]$ suppose $J>f$ and put $R=\sqrt{1-(f/J)^2}$.
+In this calculation one may replace $J$ by any positive lower bound
+for $p_t/A$ on the cell, still requiring strict separation. We have
+\[
+ v\le D(1-R^2)/R^2,\qquad
+ \lambda w\ge\tau(-x')\sqrt{1-(\lambda f/J)^2}
+ \ge\tau(-x')(1-\lambda+\lambda R),
+\]
+by \eqref{eq:rescaled}, \eqref{eq:basicineq} and concavity in
+$\lambda$. Bound $e$ above on each cell by a nonnegative function of
+$x$, with upper bounds $\eta_E$ on its maximum and $\eta'_E\le\eta_E$
+on its mean. Set $\xi=\max_E\eta_E$. For $[0,u]$ just use a uniform
+upper bound, allowing $v$ arbitrary. For $x>s$, $L_p=0$ and
+$Cd(1-x/s)\le0$. Thus $L_p+\xi w-Cd(1-x/s)\ge0$ everywhere, and on
+each traversed cell we can integrate the surplus using the last
+display. Take lower bounds $R_*,\overline R_E$ on the minimum and
+mean of $R$ there. It suffices for \eqref{eq:compcontr} that
+\begin{align}
+ &\lambda\big[Cd(1-1/s)-\xi\gamma+H_p\big]
+      -\tau u+\mathcal G_p \nonumber\\
+ &\quad+\tau\sum_{E\subset[u,s]}|E|
+ \left\{(\xi-\eta_E)(1-\lambda+\lambda\overline R_E)
+       +(\eta_E-\eta'_E)(1-\lambda+\lambda R_*)\right\}>0 .
+ \label{eq:maincomp}
+\end{align}
+For the second term in braces use the constant lower weight on the
+difference between $\eta_E$ and the pointwise upper bound. The
+change of variable from heights to $x$ uses \eqref{eq:basicineq}.
+In particular the weights apply to a single density $w$ with the
+specified total mass.
+
+\paragraph{Cell bounds.}
+On a cell with endpoint data $J_0,J_1$ below the true profile,
+$0<J_0\le J_1$, use linear interpolation, and likewise interpolate
+upper fluxes. The ratio of the interpolants at fraction $t$ is the
+average of endpoint ratios with weights $(1-t)J_0,tJ_1$. By
+concavity of $\sqrt{1-z^2}$, taking $R_i$ lower bounds from the
+endpoint data, we may use
+\[
+ R_*=\min(R_0,R_1),\qquad
+ \overline R_E=R_*+\frac{J_0}{2J_1}|R_0-R_1|.
+\]
+This follows by bounding the normalized weight of either endpoint
+below by its ordinary affine weight times $J_0/J_1$.
+An upper $D$ uses upper $d$, lower $x,p,q$, and conversely for a
+lower $D$. Take upper $B$ and lower $c_1$ (lower $x$, upper $p$).
+Maximize the right side defining $e$ over
+$0\le v\le D_+(1-R_*^2)/R_*^2$, allowing infinity at $R_*=0$.
+The maximum is zero for $B\le2c_1$. Otherwise take the smaller of
+the upper limit and $(B^2-4c_1^2)/(4Bc_1^2)$, the latter giving
+$(B-2c_1)^2/(4Bc_1)$. The stationary point is at most $200$ for
+$c_1\ge.05$, $B\le2$.
+
+\paragraph{A bound on the average loss.}
+The previous maximum can be used for both $\eta_E$ and $\eta'_E$.
+For a sharper bound take $p$ at the upper endpoint of its interval
+and a tangent to the square root at $T^2$, $T\ge1$. Write
+$\delta_1=1-px/s$, $\epsilon_1=\delta_1-C(1-x/s)$. Then
+\begin{equation}\label{eq:tangentloss}
+ e\le\frac{(T-1)^2}{2T}
+ +\frac{d}{2T}
+ \frac{[\delta_1(f+\kappa x)-2T\epsilon_1 f]_+}{J^2-f^2}.
+\end{equation}
+Indeed the coefficient of $\zeta$ after applying the tangent is
+$d[\delta_1(f+\kappa x)-2T\epsilon_1 f]/(2Tf^2)$ and
+$\zeta\le f^2/(J^2-f^2)$. Use affine interpolants of upper
+$\delta_1,f+\kappa x$, lower $\epsilon_1,f$ in the numerator, lower
+$J$ and upper $f$ in the denominator. All factors are nonnegative.
+For endpoint data $u_i,v_i$ of two affine functions the coefficients
+of the product in the basis $(1-t)^2,2t(1-t),t^2$ are
+$u_0v_0,(u_0v_1+u_1v_0)/2,u_1v_1$. Let $a_i,b_i$ be the resulting
+upper numerator and lower denominator coefficients before taking
+positive part, and use this bound only when all $b_i>0$.
+Set $A_i=d_+\max(a_i,0)$. An upper bound for the last fraction
+including $d$ is $\max_i A_i/b_i$. For its mean we may use
+\[
+ m_0+\frac{\sum_{i=0}^2(A_i-m_0 b_i)}{3\min_i b_i},
+ \qquad 0\le m_0\le\min_i A_i/b_i .
+\]
+After subtracting $m_0$ times the denominator the numerator has
+nonnegative coefficients, and every basis element has mean $1/3$.
+Take the minimum with the earlier bound pointwise. Its mean is
+bounded above by both the new mean and the better maximum bound.
+
+\subsection{The actual finite comparison at \texorpdfstring{\(b\)}{b}}
+Here are details for checking the rounding and coverage of
+\file{compress.cpp}. Use integer scale $Q=10^8$, with
+$3.14159265<\pi<3.14159266$, $\tau_-=.22222222$,
+$\tau_+=.22222223$. The driver \file{caps.py} takes the strips
+of Proposition~\ref{prop:capb}, subdividing some of them. For a
+cap $M_0$ cover the entire rectangle in $q$ and
+$e_0=\gamma-.2\in[M_0-.2,.3]$. This suffices since
+$\gamma\le1-q\le.5$. The only skip in \file{rec} is
+$q_-+(e_0)_->.785$, which forces $d<.015$. The tail test covers
+that case for a nonmissing coordinate.
+
+\begin{enumerate}[leftmargin=*,itemsep=.35em]
+\item Bound $f=.8-e_0+q(x-1)$ above using $(e_0)_-$ and the
+appropriate endpoint of $q$, and below by reversing both choices.
+In \file{setup} choose $u$ and a trial right endpoint by bisection on
+$[0,1]$ and $[1,2.85]$, and multiply the latter by $.99993$, rounding
+down, to obtain $s$. Check $u<1<s$, $d_->0$, $q_++d_+/s\le.77$ and
+$J>f$ at all mesh points. This suffices by concavity. Consequently
+$b(1-y_1)\ge b(2/(3\cdot.77))^3>.1>a$. Use fractions $3z^2-2z^3$,
+$z=i/N$, to subdivide $[u,s]$, with $104\le N\le256$.
+\item In \file{roundcap}, take $H_-$ by rounding $.987q_-/\tau_+$
+down, $\Delta=.0002$ and $k_1$ by rounding $q_-+d_-/s$ down.
+Use $V_i$ obtained by rounding down the initial $\tau_- u$ and
+rounding each subtracted area up. For $v_i$ round $k_1/\tau_+$
+and the product with $V_i$ down. Use the exact real slope defined
+above, bounding its denominator below by the integer square root
+for the height and $C_0$, above by one more grid unit for $G_0$.
+Stop before a nonpositive $V_i$, $v_i\ge b_i$, a zero rounded
+denominator or violation of the first inequality of \eqref{eq:fits}
+using $d_-,q_+$. Check the second using $d_+,q_+$.
+\item Cover $p$ by closed bisection starting at a lower bound on
+$p_0$ using $r$ rounded down, $q_+,d_+$. For each fixed parameter
+box in $q,e_0$ try
+$C=\min(.945,.44+.8(d_-+d_+)+.02j)$ rounded down, for
+$j=0,\pm1,\ldots,\pm4$. One successful choice on the full $p$
+interval suffices. Use $p_+$ for the loss. In \file{Cell::err} the
+program checks $c_1\ge.05$ and caps the search at $300$, as justified
+above. In \file{alt} any $T\ge1$ works. The two middle coefficients
+are stored doubled. For the maximum, division of positive coefficients
+is rounded up, with negative values clipped at zero. For the mean,
+$m_0$ is a lower rounding of the least clipped ratio, the numerator
+middle term is bounded above by half the clipped doubled coefficient
+rounded down plus one unit, and the denominator middle term rounded
+down. This increases the upper estimate, including in the subtraction
+of $m_0$ times the denominator.
+\item In \file{score}, use $\gamma_+$, $d_-$ and
+$k_p=\lfloor Q(q_-+p_-d_-/s)\rfloor/Q$. The bound on $H_p$ uses
+$\max(k_p,\lceil Qr\rceil/Q)$ in \eqref{eq:Hp} with final downward
+rounding. When the rounded $r$ dominates, the lower bound is exactly
+zero. The variables \file{I1}, \file{I0} bound the sum in
+\eqref{eq:maincomp} less $u$ at $\lambda=1,0$, respectively.
+Use \eqref{eq:capgain}. The result is affine in $\lambda$, so
+check $1,.987$, taking the appropriate lower-cost endpoint of
+$\tau$ according to the sign at each test. All trial integer roots
+are corrected by comparison of integer powers.
+\end{enumerate}
+Over the 58 calls there are $286350$ parameter boxes visited, $142071$
+certified leaves apart from exclusions and a smallest lower bound
+$26\cdot10^{-8}$ for the left side of \eqref{eq:maincomp}.
+This contradicts the comparison in every box and proves
+Proposition~\ref{prop:capb}.
+
+\subsection{The same comparison in dimensions three and four}\label{sec:lowercap}
+\begin{proposition}\label{prop:caplower}
+For $n=3,4$, at a fully active contact as in \eqref{eq:allcontact}
+with $V=b$, one has $\lambda>.987$ and each nonmissing moment is
+strictly less than $q/3$. In particular there are at least two
+missing faces.
+\end{proposition}
+\begin{proof}
+Use only the lower-dimensional induction hypothesis.
+The section profile divided by $A_0$ now dominates
+\[
+ J(x)=M_3(bx)/A_0=\min\{x^{2/3},\sqrt x,9/(2\pi)\}
+ \qquad(0\le x\le3).
+\]
+Thus the only change in the computations is to drop the four-ball
+term. For $n=3$ we use $I_2=M_2\ge M_3$. All sections and the
+upper trace in the cap comparison may be extended by unit factors,
+since the competitor is independent of them. The comparison with $I_n$
+is made in the original dimension. It continues to hold down to $.1$,
+also when $n=3$.
+The driver \file{lower.py} compiles \file{mass.cpp} and
+\file{compress.cpp} with \file{LOWER_DIM}. In the mass test take
+the smallest moment, now at most $1/3$, and cover up to $.334$.
+All $55778$ boxes have margin at least $2692\cdot10^{-8}$.
+Section~\ref{sec:tiny} is unchanged. For compression subdivide
+$[.500,.667]$ into intervals of length $.005$ with a shorter last
+interval, and take on each the cap
+$10^{-5}\lfloor 10^5 q_-/3\rfloor$.
+The 34 calls visit $128780$ boxes and certify $63261$ leaves apart
+from exclusions with margin at least $74702\cdot10^{-8}$.
+If all faces are nonmissing the moments would sum to less than
+$4q/3<1$. With one missing face the remaining moments must sum to
+$q$, also impossible.
+\end{proof}

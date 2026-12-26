@@ -1,0 +1,111 @@
+\clearpage
+\section{An independent estimate for the extra height}\label{app:height}
+We give an eight-interval verification of the height allowance used
+in Section~\ref{sec:round}. It also explains the role of the
+variation of the section volume in the fit of the cap. The estimate
+concerns length in the compressed direction.
+
+\begin{lemma}\label{lem:reserve}
+At $V=a$ with two missing faces, suppose
+$.7245\le q\le .725$, $0\le e\le .005$ and $1.99\le s<X=x(0)$
+in the construction of Section~\ref{sec:round}. For all its permitted
+compression parameters,
+\[
+ \ell-\frac{y}{X}>
+ \frac{d(1-1/s)^2}{d+q}+.01142346 .
+\]
+In particular one may add $.010$ to the first height allowance in
+\eqref{eq:fits}, retaining its second constraint.
+\end{lemma}
+\begin{proof}
+Write $\gamma=(2q-1)/3+e$, $d=1-q-\gamma$, $F(x)=d+qx$,
+$W=w$ in \eqref{eq:rescaled} and $\tau=9/(16\pi)$. We have
+$\gamma\le .155$, $.12\le d<.126$ and $\tau>.179$.
+Section~\ref{sec:capgeom} gives
+\[
+ \ell-y/X\ge\int_0^1\phi(x(t))\dd t,\qquad
+ \phi(x)=d(1-x/s)_+^2/F(x).
+\]
+On $I=[.16,1.99]$ the normalized profile and an upper flux are
+\[
+ J(x)=\min\{x^{3/4},x^{2/3},\sqrt{32\pi x/81}\},
+ \qquad F_+(x)=.126+.725x .
+\]
+Each row of Table~\ref{tab:reserve} gives
+$R=\sqrt{1-(F/J)^2}\ge r>0$. To check this at either endpoint $x$
+put $b_0=F_+(x)^2/(1-r^2)$ and verify
+\[
+ b_0^2\le x^3,\qquad b_0^3\le x^4,\qquad b_0\le32(3.14159)x/81 .
+\]
+The inequality $F_+\le\sqrt{1-r^2}J$ extends to the whole row by
+concavity. The seam conditions and $\int_0^1 x(t)\dd t=1$ imply
+$z=x(1)<.16$ and $X>1.99$. Projection now gives
+\[
+ s<X\le z+\lambda\sqrt{\gamma}/\tau
+ <.16+.394/.179<5/2.
+\]
+\clearpage
+On $x<s$ we have $\phi''=2d(q+d/s)^2/F^3$.
+The first derivative matches zero at $s$, so $\phi$ is convex.
+Let $D(x)$ be its excess over the tangent at one. On $I$,
+\[
+ D(x)=\frac{d(q+d/s)^2}{(d+q)^2}\frac{(x-1)^2}{F(x)}
+ \ge \frac{(x-1)^2}{10F(x)} .
+\]
+Indeed the coefficient decreases in $s$ and increases in $q$.
+Its logarithmic derivative in $d$ is at least
+$1/d-2/(q+d)>0$. Thus the coefficient is at least its value
+$31827/316969>1/10$ at $s=5/2$, $q=.7245$, $d=.12$.
+
+\begin{table}[!ht]
+\centering
+\caption{Rational lower bounds for the angle $R$, the ratio $D/F$
+and the scalar minimum in the height estimate. All decimals are
+exact.}\label{tab:reserve}
+\medskip
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{.78\linewidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+$\alpha$ & $\beta$ & $r$ & $A$ & $G$\\\midrule
+.16 & .30 & .291 & .4152 & .985\\
+.30 & .42 & .530 & .1815 & .776\\
+.42 & .65 & .564 & .0343 & .605\\
+.65 & 1 & .525 & 0 & .525\\
+1 & 1.28 & .447 & 0 & .447\\
+1.28 & 1.52 & .370 & .0070 & .386\\
+1.52 & 1.74 & .283 & .0179 & .341\\
+1.74 & 1.99 & .059 & .0284 & .332\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+On a row $[\alpha,\beta]$ let $t_0$ be the point nearest to $1$.
+The column $A$ satisfies
+\[
+ 0\le A\le\min\{1/2,(t_0-1)^2/(10F_+(t_0)^2)\}.
+\]
+Since $(x-1)/F_+(x)$ increases, $D(x)\ge A F(x)$ throughout that
+row. The column $G$ satisfies either $G^2\le4A(1-A)$ or both
+$G\le2(1-A)r$ and $(1-A)r^2+A\ge Gr$.
+In the first case the quadratic $(1-A)v^2-Gv+A$ has nonpositive
+discriminant. In the second it is nonnegative and increasing for
+$v\ge r$. In either case $(1-A)v+A/v\ge G$ there.
+
+At heights with $x(t)\in I$ use $v=\sqrt{W/(W+F)}\ge R$ by
+\eqref{eq:rescaled}. Thus
+\[
+ W+D(x)\ge W+AF
+ =\sqrt{W(W+F)}\big((1-A)v+A/v\big)
+ \ge(\tau/\lambda)(-x')G .
+\]
+Elsewhere $W+D\ge0$. Integrate on the traversed intervals and
+subtract the total mass $\int W=\gamma$ once. The tangent integrates
+to $\phi(1)$, so
+\[
+ \ell-y/X-\phi(1)\ge\int_0^1D(x(t))\dd t
+ \ge\frac{\tau}{\lambda}\sum(\beta-\alpha)G-\gamma
+ >.179\frac{46487}{50000}-.155=.01142346 .
+\]
+All row tests and the sum use rational arithmetic, as recorded in
+\file{supplement/height.py}.
+\end{proof}

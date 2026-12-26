@@ -1,0 +1,575 @@
+\section{Two missing faces on the three-ball branch and at its right endpoint}\label{sec:disk}
+
+\begin{theorem}\label{thm:disk}
+Suppose a fully active minimizer satisfies \eqref{eq:allcontact}
+in dimension $n=3,4,5$ with $V=b$, or in dimension $n=4,5$ with
+$a\le V\le b$ and $q=2/3$. It cannot have exactly two missing faces.
+\end{theorem}
+
+We combine radial estimates with a Fourier analysis of the
+support of the gradient. A useful
+simplification is that the integrated spectral majorants \emph{decrease}
+as the inverse scale increases. This permits a common proof and removes
+the need for another nested calculation on the open branch.
+The verification directory for this section is \file{verification/disk}.
+
+\subsection{Circular fibers and their curvature}
+Here $d=4/9$, $w=(V/b)^{1/3}\in(4/5,1]$, $P=\lambda A_0 w^2$,
+$h=dwH=2\lambda q$. Apply Section~\ref{sec:rotations} in the original dimension.
+If $n<5$, extend the base by $5-n$ unit factors and take $R$
+independent of the new variables. The region is now written as
+\[
+ E=\{(x,y)\in Q_3\times Q_2: |y|<R(x)\},\qquad 0\le R<1.
+\]
+Let $\Omega=\{R>0\}$, $U=|\Omega|$, $Z=U/w$,
+$p=\Per(\Omega;Q_3)$ and $\Gamma$ the reflected boundary of
+$\Omega$. Locally on $\Omega$ write
+\[
+ F=R^2/2,\quad L=\sqrt{2F+|\nabla F|^2},\quad z=HR,\quad
+ t=R/L,\quad u=1/(HL),\qquad \dd\mu=\dd x/(wu).
+\]
+Here $\mu$ denotes a base measure, $t=zu$ the radial normal component,
+and $Hu$ the curvature of the circular orbit as a normal section.
+
+At the axis the surface is a graph in its horizontal normal direction.
+By analytic rotation invariance the graph depends on the two horizontal
+tangent coordinates and $\rho=|y|^2/2$. By the Hopf argument of
+Section~\ref{sec:rotations}, its derivative in $\rho$ is strictly
+negative at $\rho=0$, using the outward normal for the positive graph
+direction. Thus $F$ has a signed smooth local continuation through
+$\Gamma$, with nonzero gradient. The zero extension of $F$ is
+Lipschitz, $L$ stays positive up to the axis and $u$ defines a
+smooth function there on the surface. The zero extension of $R$ is
+in $W^{1,1}$, since its gradient grows at most like the inverse square
+root of distance to $\Gamma$.
+
+Put $K=|\II|^2/H^2\ge1/4$. Away from the axis,
+\[
+ H^{-2}\Delta_\Sigma z=1/z-t,\qquad
+ H^{-2}\Delta_\Sigma t+Kt=t/z^2.
+\]
+For the first identity take the tangential trace of the ambient
+Hessian of the radial coordinate and include the mean-curvature
+term. For the second use the translation Jacobi field $t\cos\varphi$,
+with $\varphi$ the circle angle. The angular part of the Laplacian
+is $R^{-2}\partial_\varphi^2$. Substitution gives
+\[
+ \Div_\Sigma(z^2\nabla_\Sigma u)=H^2 z^2 u(u-K).
+\]
+Both sides are smooth through the axis. Testing by $(1/4-u)_+$
+makes the left integral nonnegative and the right one strictly negative
+if the sublevel is nonempty. Hence
+\begin{equation}\label{eq:angulardisk}
+ u\ge1/4,\qquad z\le 1/u\le4,\qquad z< H\le3/w .
+\end{equation}
+
+No stability or minimality in a larger ambient space is used here.
+The extra curvatures are zero, and the new area, volume and
+mean-curvature formulas are
+\[
+ P=\frac\pi2\int_\Omega L\dd x,\qquad
+ V=\frac\pi2\int_\Omega F\dd x,\qquad
+ \Div(-\nabla F/L)=H-1/L .
+\]
+The last identity also follows by varying $F$ on compact subsets of
+$\Omega$. The field has outward flux one on $\Gamma$ and zero on the
+reflecting faces. Integrating it and using $V=\pi d^2w^3/4$ gives
+\begin{equation}\label{eq:diskmom}
+ \int\dd\mu=h\lambda,\quad
+ \int u\dd\mu=Z,\quad
+ \int u^2\dd\mu=Z-dp/h,\quad
+ \int zt\dd\mu=h^2.
+\end{equation}
+Multiplication by $R^j$ and integration by parts, using
+$|\nabla F|^2/L^2=1-t^2$, gives
+\begin{equation}\label{eq:diskzero}
+ \int z^{j-2}\big(j-(j-1)t^2-zt\big)\dd\mu=0,\qquad j=1,2,\ldots .
+\end{equation}
+The $j=1$ singularity is integrable by the stated regularity.
+In particular, for every polynomial $B$,
+\begin{equation}\label{eq:diskcheb}
+ \int\big[B(z)(2-t^2-zt)+zB'(z)(1-t^2)\big]\dd\mu=0.
+\end{equation}
+
+\subsection{Localizing the support and scale}\label{sec:diskrange}
+In the original dimension the base has dimension $n-2$. Hence
+$p\ge I_{n-2}(U)=M_{n-2}(U)\ge M_3(U)$ by induction.
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:pbounddisk}
+ M_3(U)\le p\le (hZ-Z^2/\lambda)/d
+ \le 1-\tfrac94(Z-2/3)^2 .
+\end{equation}
+If $U<1/\pi$, for $Z\le.22$ we have
+$M_3(U)\ge M_3(.8Z)\ge Z M_3(.176)/.22>3Z$ by concavity.
+For $Z>.22$ use $M_3(U)\ge\pi U>.8\pi Z>(3-9Z/4)Z$.
+Both are impossible. In the slab interval equality is necessary in
+\eqref{eq:pbounddisk}, so $Z=2/3$, $p=1$ and
+$8/15<U\le2/3$. By the equality assertion in dimension $n-2$,
+the unextended support is an end slab, since it is decreasing and
+strictly inside the slab interval. This would give a third missing face.
+Thus $U>1-1/\pi>.68169$.
+
+We will prove
+\begin{align}
+ &.684<U<.8,\qquad 1.28<h\le4/3,\qquad
+ h>1.30\quad\text{when }U\le.72, \label{eq:diskrange}\\
+ &\sqrt{\pi(1-U)}\le p\le.9994,\qquad
+ w>.979,\qquad z\le3.07 . \label{eq:diskrange2}
+\end{align}
+Throughout this step a certificate consists of numbers
+$\alpha,\beta,\mu_0,c_1,\ldots,c_N$, $\beta,\mu_0\ge0$, for
+\begin{equation}\label{eq:priorD}
+ z^2-\alpha zt-\beta z^3t+\mu_0t^2
+ -\sum_{j=1}^N c_j z^j(j-(j-1)t^2-zt)\ge0 .
+\end{equation}
+Divide by $z^2$ and integrate \eqref{eq:diskmom}--\eqref{eq:diskzero}
+to obtain
+\begin{equation}\label{eq:dualD}
+ h\lambda\ge(\alpha-\mu_0)Z+\beta h^2+d\mu_0p/h .
+\end{equation}
+The checks partition the stated range of $z$ and use nonnegative
+Bernstein coefficients in $z$ of degree $N+1$, each checked as a
+quadratic in $0\le t\le1$ by the endpoints and any interior minimum.
+In detail the coefficient of index $j$ for $z^k$ on $z=l+rx$,
+$0\le x\le1$, is
+$\sum_{i=0}^{\min(j,k)}\binom{k}{i}l^{k-i}r^i\binom ji/\binom{N+1}i$.
+All these data are integers in units of $10^{-12}$, apart from the
+interval endpoints given separately. Lower evaluations of $I_3$ use
+$\pi>3.14159$ and integer roots rounded down.
+
+\paragraph{The branch case $q=2/3$.}
+Use the 14 vectors of \file{wide.json}, checked by \file{branch.py}
+on $0\le z\le3.750075$ in 96 subintervals. Here
+$\alpha\ge\mu_0$, $\beta<3/4$, $h=4\lambda/3$.
+If $w\le W$ and $\lambda\le L_0$, then
+\begin{equation}\label{eq:branchD}
+ (\alpha-\mu_0)U/W+\mu_0 M_3(U)/(3L_0)\le
+ (3/4-\beta)16 L_0^2/9 .
+\end{equation}
+The left side is concave in $U$, so a single vector violating it at
+both endpoints excludes a whole interval. Bisect the $U$ interval
+if needed. The following closed sets are excluded, with the last
+column giving the number of accepted intervals.
+\[
+\begin{array}{cccr}
+ W& L_0 & U & \text{leaves}\\ \hline
+ .979&1&[.68169,1]&5\\
+ 1&.99&[.68169,1]&2\\
+ .984&1&[.740,1]&3\\
+ .988&1&[.755,1]&2\\
+ .993&1&[.767,1]&2\\
+ 1&1&[.780,1]&2
+\end{array}
+\]
+In particular $w>.979$, $h>1.32$, $z<3.07$. The four last rows
+will keep the energy coefficient inside its interpolation interval.
+
+\paragraph{The crossing case $w=1$.}
+Here $Z=U$ and $h\ge U+d M_3(U)/U\ge1$ by
+$M_3(U)\ge\pi(1-U)$. To exclude $U\ge.999$, $h\le1.105$,
+we use the following heat estimate.
+With $X=R/d$ extended by zero, $m=\int_{Q_3} X$ and $Y=\sqrt{1+d^2|\nabla X|^2}$, the formulas above yield
+\[
+ \int X^2=1,\qquad \int_\Omega Y=hm,\quad
+ \int XY=\lambda,\quad \int X/Y=2\lambda-h,\qquad
+ m^2\le\lambda(2\lambda-h)\le 2-h .
+\]
+The formula for $\int_\Omega Y$ uses $j=1$, and the formula for $\int X/Y$ uses $j=2$. Set $\tau=1-U$ and $\sigma^2=1-m^2$. Then $h-1\ge1.07\tau^{2/3}-\tau\ge9.7\tau$ by \eqref{eq:pbounddisk}, and $m\ge U/h\ge999/1105$. Since $h\sqrt{2-h}\le1+(h-1)/2$,
+\begin{equation}\label{eq:heatupper}
+ hm-U\le(h-1)/2+\tau\le0.604\sigma^2.
+\end{equation}
+
+Let $f$ be the mean-zero Neumann solution of $-\Delta f=X-m$. One has
+$\|\nabla f\|_2\le\sigma/\pi$ and $\|\nabla f\|_\infty\le c=0.22+0.5\sigma$.
+For the second bound integrate the heat flow on the evenly reflected torus. Until time $0.03$, subtract $9/8$ from $X$ and use the $L^1$ bound $1/\sqrt{\pi t}$ on the directional derivative of the periodized heat kernel, obtained by integrating the absolute derivative of the Euclidean kernel. This part costs at most $(9/4)\sqrt{0.03/\pi}<0.22$. Thereafter put $r=e^{-\pi^2t}$ and use
+\[
+ A_0(r)=1+2\sum_{k\ge1}r^{2k^2},\qquad
+ B_0(r)=2\sum_{k\ge1}k^2r^{2k^2-2}.
+\]
+The Fourier bound by Cauchy--Schwarz in any unit direction is $\pi\sigma r A_0(r)\sqrt{B_0(r)}$, since the mixed terms in the squared frequency sum vanish by sign symmetry. The remaining integral costs at most $\sigma\pi^{-1}\int_0^{0.744} A_0(r)\sqrt{B_0(r)}\dd r\le0.5\sigma$. The program \texttt{check\_radial.py} checks this with 400 right endpoints and geometric bounds of $10^{-12}$ for the tails from $k=10$ in both series.
+
+Pair $(1,d\nabla X)$ with the unit vector $(\sqrt{1-4|\nabla f|^2},2\nabla f)$ on the full cube. The same program checks $2c<1$ and the last coefficient in
+\[
+ hm-U=\int_{Q_3}(Y-1)\dd x\ge
+ \left(2d-\frac4{\pi^2(1+\sqrt{1-4c^2})}\right)\sigma^2
+ \ge0.61\sigma^2 .
+\]
+Here $\int\nabla X\cdot\nabla f=\sigma^2$ follows by heat regularization and the uniform gradient bound. By \eqref{eq:heatupper}, $\sigma=0$ and $R=d$, contradicting full activity in the original base.
+
+For the other ranges at $w=1$, the 62 rectangles in
+\file{radial5.json} cover
+\[
+\begin{array}{cc}
+ [1,1.28]\times[.68,.999],&
+ [1.105,1.28]\times[.68,1],\\
+ {}[1.27,1.3334]\times[.8,1],&
+ [1.27,1.29]\times[.68,.72]
+\end{array}
+\]
+in the $(h,U)$ plane. On $l\le h\le r$ the file \file{check_radial.py}
+checks \eqref{eq:priorD} up to $z=9r/4$. On the right of
+\eqref{eq:dualD} replace $h^2$ by $(l+r)h-(l+r)^2/4$ and $p/h$
+by $M_3(U)/r$. The result exceeds $h$ at the four corners by more
+than $.000123$ in each rectangle, hence throughout by concavity.
+Coverage is checked by merging the $U$ intervals active between
+consecutive $h$ endpoints.
+
+\paragraph{Finishing the localization.}
+Two additional vectors with $\alpha\ge\mu_0>0$ in \file{initial.py}
+give the necessary inequality
+\[
+ \frac9{4\mu_0}\big(h^2-\beta h^3-(\alpha-\mu_0)Uh\big)-M_3(U)\ge0,
+\]
+by $Z\ge U$ in \eqref{eq:dualD}. On
+$[1.28,1.3334]\times[.68,.684]$ the first vector uses 480 intervals
+up to $z=3.07$. On $[1.28,1.30]\times[.684,.72]$ the second, needed
+only when $w=1$, uses 240 intervals up to $z=9(1.30)/4$.
+For each endpoint in $U$ the four cubic Bernstein coefficients in
+$h$ of the last left side are strictly below $-.000224$ and
+$-.003109$, respectively. Use convexity in $U$. This completes
+\eqref{eq:diskrange}. Now \eqref{eq:pbounddisk} and the three-cube
+formula imply \eqref{eq:diskrange2}.
+
+\subsection{A Poincar\'e bound from the fibers of the zero set}\label{sec:fourier}
+In the next two subsections $w$ and $m$ are local variables. Suppose $\Omega\subset Q_3$ is decreasing. For each $i=1,2,3$, let $D_i(x')$ be the length of the complement of $\Omega$ along the $i$th coordinate fiber over $x'\in Q_2$. Its occupied interval in the complement ends at $1$. Define
+\[
+ J(a)=a-\frac{\sin(2\pi a)}{2\pi},\qquad
+ \Phi_\alpha(a)=\frac{1-J(a)}{2\alpha-1+J(a)/2}\qquad(\alpha>1/2).
+\]
+
+\begin{lemma}\label{lem:spectral}
+If $\int_{Q_2}\Phi_\alpha(D_i)\dd x'\le1$ in each direction, then every $f\in H^1(Q_3)$ with $\nabla f=0$ almost everywhere outside $\Omega$ satisfies
+\begin{equation}\label{eq:spectral}
+ \Var(f)\le\frac{\alpha}{\pi^2}\int_{Q_3}|\nabla f|^2\dd x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the orthonormal cosine basis on $[0,1]$ with constant term one and positive modes $\sqrt2\cos(k\pi s)$. In the basis for the $i$th derivative replace the $i$th cosine by $\sqrt2\sin(k_i\pi s)$ with $k_i\ge1$. Put $g_i=\partial_i f/\pi$. Its coefficient in this basis is $-k_i\widehat f(k)$. Consequently
+\begin{equation}\label{eq:fourier}
+ \Var(f)=\sum_{i=1}^3\sum_{k_i\ge1}
+ \frac{|\widehat{g_i}(k)|^2}{|k|^2},
+\end{equation}
+where the two other indices range over the nonnegative integers. Fix $i$ and set
+\[
+ B(x')=\int_0^1g_i(s,x')\sqrt2\sin(\pi s)\dd s,\qquad
+ e(x')=\int_0^1g_i(s,x')^2\dd s .
+\]
+Among the terms with $k_i=1$ the one having both other indices zero has weight $1$, and the rest have weight at most $1/2$. Terms with $k_i\ge2$ have weight at most $1/4$. The $i$th inner sum of \eqref{eq:fourier} is therefore at most
+\begin{equation}\label{eq:inner}
+ \frac14\int e+\frac14\int B^2+\frac12\left(\int B\right)^2 .
+\end{equation}
+Write $w=1-J(D_i)=\int_0^{1-D_i}2\sin^2(\pi s)\dd s$. The support assumption gives $B^2\le we$. On $\{w>0\}$ put $\beta=(\alpha-1/4)/w-1/4>0$. As $B=0$ where $w=0$, weighted Cauchy--Schwarz gives
+\[
+ \frac12\left(\int B\right)^2
+ \le\left(\int_{w>0}\frac1{2\beta}\right)\int_{w>0}\beta B^2
+ \le(\alpha-1/4)\int e-\frac14\int B^2 .
+\]
+Indeed $1/(2\beta)=\Phi_\alpha(D_i)$ there. Substitute in \eqref{eq:inner} and sum over $i$.
+\end{proof}
+
+\noindent
+In this lemma a whole fiber where the gradient vanishes costs nothing in the first sine coefficient. A partially empty fiber contributes according to the integral of the squared sine on its occupied interval. We next control those lengths using the perimeter of the common support.
+
+\subsection{How the support perimeter controls the spectral constant}
+\label{sec:diskslices}
+Throughout this section $0.684\le U\le0.800$, $p\le0.9994$, $m=1-U$ and $\delta=p-\sqrt{\pi m}$. The symbol $m$ here denotes the volume of the complement. Fix a direction and put $D=D_i$. For $C=Q_3\setminus\Omega$ let
+\[
+ c(s)=|C_s|=|\{x':D(x')>1-s\}|\quad\text{a.e.},\qquad
+ a=c(0+),\qquad b'=c(1-).
+\]
+Thus $c$ is nondecreasing, $a=|\{D=1\}|$, $b'=|\{D>0\}|$ and
+\[
+ \int_0^1 c(s)\dd s=m=\int_{Q_2}D,\qquad
+ T=\int_0^{0.3}c(s)\dd s=\int_{Q_2}(D-0.7)_+ .
+\]
+
+\begin{proposition}\label{prop:fiber}
+Define $\alpha=\alpha_0+0.7(U-0.710)$. Each applicable row below implies $\int_{Q_2}\Phi_\alpha(D_i)\le1$ simultaneously for all three directions.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+$U$ & extra hypothesis & $\alpha_0$\\
+\midrule
+$[0.684,0.800]$ & none & $0.914$\\
+$[0.684,0.750]$ & $\delta\le0.008$ & $0.902$\\
+$[0.684,0.690]$ & $\delta\le0.005$ & $0.885$\\
+$[0.690,0.700]$ & $\delta\le0.005$ & $0.882$\\
+$[0.700,0.740]$ & $\delta\le0.005$ & $0.881$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\subsubsection{The slice inequality}
+For a nonnegative affine function $\ell\le I_2$ on an interval $[a_1,b_1]$ define
+\[
+ \mathcal J(\ell;a_1,b_1)=
+ \int_{a_1}^{b_1}\sqrt{1-\big(\ell(v)/I_2(v)\big)^2}\dd v .
+\]
+The integrand at $I_2=0$ can be set to zero. We have
+\begin{equation}\label{eq:chord}
+ p\ge \ell(m)+\mathcal J(\ell;a,b')
+\end{equation}
+when the indicated chord is admissible. Also $p\ge b'-a$. To see this, project the vector measure with densities $(\sqrt{1-\nu_i^2},-\nu_i)$ on the reduced boundary of $C$ onto the $s$ axis, with $\nu$ now exterior to $C$. Its mass after projection is at most $p$. By slicing its components are the perimeter of $C_s$ times $\dd s$ and $Dc$. Therefore
+\[
+ p\ge\int_0^1\sqrt{I_2(c)^2+(c'_{\rm ac})^2}\dd s+|D^s c|(0,1).
+\]
+For the absolutely continuous part use the unit vector whose first component is $\ell(c)/I_2(c)$ and whose second component is the nonnegative complementary square root. The first product contributes $\int\ell(c)$, also valid where $I_2(c)=0$. For the second use the primitive of the radical in $\mathcal J$. Its derivative lies in $[0,1]$, so the singular cost dominates the Cantor contribution and every jump of the primitive. This proves \eqref{eq:chord} by the one-dimensional BV chain rule, or by monotone substitution.
+
+For a second bound let $w$ be any value between $c(0.3-)$ and $c(0.3+)$. Apply the same argument in the two subintervals using lines $\ell_j(v)=e_j+k_jv$ on $[a,w]$ and $[w,b']$. A jump at $0.3$ may be divided at $w$, since the two corresponding integrals of the radicals sum to at most the jump size. This gives
+\begin{align}
+ p\ge{}&0.3e_1+0.7e_2+k_2m+(k_1-k_2)T \nonumber\\
+ &+\mathcal J(\ell_1;a,w)+\mathcal J(\ell_2;w,b').\label{eq:twochord}
+\end{align}
+This is useful for large $b'$ because a substantial fraction of the fibers must then be short unless $T$ is appreciable.
+
+\subsubsection{Endpoint and integral bounds}
+We give the details of the finite comparisons. In the next two tables, endpoints and $\delta,T$ thresholds in the input columns are in thousandths. In each row of the first table assume $\delta\le\delta_+$ and $p\le0.9994$. The indicated simultaneous ranges are excluded by \eqref{eq:chord}.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$a$ & $b'$ & $m$ & $\delta_+$ & leaves\\
+\midrule
+$[0,316]$ & $[840,1000]$ & $[200,312]$ & 8 &124\\
+$[0,316]$ & $[840,1000]$ & $[312,316]$ & 8 &185\\
+$[0,310]$ & $[800,840]$ & $[260,310]$ & 5 &264\\
+$[0,300]$ & $[780,800]$ & $[260,300]$ & 5 &74\\
+$[4,316]$ & $[615,840]$ & $[310,316]$ & 5 &315\\
+$[4,310]$ & $[596,800]$ & $[260,310]$ & 5 &1082\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second table assume $\delta\le0.005$, $a\le0.004$ and $T\ge T_-$. The ranges are excluded by \eqref{eq:twochord}. The $w$ endpoints enclose the necessary interval $[T_-/0.3,m/0.7]$ by monotonicity.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$w$ & $b'$ & $m$ & $T_-$ & leaves\\
+\midrule
+$[60,452]$ & $[615,840]$ & $[310,316]$ & 18 &51\\
+$[60,443]$ & $[596,800]$ & $[300,310]$ & 18 &60\\
+$[40,429]$ & $[596,780]$ & $[260,300]$ & 12 &277\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is the checking procedure of \texttt{slices.py}. Use scale $10^{10}$ and $3.1415926535<\pi<3.1415926536$. For $a\in[x,X]$ and $b'\in[y,Y]$, try lines through $(x,A_1)$ and $(Y,A_2)$ with nonnegative heights bounded above by the corresponding values of $I_2$, and retain the integral over $[X,y]$. The heights are rounded-down fractions of the endpoint profiles. Concavity ensures admissibility. The comparison with $\sqrt{\pi m}+\delta_+$ uses the minimum of $km-\sqrt{\pi_+m}$ on the $m$ interval, computed at an endpoint or at $\pi_+/(4k^2)$ for $k>0$. Here $\pi_+$ is the upper rational bound. The separate constant bound $0.9994$ is also available. For $w\in[x,X]$ use the same construction with lines on $[0,X]$ and $[x,Y]$, keeping the two integrals over $[0.004,x]$ and $[X,y]$. Use $T_-$ only if the rounded-down slopes satisfy $k_1\ge k_2$. Rounding the slopes individually down is valid before this test since both $T$ and $m-T$ are nonnegative.
+
+For the integral use the exact lines with the chosen endpoint heights. On a subinterval the ratio of a nonnegative affine function to the positive concave profile is bounded above by the larger endpoint ratio. Thus the smaller endpoint radical, rounded down, gives a lower sum. The program takes a zero bound on a subinterval touching a zero of the profile. It uses $24,64,160$ or $512$ subintervals according to depth and bisects the longer of the two endpoint ranges if necessary. The smallest positive gap accepted in the two tables is $1502$ in units of $10^{-10}$.
+
+\subsubsection{From the lengths to the spectral constant}
+For the first two rows of Proposition~\ref{prop:fiber} we may take $b'\le1$ and $b'\le0.840$, respectively. For the last three rows, the two preceding tables and $a\le m\le b'$ give the following alternatives. The table uses ordinary decimal units.
+\[
+\begin{array}{c|c|c}
+ \alpha_0 & b'\le Y_0 & \text{or } b'\le Y_1,\quad T\le T_+\\\hline
+ 0.885&0.615&0.840,\quad 0.018\\
+ 0.882&0.596&0.800,\quad 0.018\\
+ 0.881&0.596&0.780,\quad 0.012
+\end{array}
+\]
+Indeed, when the first alternative fails, the last two rows of the first table give $a<0.004$, permitting the second table.
+
+We prove the stated $\Phi_\alpha$ bounds with two elementary majorants, specifying the rational comparisons in \texttt{fibers.py}. On a cell $U\in[l,r]$ of length $1/2000$, put $\alpha_*=\alpha_0+0.7(l-0.710)$ and take $p_*$ to be an upper rounding of $\Phi_{\alpha_*}(0)$. The function $\Phi_\alpha$ is nonincreasing in both variables. Use $\epsilon=1/5000$. If only a cap $b'\le Y$ is given, set
+\[
+ M=\frac{1-\epsilon-(1-Y)p_*}{Y-1+r}
+\]
+rounded down. Check $M\ge p_*$ and $\Phi_{\alpha_*}(v)\le M(1-v)$ on $[0,1]$. Using the better bound $p_*$ at $v=0$ gives
+\[
+ \int\Phi_\alpha(D)\le(1-b')p_*+M(b'-m)\le1-\epsilon.
+\]
+For the second alternative above take $Y=Y_1$, $q_*=1.91$ and $k=2.27-4(l-0.700)$, replacing $2.27$ by $2.25$ when $l<0.690$. Check
+\begin{align*}
+ E_*&=\frac{1-\epsilon-(1-Y)p_*+k(1-r)-q_*T_+}{Y}
+ \quad\text{rounded down},\qquad E_*\ge p_*,\\
+ \Phi_{\alpha_*}(v)&\le E_*-kv+q_*(v-0.7)_+ \qquad(0\le v\le1).
+\end{align*}
+Now the integral is at most $(1-b')p_*+b'E_*-km+q_*T_+\le1-\epsilon$.
+
+All rounding uses the same scale $10^{10}$. For each comparison both functions decrease, so use the upper bound at the left and the lower bound at the right, bisecting as necessary. For the first majorant and $v\ge1/2$ one may use $J(v)\ge v$ and $M(2\alpha_*-1+1/4)\ge1$. For the sine evaluation reduce the angle to $2\pi\min(v,1-v)$ and use the degree $13$ upper or degree $15$ lower Taylor polynomial for the sine there, restoring the sign. The next terms alternate with decreasing magnitudes. Three units of $10^{-10}$ cover the error in the angle using the Lipschitz bound for sine. These checks have 17262 accepted subintervals in total and prove Proposition~\ref{prop:fiber}.
+
+\subsection{An energy test and its integrated majorants}\label{sec:diskspectral}
+Return to $w=(V/b)^{1/3}$ and write $\sigma=1/w$.
+Let
+\[
+ s=z^2/4=H^2 F/2,\qquad v(s)=s+\tfrac9{20}s^2-\tfrac1{10}s^3,
+ \quad f=v(s),\qquad \theta=\int_{Q_3}f\dd x .
+\]
+Extend by zero off $\Omega$. This gives a Lipschitz function whose
+gradient vanishes almost everywhere on the complement. By
+\eqref{eq:diskrange2}, $0\le s\le3.07^2/4$, and on this interval
+$0\le v(s)\le (1+81/160)s$. Since $\int_{Q_3}s\dd x=w h^2/4$,
+one has $0\le\theta<.7$.
+Now $|\nabla s|^2=H^2(1-t^2)/(4u^2)$ on $\Omega$. Take $\alpha$ from
+an applicable row of Proposition~\ref{prop:fiber}, and put
+\[
+ \pi_-=3.1415926535,\quad
+ D_\sigma=C h^2 \sigma^2,\qquad
+ C=\frac{81}{64\pi_-^2}(\alpha_0+.7(U-.710)).
+\]
+The energy coefficient has been rounded up by replacing $\pi$ by
+$\pi_-$. Apply \eqref{eq:spectral}, use $\dd x=wu\dd\mu$ and divide by
+$w$ to get
+\begin{equation}\label{eq:diskenergy}
+ 0\le\int\big[D_\sigma v'(s)^2(1-t^2)/u+
+           u(2\theta v(s)-v(s)^2)\big]\dd\mu-\sigma\theta^2 .
+\end{equation}
+We have $.180\le D_\sigma\le.223$. For $\sigma=1$ this follows
+by substituting the endpoint bounds in \eqref{eq:diskrange} and the
+possible values $.881\le\alpha_0\le.914$. For $\sigma>1$ the lower
+bound only increases. For the upper bound use the last four
+exclusions in the table for \eqref{eq:branchD}. On a row for $W$
+use $w$ bounded below by the preceding limit among
+$.979,.984,.988,.993,1$, $h\le4/3$, $\alpha_0\le.914$, and the
+corresponding upper bound on $U$. These four endpoint tests are
+included in \file{branch.py}.
+
+For $B_j(z)=\mathsf T_j(2z/3-1)$, with $\mathsf T_j$ the Chebyshev
+polynomial of the first kind, form the vector of length 12
+\[
+ \mathcal C=\big(1,u,u^2,zt,\ 
+   ( B_j(z)(2-t^2-zt)+zB_j'(z)(1-t^2) )_{j=0}^7\big).
+\]
+Only its first four entries have possibly nonzero integrals.
+For each of fourteen groups of four vectors in \file{weights.json},
+in lexicographic order of $(D,\theta)\in\{.180,.223\}\times\{0,.7\}$,
+\file{radial.py} verifies
+\begin{equation}\label{eq:diskpoly}
+ A_0',A_2'\ge0,\quad
+ A'\cdot\mathcal C\ge D v'(s)^2(1-t^2)/u+u(2\theta v(s)-v(s)^2)
+\end{equation}
+where $A'$ denotes the vector, indexed from zero. The checked
+range is $0\le z\le 3.07$, $z\le1/u\le4$, $u>0$, $t=zu$.
+Substitute $z=3.07X$, $y=1/u=z+(4-z)Y$, $0\le X,Y\le1$, and multiply
+by $y^2$. The transformed vector is
+\[
+ \big(y^2,y,1,z^2y,\
+ (B_j(z)(2y^2-z^2-z^2 y)+z B_j'(z)(y^2-z^2))_{j=0}^7\big).
+\]
+The transformed right side is
+$Dv'(s)^2y(y^2-z^2)+y(2\theta v(s)-v(s)^2)$.
+Thus the polynomial difference has bidegree at most $(13,3)$.
+The checker uses the given integer data in units of $10^{-10}$,
+clears denominators and tests nonnegativity of Bernstein coefficients,
+subdividing by midpoint de Casteljau in alternating variables.
+For ordinary coefficients $a_{ij}$ on a unit square the Bernstein
+coefficient of degree $(n,m)$ at $(k,l)$ is
+\[
+ \sum_{i\le k,\,j\le l}a_{ij}
+ \frac{\binom ki\binom lj}{\binom ni\binom mj}.
+\]
+There are $14252$ accepted leaves for the 56 pointwise comparisons.
+The use of $2z/3-1$ in the polynomials is unchanged on the enlarged
+domain, even when its value exceeds one.
+
+Interpolate each group bilinearly in $(D,\theta)$, writing the result
+as $A'(D,\theta)$. The right side of \eqref{eq:diskpoly} is affine
+in each variable, so the comparison persists. By \eqref{eq:diskmom},
+\eqref{eq:diskcheb}, $\lambda\le1$ and $A'_0\ge0$, the right side of
+\eqref{eq:diskenergy} multiplied by $h$ is bounded above by
+\begin{equation}\label{eq:diskmajor}
+ \mathcal M(\sigma)=
+ A'(D_\sigma,\theta)_{0:3}\cdot
+ (h^2,\sigma Uh,\sigma Uh-dp,h^3)-h\sigma\theta^2 ,
+\end{equation}
+where the subscript denotes the first four entries.
+
+\paragraph{Why the same test works at smaller volumes.}
+For all fourteen groups,
+\begin{equation}\label{eq:diskderiv}
+ \partial_\sigma\mathcal M(\sigma)<-.09
+\end{equation}
+on the entire box $1\le\sigma\le1.022$, $1.28\le h\le4/3$,
+$.684\le U\le.800$, $.78\le p\le1$, $.881\le\alpha_0\le.914$,
+$0\le\theta\le.7$. Here we differentiate the polynomial with the
+other variables fixed. The needed geometric parameters belong to
+this box by \eqref{eq:diskrange}--\eqref{eq:diskrange2}.
+For a direct check, write the four entries as $e(\theta)+D a(\theta)$
+and set $T_0=(h^2,0,-dp,h^3)$, $T_1=(0,Uh,Uh,0)$. The derivative is
+\[
+ e\cdot T_1+2\sigma C h^2 a\cdot T_0+
+ 3\sigma^2 C h^2 a\cdot T_1-h\theta^2 .
+\]
+It is separately affine in $p,\alpha_0$. At their four corner choices,
+\file{monotone.py} takes degree two in $\sigma$ in the Bernstein
+basis, substituting $(L,(L+R)/2,R)$ for the coefficients of $\sigma$
+and $(L^2,LR,R^2)$ for those of $\sigma^2$, with $L=1$, $R=1.022$.
+Next use Bernstein degrees $(5,2)$ in $(h,U)$. For each coefficient
+of the form $g+b'\theta-h_i\theta^2$, substitute
+$\theta=\min(.7,\max(0,b'/(2h_i)))$, where
+$h_i=1.28+(4/3-1.28)i/5$. The largest upper value is below $-.09030$.
+This proves \eqref{eq:diskderiv} using exact rationals. Only the
+polynomial extension of the interpolants is needed to check the
+derivative, while \eqref{eq:diskpoly} is applied inside its verified
+interval. Thus it suffices to make $\mathcal M(1)$ negative.
+
+\paragraph{The final rectangles.}
+Use the following table, where $\Delta$ is a lower bound on
+$\delta=p-\sqrt{\pi(1-U)}$. In each row the $h$ interval is
+$[h_{\min},4/3]$. The last column is the margin in units of $10^{-9}$.
+\begin{center}
+\begin{tabular}{ccccrr}
+\toprule
+$U$ & $h_{\min}$ & $\alpha_0$ & $\Delta$ & leaves & margin\\
+\midrule
+$[0.684,0.690]$ & 1.30 &0.885&0&1&806576\\
+$[0.690,0.700]$ & 1.30 &0.882&0&3&202680\\
+$[0.700,0.720]$ & 1.30 &0.881&0&8&78259\\
+$[0.720,0.740]$ & 1.28 &0.881&0&2&1477772\\
+$[0.684,0.720]$ & 1.30 &0.902&0.005&5&200834\\
+$[0.720,0.740]$ & 1.28 &0.902&0.005&2&2447604\\
+$[0.740,0.750]$ & 1.28 &0.902&0&10&104848\\
+$[0.684,0.720]$ & 1.30 &0.914&0.008&3&482223\\
+$[0.720,0.750]$ & 1.28 &0.914&0.008&1&504430\\
+$[0.750,0.800]$ & 1.28 &0.914&0&4&1328082\\
+\bottomrule
+\end{tabular}
+\end{center}
+Up to $U=.740$ use rows 1--4 when $\delta\le.005$, rows 5--6 for
+$.005\le\delta\le.008$ and rows 8--9 for $\delta\ge.008$.
+Use row 7 or 9 on $[.740,.750]$ according as $\delta\le.008$ or
+$\delta\ge.008$. Above this use row 10. These choices are valid
+by Proposition~\ref{prop:fiber}.
+
+On a subrectangle $[l,r]\times[x,y]$ in $(h,U)$, replace $p$ in
+$\mathcal M(1)$ by the line joining the values of
+$\sqrt{\pi_-(1-U)}$ at $x,y$, rounded down to multiples of $10^{-12}$,
+plus $\Delta$. This gives an upper bound by concavity and the sign of
+$A'_2$. Write the result as $G+\theta B-h\theta^2$, obtaining
+$G,B$ from the linear part at $0,.7$. Both have bidegree at most
+$(5,2)$. For the respective Bernstein coefficients \file{radial.py}
+requires
+\[
+ G_{ij}+\frac{B_{ij}^2}{4(l+(r-l)i/5)}<-1/20000
+ \quad (0\le i\le5,\ 0\le j\le2).
+\]
+This suffices by maximizing the quadratic for each coefficient,
+since the coefficient of $h$ is $l+(r-l)i/5$. Try all groups and
+bisect the longer side when necessary. In all 39 leaves a group gives
+$\mathcal M(1)<0$. By \eqref{eq:diskderiv} it gives
+$\mathcal M(\sigma)<0$, contrary to \eqref{eq:diskenergy}.
+This proves Theorem~\ref{thm:disk}.
+
+\begin{corollary}\label{cor:atb}
+At $b$, a fully active contact of the form \eqref{eq:allcontact}
+is impossible in dimensions four and five. In dimension three such
+a contact must be the corner ball.
+\end{corollary}
+\begin{proof}
+There are at most three missing faces. Three would consume the
+entire sum of moments by $q\le2/3$ and hence require $n=3$.
+Then all faces at coordinate one are missed, so the rotation
+conclusion of Section~\ref{sec:rotations} gives the corner ball.
+For the other cases apply Theorem~\ref{thm:disk} and either
+Proposition~\ref{prop:caplower} for $n=3,4$ or
+Theorem~\ref{thm:joint} for $n=5$.
+\end{proof}
+
+\paragraph{Boundary checks on the two known candidates.}
+The quarter disk of radius $4/9$ times $Q_3$ has
+$(q,m)=(1/2,2)$ and moment vector $(1/2,1/2,0,0,0)$ up to
+permutation. Its support is full and the heat estimate permits
+the constant radius. The octant of the three-ball of radius $2/3$
+times $Q_2$ has $(q,m)=(2/3,3)$ and moment vector
+$(1/3,1/3,1/3,0,0)$. Both have perimeter $A_0$ and volume $b$.
+Both have inactive directions and hence fall outside the full
+activity hypothesis. Neither is excluded by a
+two-sided second derivative comparison at the crossing.

@@ -1,0 +1,128 @@
+\subsection{Why the sections must be compared jointly}\label{sec:idea}
+For a smooth decreasing family of sections with volume $X(t)$
+and perimeter $p_t$, the slice of surface area per unit height is
+at least $\sqrt{p_t^2+X'(t)^2}$. This follows from the triangle
+inequality applied to the normals, as detailed in
+Section~\ref{sec:flux}. Replacing $p_t$ by $I_{n-1}(X(t))$ gives a
+one-variable lower bound. Its appeal is that the base problem has
+already been solved in the induction. Its limitation is that the
+individual minima may require incompatible shapes.
+
+\paragraph{An explicit obstruction at a crossing.}
+Suppose $B_k(V_0)=B_{k-1}(V_0)=P_0$, with $k\ge2$.
+The radii at the crossing are $kV_0/P_0$ and $(k-1)V_0/P_0$.
+Consequently for $v_-<V_0<v_+$ sufficiently close to $V_0$ one has
+$R_k(v_-)>R_{k-1}(v_+)$. In any common ambient cube of dimension
+at least $k$, no copy of $E_{n,k}(v_-)$ under cube symmetries
+can be contained modulo null sets in a copy of $E_{n,k-1}(v_+)$.
+Indeed, choose a coordinate restricted by the latter tube.
+Its projection in that direction has length $R_{k-1}(v_+)$.
+The first tube projects onto an interval of length $R_k(v_-)$ or
+one, with positive sections throughout the interior. Fubini rules
+out inclusion. At $b$ the two limiting lengths are $2/3$ and $4/9$.
+
+The sections of a decreasing set are nested. To retain information
+about them, let $T_i(D)$ be the upper trace volume of a section $D$
+and $V_i(D)$ its directional variation. For example the two
+four-dimensional model sections of volume $b$ have the following
+data, after aligning the first two radial directions.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Section & $(V_1,V_2,V_3,V_4)$ & $(T_1,T_2,T_3,T_4)$\\
+\midrule
+Corner three-ball $\times Q_1$ & $(\pi/9,\pi/9,\pi/9,0)$ & $(0,0,0,b)$\\
+Quarter-disk $\times Q_2$ & $(4/9,4/9,0,0)$ & $(0,0,b,b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In a radial direction the lower trace is a quarter-disk of radius
+$2/3$ in the first row and an interval of length $4/9$ in the second.
+In a product direction both end traces have volume $b$. Thus even
+when volume and perimeter agree exactly, the directional data
+distinguish the two choices.
+
+For a fixed collection of coefficients, a sectional lower bound of
+the form
+\[
+ p_t\ge K(X(t))+\sum_{j\ne i}
+ \big(\alpha_j V_j(D_t)-\beta_j T_j(D_t)\big)
+\]
+can be integrated in the slicing direction $i$. Each of the last
+two integrals is determined by traces of the original region.
+We call the coefficients \emph{prices} to indicate this linear
+accounting. The functions used to bound $K$ can vary between
+volume intervals provided the prices stay fixed. When there is one
+missing face, the other directions also share a single support
+boundary. Its normal moments cannot be spent independently. This
+explains the joint constraint in Section~\ref{sec:supportcost}.
+
+\subsection{Organization of the proof}\label{sec:outline}
+Write $P$ for the perimeter of a minimizer, $H$ for its outward
+curvature sum and $q=HV/P$. Following the support comparison for
+periodic regions \cite{HPRR} and the approach in \cite{FourCube}, we
+minimize $I_n/M_n$ first. At a minimum of value $\lambda$ we have
+both $P=\lambda M_n(V)$ and $I_n(W)\ge\lambda M_n(W)$ at every
+comparison volume $W$. This second inequality permits a deformation
+that sacrifices volume. A continuous choice of the compression
+parameter then places the comparison volume on a branch with known
+power law.
+
+On an open branch, differentiation fixes $q=1-1/k$.
+At a crossing the permissible interval for $q$ has these two
+adjacent values as endpoints. Figure~\ref{fig:profile} displays the
+values after classification. The proof must first handle the whole
+interval, including possible intermediate curvatures.
+A coordinate is \emph{inactive} if the region is a product along it.
+After reflection and orientation a \emph{missing face} is an upper
+face with zero trace. These notions have different effects. An
+inactive coordinate reduces the dimension, whereas a missing face
+allows a rotation comparison in an active direction.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcll@{}}
+\toprule
+Volume & Dimensions & Main comparison & Sections\\
+\midrule
+$v_*$ & 5 & First crossing and a cut & \ref{sec:first}\\
+$(v_*,a)$ & 5 & Dilation and variable compression & \ref{sec:four}\\
+$a$ & 4, 5 & First crossing in $Q_4$, traces in $Q_5$ & \ref{sec:first}--\ref{sec:round}\\
+$(a,b)$ & 4, 5 & Circular fibers and normal energy & \ref{sec:disk}, \ref{sec:three}\\
+$b$ & 3, 4, 5 & Joint prices, moment bounds and fibers & \ref{sec:prices}--\ref{sec:disk}, \ref{sec:assembly}\\
+$(b,c]$ & 3, 4, 5 & Flux, contraction and nesting & \ref{sec:last}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Section~\ref{sec:common} supplies the geometry. The proof at $b$
+uses Proposition~\ref{prop:capb} from Section~\ref{sec:compressb},
+which is obtained independently of the joint inequalities.
+Section~\ref{sec:assembly} closes the induction and gives the scaling
+consequences. Appendix~\ref{app:height} supplies a short independent
+estimate for one of the height constraints.
+
+\paragraph{Notation for the comparisons.}
+The following conventions apply at a minimizing ratio, with
+$0<V\le1/2$. The last two rows give the change of scale used in
+Section~\ref{sec:compressb}. In particular, $W$ there is a surface
+moment density and $w$ its normalized version.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Quantity & Meaning\\
+\midrule
+$P=I_n(V)$, $A=M_n(V)$ & Minimizing perimeter and model value\\
+$\lambda=P/A$, $q=HV/P$ & Profile ratio and normalized curvature\\
+$\gamma_i=P^{-1}\int_\Sigma\nu_i^2\dd\mu$ & Mean squared normal component\\
+$d_i=1-q-\gamma_i$ & Constant term of the normalized flux\\
+$X(t)$, $p_t$ & Volume and perimeter at height $x_i=t$\\
+$S_i=X(0)$, $r_i=X(1)$ & Lower and upper trace volumes\\
+$m=\#\{i:r_i=0\}$ & Number of missing upper faces\\
+$F=P d_i+HX$, $W=M-F$ & Flux and moment for slice area density $M$\\
+$x=X/V$, $\tau=V/A$ & Relative slice volume and length scale\\
+$f=F/P$, $w=W/P$ & Normalized flux and moment\\
+\bottomrule
+\end{tabular*}
+\end{center}

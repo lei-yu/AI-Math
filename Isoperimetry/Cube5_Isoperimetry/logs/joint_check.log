@@ -1,0 +1,328 @@
+3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]
++ g++ --version
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/mass.cpp -o mass
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/compress.cpp -o compress
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/gen3.cpp -o gen3
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/genord.cpp -o genord
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/linesy.cpp -o linesy
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/gen4.cpp -o gen4
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/none.cpp -o none
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/large.cpp -o large
+g++ -std=c++20 -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/small.cpp -o small
++ ./mass
+b, beta=98700000 checks=33400 margin=62123 PASS
++ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/rerun/verification/joint/tiny.py
+clipping 0 1 K upper 51383040 L lower 64408856 margin 12926868
+clipping 1 3 K upper 75634102 L lower 117833673 margin 41645888
+clipping 3 9 K upper 111622453 L lower 131835439 margin 18345217
+clipping 9 15 K upper 133873649 L lower 145023747 margin 7709606
+./compress 50000 51000 15000 20 ok=20/20 visits=9762 leaves=4842 integrals=4842 cells=508410 margin=32966
+./compress 51000 52000 16000 20 ok=20/20 visits=9458 leaves=4683 integrals=4683 cells=491715 margin=24622
+./compress 52000 53000 16600 20 ok=20/20 visits=9152 leaves=4521 integrals=4521 cells=474705 margin=18830
+./compress 53000 53800 17000 16 ok=16/16 visits=7074 leaves=3500 integrals=3515 cells=369075 margin=217
+./compress 53800 54500 17400 14 ok=14/14 visits=7088 leaves=3501 integrals=8367 cells=879607 margin=46
+./compress 54500 55000 19900 10 ok=10/10 visits=4604 leaves=2269 integrals=4471 cells=469503 margin=103
+./compress 55000 56100 23300 22 ok=22/22 visits=8696 leaves=4292 integrals=5545 cells=582225 margin=42
+./compress 56100 56500 24000 8 ok=8/8 visits=3240 leaves=1595 integrals=3026 cells=317730 margin=79
+./compress 56500 57000 25000 10 ok=10/10 visits=3736 leaves=1838 integrals=2890 cells=303450 margin=96
+./compress 57000 57500 25500 10 ok=10/10 visits=3816 leaves=1871 integrals=3835 cells=402691 margin=41
+./compress 57500 58000 26200 10 ok=10/10 visits=3558 leaves=1752 integrals=3367 cells=353535 margin=54
+./compress 58000 58300 26000 6 ok=6/6 visits=3570 leaves=1762 integrals=9304 cells=1007448 margin=40
+./compress 58300 58600 26200 6 ok=6/6 visits=5042 leaves=2498 integrals=16898 cells=1920866 margin=70
+./compress 58600 58700 26200 2 ok=2/2 visits=10714 leaves=5349 integrals=50835 cells=8818187 margin=26
+./compress 58700 58800 26300 2 ok=2/2 visits=7414 leaves=3698 integrals=34352 cells=5114416 margin=26
+./compress 58800 58900 26400 2 ok=2/2 visits=5734 leaves=2859 integrals=25989 cells=3599197 margin=32
+./compress 58900 59000 26500 2 ok=2/2 visits=4372 leaves=2179 integrals=19216 cells=2504416 margin=27
+./compress 59000 59100 26600 2 ok=2/2 visits=3400 leaves=1692 integrals=14373 cells=1783629 margin=27
+./compress 59100 59200 26700 2 ok=2/2 visits=2678 leaves=1331 integrals=10799 cells=1295879 margin=29
+./compress 59200 59300 26700 2 ok=2/2 visits=8798 leaves=4390 integrals=41407 cells=6633751 margin=26
+./compress 59300 59400 26800 2 ok=2/2 visits=4826 leaves=2402 integrals=21554 cells=2845778 margin=26
+./compress 59400 59500 26900 2 ok=2/2 visits=3256 leaves=1620 integrals=13761 cells=1697529 margin=27
+./compress 59500 59600 27000 2 ok=2/2 visits=2292 leaves=1137 integrals=8960 cells=1050432 margin=28
+./compress 59600 59700 27000 2 ok=2/2 visits=4996 leaves=2488 integrals=22495 cells=2984775 margin=28
+./compress 59700 59800 27100 2 ok=2/2 visits=3052 leaves=1515 integrals=12792 cells=1565080 margin=28
+./compress 59800 59900 27100 2 ok=2/2 visits=8388 leaves=4183 integrals=39613 cells=6190637 margin=26
+./compress 59900 60000 27200 2 ok=2/2 visits=3758 leaves=1872 integrals=16416 cells=2069440 margin=26
+./compress 60000 60100 27300 2 ok=2/2 visits=2236 leaves=1115 integrals=8887 cells=1037535 margin=26
+./compress 60100 60200 27300 2 ok=2/2 visits=4036 leaves=2014 integrals=18067 cells=2307979 margin=26
+./compress 60200 60300 27400 2 ok=2/2 visits=2266 leaves=1129 integrals=9130 cells=1066314 margin=29
+./compress 60300 60400 27400 2 ok=2/2 visits=3886 leaves=1938 integrals=17556 cells=2228828 margin=26
+./compress 60400 60500 27400 2 ok=2/2 visits=11242 leaves=5615 integrals=57430 cells=9991262 margin=26
+./compress 60500 60600 27500 2 ok=2/2 visits=3362 leaves=1677 integrals=15046 cells=1863566 margin=26
+./compress 60600 60700 27500 2 ok=2/2 visits=7074 leaves=3532 integrals=35372 cells=5218932 margin=27
+./compress 60700 60800 27600 2 ok=2/2 visits=2748 leaves=1367 integrals=11928 cells=1434512 margin=26
+./compress 60800 60900 27600 2 ok=2/2 visits=4574 leaves=2281 integrals=21955 cells=2889211 margin=26
+./compress 60900 61000 27600 2 ok=2/2 visits=11794 leaves=5890 integrals=61799 cells=10810175 margin=26
+./compress 61000 61100 27700 2 ok=2/2 visits=3058 leaves=1523 integrals=13926 cells=1706990 margin=27
+./compress 61100 61200 27700 2 ok=2/2 visits=5028 leaves=2510 integrals=24852 cells=3353716 margin=26
+./compress 61200 61300 27800 2 ok=2/2 visits=2140 leaves=1064 integrals=9028 cells=1048380 margin=26
+./compress 61300 61400 27800 2 ok=2/2 visits=2884 leaves=1436 integrals=13150 cells=1597678 margin=26
+./compress 61400 61500 27900 2 ok=2/2 visits=1624 leaves=805 integrals=6272 cells=698384 margin=37
+./compress 61500 62500 28000 20 ok=20/20 visits=21420 leaves=10634 integrals=154853 cells=19575277 margin=26
+./compress 62500 62600 28000 2 ok=2/2 visits=3600 leaves=1794 integrals=61335 cells=8161415 margin=26
+./compress 62600 62700 28000 2 ok=2/2 visits=3582 leaves=1786 integrals=65676 cells=8675388 margin=26
+./compress 62700 62800 28000 2 ok=2/2 visits=3378 leaves=1682 integrals=60476 cells=7830172 margin=26
+./compress 62800 62900 28000 2 ok=2/2 visits=3086 leaves=1536 integrals=56455 cells=7143647 margin=26
+./compress 62900 63000 28000 2 ok=2/2 visits=2514 leaves=1250 integrals=44649 cells=5439081 margin=26
+./compress 63000 63100 28000 2 ok=2/2 visits=2280 leaves=1134 integrals=37869 cells=4494013 margin=26
+./compress 63100 63200 28000 2 ok=2/2 visits=2122 leaves=1054 integrals=32610 cells=3786170 margin=27
+./compress 63200 63300 28000 2 ok=2/2 visits=2022 leaves=1002 integrals=29817 cells=3437641 margin=26
+./compress 63300 63400 28000 2 ok=2/2 visits=1906 leaves=946 integrals=26874 cells=3074650 margin=26
+./compress 63400 63500 28000 2 ok=2/2 visits=1686 leaves=834 integrals=22947 cells=2598235 margin=26
+./compress 63500 63600 28000 2 ok=2/2 visits=1300 leaves=640 integrals=15232 cells=1696664 margin=27
+./compress 63600 63700 28000 2 ok=2/2 visits=1126 leaves=555 integrals=10409 cells=1151577 margin=39
+./compress 63700 63800 28000 2 ok=2/2 visits=1066 leaves=527 integrals=8570 cells=940658 margin=29
+./compress 63800 63900 28000 2 ok=2/2 visits=1004 leaves=495 integrals=7757 cells=840573 margin=31
+./compress 63900 66700 28000 56 ok=56/56 visits=13832 leaves=6667 integrals=99365 cells=10500693 margin=26
+2_2
+2666667 2666667 boxes 95968 depth 24 adjusted 1022 quadrature 7977147
+400 segments certified
+2_4
+5333333 5333333 boxes 67147 depth 24 adjusted 2 quadrature 3216185
+3 5333333 5333333 5333333 5333333 1 boxes 52805 cut 3 depth 26 window 33827456..67469407 checks 193940 cells 6832430
+3 5333333 5333333 5333333 5333333 -1 boxes 17258 cut 3 depth 26 window 33857636..67439849 checks 40643 cells 794502
+400 segments certified
+2_6
+8000000 8000000 boxes 92907 depth 24 adjusted 2 quadrature 4323399
+3 8000000 8000000 8000000 8000000 1 boxes 39875 cut 3 depth 26 window 34861772..67138282 checks 117309 cells 3317627
+3 8000000 8000000 8000000 8000000 -1 boxes 91524 cut 2 depth 26 window 34905608..67095727 checks 365069 cells 10240285
+400 segments certified
+2_8
+10666667 10666667 boxes 175479 depth 24 adjusted 2 quadrature 8755859
+3 10666667 10666667 10666667 10666667 1 boxes 234530 cut 125 depth 26 window 36025903..66725730 checks 1228725 cells 49024602
+3 10666667 10666667 10666667 10666667 -1 boxes 374599 cut 1739 depth 26 window 35991606..66758802 checks 2714387 cells 118859327
+400 segments certified
+2_10
+13333333 13333333 boxes 295454 depth 24 adjusted 267 quadrature 20257503
+3 13333333 13333333 13333333 13333333 1 boxes 79166 cut 3 depth 26 window 37172440..66382149 checks 282012 cells 8117907
+3 13333333 13333333 13333333 13333333 -1 boxes 307304 cut 1619 depth 26 window 37105116..66446106 checks 1964358 cells 76307897
+400 segments certified
+2_12
+16000000 16000000 boxes 292520 depth 24 adjusted 636 quadrature 16419463
+3 16000000 16000000 16000000 16000000 1 boxes 29462 cut 3 depth 26 window 27690766..76291001 checks 97902 cells 2966238
+3 16000000 16000000 16000000 16000000 -1 boxes 663897 cut 309 depth 26 window 38019180..66380674 checks 5736052 cells 265070726
+400 segments certified
+2_14
+18666667 18666667 boxes 304022 depth 24 adjusted 558 quadrature 17335354
+3 18666667 18666667 18666667 18666667 1 boxes 175205 cut 3 depth 26 window 37711775..67750000 checks 697552 cells 20053979
+3 18666667 18666667 18666667 18666667 -1 boxes 630544 cut 1313 depth 26 window 37719469..67518565 checks 4957726 cells 222696326
+400 segments certified
+2_16
+21333333 21333333 boxes 515178 depth 24 adjusted 414 quadrature 38181982
+400 segments certified
+2_20
+26666667 26666667 boxes 389548 depth 24 adjusted 2 quadrature 25626084
+400 segments certified
+2_24
+32000000 32000000 boxes 276926 depth 24 adjusted 2 quadrature 17333607
+400 segments certified
+3_2
+2000000 4000000 boxes 95850 depth 24 adjusted 661 quadrature 7239755
+400 segments certified
+3_4
+4000000 8000000 boxes 77537 depth 24 adjusted 2 quadrature 3755250
+3 4000000 8000000 4000000 8000000 1 boxes 99059 cut 3 depth 26 window 34166061..67779004 checks 411451 cells 15984074
+3 4000000 8000000 4000000 8000000 -1 boxes 41743 cut 3 depth 26 window 34172712..67772548 checks 112414 cells 2234036
+400 segments certified
+3_6
+6000000 12000000 boxes 130137 depth 24 adjusted 2 quadrature 6250944
+3 6000000 12000000 6000000 12000000 1 boxes 67970 cut 3 depth 26 window 35400504..67599067 checks 264819 cells 9829888
+3 6000000 12000000 6000000 12000000 -1 boxes 213376 cut 3 depth 26 window 35385221..67613731 checks 1651586 cells 76563043
+400 segments certified
+3_8
+8000000 16000000 boxes 226731 depth 24 adjusted 35 quadrature 11634972
+3 8000000 16000000 8000000 16000000 1 boxes 517552 cut 308 depth 26 window 36799896..67327149 checks 2620750 cells 107563220
+3 8000000 16000000 8000000 16000000 -1 boxes 179825 cut 3 depth 26 window 36637967..67500001 checks 822208 cells 25399399
+400 segments certified
+3_10
+10000000 20000000 boxes 338114 depth 24 adjusted 836 quadrature 22483858
+3 10000000 20000000 10000000 20000000 1 boxes 49235 cut 3 depth 26 window 38215240..67250000 checks 159617 cells 4470608
+3 10000000 20000000 10000000 20000000 -1 boxes 397766 cut 359 depth 26 window 37910113..67400390 checks 3523443 cells 161559187
+400 segments certified
+3_12
+12000000 24000000 boxes 346990 depth 24 adjusted 795 quadrature 19420401
+3 12000000 24000000 12000000 24000000 1 boxes 41690 cut 3 depth 26 window 29200722..76775972 checks 145482 cells 4030276
+3 12000000 24000000 12000000 24000000 -1 boxes 510618 cut 436 depth 26 window 39162533..67500000 checks 4183175 cells 190516432
+400 segments certified
+3_14
+14000000 28000000 boxes 418794 depth 24 adjusted 502 quadrature 25067398
+3 14000000 28000000 14000000 28000000 1 boxes 242738 cut 3 depth 26 window 29295030..78000004 checks 1217439 cells 49824441
+3 14000000 28000000 14000000 28000000 -1 boxes 705467 cut 2 depth 26 window 39180921..68750002 checks 5201114 cells 230522539
+400 segments certified
+3_16
+16000000 32000000 boxes 1095360 depth 24 adjusted 1770 quadrature 122364819
+400 segments certified
+3_20
+20000000 40000000 boxes 883078 depth 24 adjusted 7597 quadrature 112238629
+400 segments certified
+3_24
+24000000 48000000 boxes 869557 depth 24 adjusted 22406 quadrature 123221096
+400 segments certified
+ldy/3_2 3200 verified lines
+ldy/3_4 3200 verified lines
+ldy/3_6 3200 verified lines
+ldy/3_8 3200 verified lines
+ldy/3_10 3200 verified lines
+ldy/3_12 3200 verified lines
+ldy/3_14 3200 verified lines
+ldy/3_16 3200 verified lines
+ldy/3_20 3200 verified lines
+ldy/3_24 3200 verified lines
+208_L_24 4 10666667 10666667 5333334 10666667 1 boxes 254632 cut 51 depth 28 window 100000000..0 checks 957140 cells 24600041
+206_L_24 4 8000000 8000000 4000000 8000000 1 boxes 302035 cut 99 depth 28 window 100000000..0 checks 1347525 cells 55755480
+204_L_24 4 5333333 5333333 2666666 5333333 1 boxes 112798 cut 107 depth 28 window 100000000..0 checks 404764 cells 10281199
+208_L_03 4 10666667 10666667 0 8000000 1 boxes 1045137 cut 588 depth 28 window 100000000..0 checks 5197284 cells 312524351
+206_L_03 4 8000000 8000000 0 6000000 1 boxes 825871 cut 377 depth 28 window 100000000..0 checks 4100208 cells 246958274
+204_L_03 4 5333333 5333333 0 4000000 1 boxes 268139 cut 84 depth 28 window 100000000..0 checks 1293765 cells 76238897
+208_L_32 4 10666667 10666667 8000000 5333334 1 boxes 268020 cut 139 depth 28 window 100000000..0 checks 1012650 cells 26160784
+206_L_32 4 8000000 8000000 6000000 4000000 1 boxes 324233 cut 177 depth 28 window 100000000..0 checks 1540631 cells 68409105
+204_L_32 4 5333333 5333333 4000000 2666666 1 boxes 121584 cut 175 depth 28 window 100000000..0 checks 438748 cells 10846377
+308_L_44 4 8000000 16000000 8000000 16000000 1 boxes 1821485 cut 1506 depth 28 window 100000000..0 checks 8402559 cells 419884252
+306_L_44 4 6000000 12000000 6000000 12000000 1 boxes 521716 cut 779 depth 28 window 100000000..0 checks 2063885 cells 71032974
+304_L_44 4 4000000 8000000 4000000 8000000 1 boxes 364791 cut 418 depth 28 window 100000000..0 checks 1430457 cells 48404938
+308_L_24 4 8000000 16000000 4000000 16000000 1 boxes 348504 cut 296 depth 28 window 100000000..0 checks 1338320 cells 38273427
+306_L_24 4 6000000 12000000 3000000 12000000 1 boxes 324321 cut 292 depth 28 window 100000000..0 checks 1240451 cells 35049100
+304_L_24 4 4000000 8000000 2000000 8000000 1 boxes 251222 cut 196 depth 28 window 100000000..0 checks 958971 cells 28715007
+208_L_25 4 10666667 10666667 5333334 13333334 1 boxes 323934 cut 89 depth 28 window 100000000..0 checks 1236441 cells 33998492
+206_L_25 4 8000000 8000000 4000000 10000000 1 boxes 316953 cut 98 depth 28 window 100000000..0 checks 1210459 cells 33848006
+204_L_25 4 5333333 5333333 2666666 6666666 1 boxes 226724 cut 141 depth 28 window 100000000..0 checks 858473 cells 24161028
+208_L_42 4 10666667 10666667 10666667 5333334 1 boxes 593503 cut 1086 depth 28 window 100000000..0 checks 2339872 cells 74610503
+206_L_42 4 8000000 8000000 8000000 4000000 1 boxes 454763 cut 358 depth 28 window 100000000..0 checks 1775213 cells 55423938
+204_L_42 4 5333333 5333333 5333333 2666666 1 boxes 270488 cut 347 depth 28 window 100000000..0 checks 1035411 cells 32599614
+208_L_14 4 10666667 10666667 2666667 10666667 1 boxes 368712 cut 465 depth 28 window 100000000..0 checks 1761604 cells 99374492
+206_L_14 4 8000000 8000000 2000000 8000000 1 boxes 673384 cut 367 depth 28 window 100000000..0 checks 3357035 cells 198794523
+204_L_14 4 5333333 5333333 1333333 5333333 1 boxes 253550 cut 10 depth 28 window 100000000..0 checks 1235520 cells 72171374
+308_L_04 4 8000000 16000000 0 16000000 1 boxes 296879 cut 229 depth 28 window 100000000..0 checks 1340234 cells 68919127
+306_L_04 4 6000000 12000000 0 12000000 1 boxes 787516 cut 1650 depth 28 window 100000000..0 checks 3844771 cells 219870112
+304_L_04 4 4000000 8000000 0 8000000 1 boxes 506592 cut 1513 depth 28 window 100000000..0 checks 2532129 cells 149694075
+208_L_13 4 10666667 10666667 2666667 8000000 1 boxes 595023 cut 583 depth 28 window 100000000..0 checks 3064758 cells 183398056
+206_L_13 4 8000000 8000000 2000000 6000000 1 boxes 605307 cut 268 depth 28 window 100000000..0 checks 3241320 cells 199341393
+204_L_13 4 5333333 5333333 1333333 4000000 1 boxes 153320 cut 2 depth 28 window 100000000..0 checks 712174 cells 40852135
+308_L_03 4 8000000 16000000 0 12000000 1 boxes 1170812 cut 2197 depth 28 window 100000000..0 checks 5832069 cells 345345773
+306_L_03 4 6000000 12000000 0 9000000 1 boxes 889452 cut 1467 depth 28 window 100000000..0 checks 4444529 cells 265701845
+304_L_03 4 4000000 8000000 0 6000000 1 boxes 443126 cut 1048 depth 28 window 100000000..0 checks 2204664 cells 130880658
+308_L_15 4 8000000 16000000 2000000 20000000 1 boxes 276442 cut 252 depth 28 window 100000000..0 checks 1189200 cells 39235853
+306_L_15 4 6000000 12000000 1500000 15000000 1 boxes 298501 cut 231 depth 28 window 100000000..0 checks 1136765 cells 31489046
+304_L_15 4 4000000 8000000 1000000 10000000 1 boxes 320418 cut 195 depth 28 window 100000000..0 checks 1274607 cells 44972989
++ ./large 500 667 100000 125 280 100000 75 18000
+db 3 rho 33000000 # 820
+set 0 win 66038
+range 50000000 66700000 12500000 28000000 min 7500000 minU 7500000 boxes 22482 endpoints 109678 leaves 66038 margins 20 depth 6 jets 22398 trials 202447 cells 24498543 fail 0
++ ./large 580 615 100000 145 280 100000 65 18000 90
+db 3 rho 33000000 # 820
+set 0 win 19780
+range 58000000 61500000 14500000 28000000 min 6500000 minU 9000000 boxes 4589 endpoints 34971 leaves 19780 margins 21 depth 6 jets 4589 trials 70717 cells 8558418 fail 0
++ ./none prices.tab 550 667 100000 200000
+208_L_24 72892
+206_L_24 943
+204_L_24 0
+208_L_03 0
+206_L_03 0
+204_L_03 0
+208_L_32 8915
+206_L_32 0
+204_L_32 0
+308_L_44 1589
+306_L_44 20
+304_L_44 0
+308_L_24 960
+306_L_24 45
+304_L_24 0
+208_L_25 0
+206_L_25 0
+204_L_25 0
+208_L_42 0
+206_L_42 0
+204_L_42 0
+208_L_14 0
+206_L_14 0
+204_L_14 0
+308_L_04 0
+306_L_04 0
+304_L_04 0
+208_L_13 0
+206_L_13 0
+204_L_13 0
+308_L_03 0
+306_L_03 0
+304_L_03 0
+308_L_15 0
+306_L_15 34
+304_L_15 0
+q 550 667 jobs 11246 calls 163605 leaves 85398 cells 138743943 margin 13 depth 6 failed 0
++ ./small 500 575 100000 0 75 100000 100000 100000 60000
+set 0 224 win 2400
+set 1 203 win 47
+set 2 232 win 3130
+set 3 344 win 917
+set 4 324 win 0
+set 5 225 win 10
+set 6 242 win 36071
+set 7 214 win 745
+set 8 304 win 0
+set 9 213 win 0
+set 10 303 win 0
+set 11 315 win 0
+range 50000000 57500000 0 7500000 count 5625 strips 75 endpoints 88373 leaves 43320 margins 16 depth 13 jets 27062 trials 632089 cells 29402854 fail 0
++ ./small 575 580 50000 0 75 50000 100000 50000 35000
+set 0 224 win 676
+set 1 203 win 945
+set 2 232 win 6559
+set 3 344 win 3269
+set 4 324 win 0
+set 5 225 win 263
+set 6 242 win 12375
+set 7 214 win 1695
+set 8 304 win 0
+set 9 213 win 0
+set 10 303 win 0
+set 11 315 win 0
+range 57500000 58000000 0 7500000 count 1500 strips 10 endpoints 53496 leaves 25782 margins 16 depth 7 jets 13186 trials 612164 cells 27142407 fail 0
++ ./small 615 667 100000 0 75 100000 100000 100000 60000
+set 0 224 win 143
+set 1 203 win 1274
+set 2 232 win 99
+set 3 344 win 842
+set 4 324 win 21397
+set 5 225 win 0
+set 6 242 win 0
+set 7 214 win 1214
+set 8 304 win 9084
+set 9 213 win 0
+set 10 303 win 9
+set 11 315 win 0
+range 61500000 66700000 0 7500000 count 3900 strips 52 endpoints 67571 leaves 34062 margins 16 depth 9 jets 26828 trials 522008 cells 21870867 fail 0
++ ./small 580 615 100000 0 44 100000 100000 100000 60000
+set 0 224 win 1260
+set 1 203 win 2063
+set 2 232 win 2194
+set 3 344 win 9426
+set 4 324 win 581
+set 5 225 win 401
+set 6 242 win 3004
+set 7 214 win 12468
+set 8 304 win 2811
+set 9 213 win 0
+set 10 303 win 2
+set 11 315 win 0
+range 58000000 61500000 0 4400000 count 1540 strips 35 endpoints 70594 leaves 34210 margins 16 depth 8 jets 13554 trials 1154060 cells 40191912 fail 0
++ ./small 580 615 50000 44 75 50000 100000 50000 35000
+set 0 224 win 14760
+set 1 203 win 527
+set 2 232 win 11293
+set 3 344 win 7546
+set 4 324 win 16835
+set 5 225 win 6046
+set 6 242 win 18369
+set 7 214 win 3251
+set 8 304 win 5960
+set 9 213 win 0
+set 10 303 win 0
+set 11 315 win 0
+range 58000000 61500000 4400000 7500000 count 4340 strips 70 endpoints 169395 leaves 84587 margins 16 depth 11 jets 39456 trials 1770544 cells 102601100 fail 0
+PASS. All finite checks in the joint comparison succeeded.

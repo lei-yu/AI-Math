@@ -1,0 +1,38 @@
++ g++ -std=c++20 -DLOWER_DIM -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/mass.cpp -o mass
++ g++ -std=c++20 -DLOWER_DIM -O3 -fsanitize=undefined -fno-sanitize-recover=all /workspace/rerun/verification/joint/compress.cpp -o compress
+b, beta=98700000 checks=55778 margin=2692 PASS
+./compress 50000 50500 16666 11 ok=11/11 visits=5403 leaves=2676 integrals=2676 cells=280980 margin=137435
+./compress 50500 51000 16833 11 ok=11/11 visits=5301 leaves=2633 integrals=2633 cells=276465 margin=133090
+./compress 51000 51500 17000 11 ok=11/11 visits=5227 leaves=2589 integrals=2589 cells=271845 margin=130052
+./compress 51500 52000 17166 11 ok=11/11 visits=5143 leaves=2545 integrals=2545 cells=267225 margin=126457
+./compress 52000 52500 17333 11 ok=11/11 visits=5073 leaves=2501 integrals=2501 cells=262605 margin=122299
+./compress 52500 53000 17500 11 ok=11/11 visits=4951 leaves=2455 integrals=2455 cells=257775 margin=121905
+./compress 53000 53500 17666 11 ok=11/11 visits=4873 leaves=2410 integrals=2410 cells=253050 margin=118565
+./compress 53500 54000 17833 11 ok=11/11 visits=4783 leaves=2364 integrals=2364 cells=248220 margin=114996
+./compress 54000 54500 18000 11 ok=11/11 visits=4713 leaves=2318 integrals=2318 cells=243390 margin=112542
+./compress 54500 55000 18166 11 ok=11/11 visits=4597 leaves=2271 integrals=2271 cells=238455 margin=109425
+./compress 55000 55500 18333 11 ok=11/11 visits=4523 leaves=2223 integrals=2223 cells=233415 margin=107938
+./compress 55500 56000 18500 11 ok=11/11 visits=4433 leaves=2176 integrals=2176 cells=228480 margin=104868
+./compress 56000 56500 18666 11 ok=11/11 visits=4335 leaves=2127 integrals=2127 cells=223335 margin=101055
+./compress 56500 57000 18833 11 ok=11/11 visits=4199 leaves=2078 integrals=2078 cells=218190 margin=100346
+./compress 57000 57500 19000 11 ok=11/11 visits=4111 leaves=2029 integrals=2029 cells=213045 margin=97459
+./compress 57500 58000 19166 11 ok=11/11 visits=4027 leaves=1979 integrals=1979 cells=207795 margin=95767
+./compress 58000 58500 19333 11 ok=11/11 visits=3915 leaves=1928 integrals=1928 cells=202440 margin=94084
+./compress 58500 59000 19500 11 ok=11/11 visits=3833 leaves=1878 integrals=1878 cells=197190 margin=91783
+./compress 59000 59500 19666 11 ok=11/11 visits=3729 leaves=1826 integrals=1826 cells=191730 margin=91225
+./compress 59500 60000 19833 11 ok=11/11 visits=3627 leaves=1773 integrals=1773 cells=186165 margin=90431
+./compress 60000 60500 20000 11 ok=11/11 visits=3505 leaves=1720 integrals=1720 cells=180600 margin=88918
+./compress 60500 61000 20166 11 ok=11/11 visits=3411 leaves=1668 integrals=1668 cells=175140 margin=86770
+./compress 61000 61500 20333 11 ok=11/11 visits=3327 leaves=1613 integrals=1613 cells=169365 margin=86393
+./compress 61500 62000 20500 11 ok=11/11 visits=3201 leaves=1560 integrals=1560 cells=163800 margin=83335
+./compress 62000 62500 20666 11 ok=11/11 visits=3107 leaves=1504 integrals=1504 cells=157920 margin=81954
+./compress 62500 63000 20833 11 ok=11/11 visits=3009 leaves=1448 integrals=1448 cells=152040 margin=81792
+./compress 63000 63500 21000 11 ok=11/11 visits=2825 leaves=1391 integrals=1391 cells=146055 margin=80613
+./compress 63500 64000 21166 11 ok=11/11 visits=2721 leaves=1334 integrals=1334 cells=140070 margin=79446
+./compress 64000 64500 21333 11 ok=11/11 visits=2619 leaves=1276 integrals=1276 cells=133980 margin=79172
+./compress 64500 65000 21500 11 ok=11/11 visits=2495 leaves=1219 integrals=1219 cells=127995 margin=76768
+./compress 65000 65500 21666 11 ok=11/11 visits=2397 leaves=1159 integrals=1159 cells=121695 margin=76212
+./compress 65500 66000 21833 11 ok=11/11 visits=2289 leaves=1100 integrals=1100 cells=115500 margin=75114
+./compress 66000 66500 22000 11 ok=11/11 visits=2139 leaves=1039 integrals=1039 cells=109095 margin=74702
+./compress 66500 66700 22166 5 ok=5/5 visits=939 leaves=451 integrals=451 cells=47355 margin=76091
+PASS. Compression with sections of dimension two or three at b.

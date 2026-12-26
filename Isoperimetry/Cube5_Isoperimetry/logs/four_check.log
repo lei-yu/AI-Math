@@ -1,0 +1,16 @@
+check_B4.cpp
+visits 80809, mass 6191 (N<=1800), cut 34214 (N<=1800), largest sum 9998982/10000000
+
+mass.cpp
+PASS k=4 cap=9930000 tau 1700000 1790494 moment 0 2000000 q 7500000 7500000 nodes 677
+PASS k=4 cap=9930000 tau 1790493 1790494 moment 0 2000000 q 0 8000000 nodes 16467
+
+trace.cpp
+9 nodes. Leaves 3 2 0 0
+6893 nodes. Leaves 125 1296 1597 290
+
+elastic4.cpp
+ok=115/115 visits=5593 leaves=2854 integrals=85262 cells=18438478 margin=26
+ok=104/104 visits=52714 leaves=25359 integrals=524704 cells=196664288 margin=26
+
+PASS. Four-ball branch and moment and flux restrictions at a.

@@ -1,0 +1,10 @@
+Machin: 3.14159265358979 < pi < 3.14159265358980
+a in .08114847 .08114848
+B_4(a) in .45321856 .45321857
+b in .15514037 .15514038
+A_0 in .69813170 .69813171
+tau_a in .17904931 .17904932
+4.3-4.4 graph, edge, support and projection cutoffs OK
+5.2, 5.6, 7.1 branch limits, tiny-tail profile, rounded conjugate OK
+10.1, 10.3, 12.1-2 secant and physical volume checks OK
+PASS

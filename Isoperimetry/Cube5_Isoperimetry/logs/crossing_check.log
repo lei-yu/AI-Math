@@ -1,0 +1,55 @@
+envelope.py
+Base envelope verified
+Verified 15 upper lines
+
+verify.py
+Radial boxes 41 minimum positive corner margin in units 1e-12 6233440
+
+strip.py
+slope 0 1 1
+quartic 0 1 459/500 21
+slope 1 4 2
+quartic 1 4 459/500 41
+
+chord5.cpp
+visits 17653 discarded 303 accepted 8524 Nmax 192 minmargin 1010/100000000
+
+anisotropic5.cpp
+Anisotropic 99 nodes. Leaves 44 5 1 0
+51 nodes. Leaves 9 7 3 2
+
+i=0 ok=1 visits=63 verified=32 totals=3360 min=7442
+i=10 ok=1 visits=115 verified=57 totals=8820 min=1569
+i=20 ok=1 visits=629 verified=313 totals=65631 min=61
+i=30 ok=1 visits=4459 verified=2227 totals=2313339 min=26
+capsingle.cpp
+passed 11250
+
+chord.cpp
+visited 577344 leaves 288657 cells 111958704
+
+i=0 ok=1 visits=1749 verified=874 totals=16419041 min=26
+i=40 ok=1 visits=10489 verified=5241 totals=11616070 min=26
+i=10 ok=1 visits=1389 verified=694 totals=8231399 min=26
+i=50 ok=1 visits=2633 verified=1315 totals=1891374 min=27
+i=60 ok=1 visits=803 verified=397 totals=304333 min=34
+singlefast.cpp
+ok=70/70 visits=189410 leaves=94562 integrals=1220531 cells=172810619 margin=26
+
+i=20 ok=1 visits=1133 verified=566 totals=3855307 min=26
+i=0 ok=1 visits=2007 verified=1003 totals=19368627 min=26
+i=10 ok=1 visits=1227 verified=613 totals=5410567 min=27
+i=0 ok=1 visits=8253 verified=4126 totals=41109720 min=26
+i=10 ok=1 visits=1881 verified=939 totals=2502561 min=28
+i=20 ok=1 visits=775 verified=385 totals=516384 min=36
+i=30 ok=1 visits=585 verified=291 totals=344027 min=51
+i=40 ok=1 visits=463 verified=230 totals=250399 min=157
+doubleall.cpp
+ok=24/24 visits=32830 leaves=16403 integrals=911332 cells=197288212 margin=26
+ok=12/12 visits=18612 leaves=9300 integrals=631655 cells=131598839 margin=26
+ok=44/44 visits=64594 leaves=32216 integrals=963477 cells=135259077 margin=26
+
+nested.cpp
+ok 1 omega nodes 26327 leaves 13164 steps 6523744
+
+PASS. Remaining three-, one- and two-face tests at a.

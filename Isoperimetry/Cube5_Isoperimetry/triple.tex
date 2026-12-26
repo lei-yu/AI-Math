@@ -1,0 +1,418 @@
+\section{Three missing faces at the second crossing}\label{sec:radius5}
+We combine radial moment estimates with a strip argument. The files here and for the remaining
+cases at $a$ are in \file{verification/crossing}. Assume a fully
+active contact at $V=a$ with three missing faces and let
+$A=B_4(a)$, $\tau=a/A$. Our first aim is to force $q>.724$.
+
+\begin{proposition}\label{prop:radius5}
+At $V=a=6561/(8192\pi^2)$ put $A=729/(512\pi)$. Suppose a decreasing minimizer has $P=pA\le A$, $q=HV/P\in[2/3,3/4]$ and exactly three vanishing upper traces.
+After permuting coordinates it has the form
+\[
+ E=\{(x,z)\in(0,1)^2\times(0,1)^3:|z|<R(x)\}.
+\]
+Write $U=|\{R>0\}|$, $r_*=27/(16\pi)$ and $h=r_*H/2=3pq/2$.
+Either $R\equiv r_*$ or
+\[
+ h>1.086,\qquad q>0.724,\qquad U<0.85 .
+\]
+\end{proposition}
+
+The radial description follows from Section~\ref{sec:rotations}.
+The positive radius is smooth on $\Omega=\{R>0\}$ and $R<1$.
+Near its edge we have the same local regularity as for circular
+fibers in Section~\ref{sec:disk}. In particular $R^2$ extends smoothly
+through the edge from inside with nonzero gradient, $R$ extended by
+zero belongs to $W^{1,1}(Q_2)$, and $\nabla R/\sqrt{1+|\nabla R|^2}$
+tends to the inward normal. All these statements hold in reflected
+charts at seams.
+
+\subsection{A system of moment conditions}
+Set
+\[
+ X=R/r_*,\qquad y=\sqrt{1+|\nabla R|^2}=1/e,\qquad m=\int_\Omega X,\qquad N_2=\int_\Omega X^2 .
+\]
+Integrals without domains in the next display are over $\Omega$. We have $0<X<1.862$ there, and
+\begin{align}
+ \int X^3&=1,\qquad \int X^2 y=p\le1,\label{eq:rad5first}\\
+ \int X^{k-1}\big(ky+(2-k)/y-2hX\big)&=0 \qquad(k=1,2,\ldots),\label{eq:rad5mom}\\
+ \int \frac{1}{Xy}&=hU-\frac{r_*}{2}\Per(\Omega;(0,1)^2)
+ \le hU-0.476\sqrt{1-U}.\label{eq:rad5top}
+\end{align}
+The first line follows from volume and surface area in the positive octant. The other two follow from
+\[
+ \operatorname{div}(\nabla R/y)=2/(Ry)-H
+\]
+by testing with $R^k$ and integrating over the support. One can first integrate on inner parallel domains in the reflected base, then let their boundaries tend to the support boundary. The boundary term vanishes for $k\ge1$ and gives minus the support perimeter for $k=0$. The terms in the passage to the limit are integrable by $R\in W^{1,1}$ and the integrated equation for $k=0$. Since both upper base traces have positive volume, $\Omega$ contains relative neighborhoods of both lower edges. Reflect its complement across the two upper edges and extend by zero. Planar isoperimetry gives $\Per(\Omega;(0,1)^2)\ge\sqrt{\pi(1-U)}$ and $r_*\sqrt\pi/2>0.476$.
+
+In particular $hm\ge U$ and $\int Xy=hN_2$. Since $N_2\le U^{1/3}$, Cauchy--Schwarz implies
+\[
+ 0.476\sqrt{1-U}\le hU-U^{5/3}/h.
+\]
+Thus $1\le h\le9/8$. Indeed for $h\le1$ the right side is at most $U(1-U)$ and $U\sqrt{1-U}<0.476$. Equality $h=1$ forces $U=1$ and then $m=1$, hence $X=1$ almost everywhere. Also $U>0.36$, since on $[0,0.36]$ the right side is bounded above by the increasing function $9U/8-8U^2/9$ and even its endpoint value is too small.
+
+\subsection{A Neumann potential estimate}
+Extend $X$ by zero to the square, put $s^2=N_2-m^2$, and solve $-\Delta f=X-m$ with Neumann boundary conditions and zero mean. Then
+\begin{equation}\label{eq:rad5heat}
+ \|\nabla f\|_2\le s/\pi,\qquad
+ \|\nabla f\|_\infty\le 0.053+0.723s.
+\end{equation}
+For the first bound use the spectral gap. For the second use the heat representation on the evenly reflected torus of side two. Up to time $T=1/400$ the Euclidean heat kernel has directional derivative of $L^1$ norm $1/\sqrt{\pi t}$. Subtracting $1.862/2$ from $X$ gives a contribution at most $1.862\sqrt{T/\pi}<0.053$.
+For the rest, integrate the Fourier multipliers first. For any unit direction the squared norm of the resulting functional on $L^2$ with normalized measure is
+\[
+ \frac{1}{2\pi^2}\sum_{j\in\mathbb Z^2\setminus\{0\}}
+   \frac{\exp(-2\pi^2 T |j|^2)}{|j|^2}<0.723^2.
+\]
+The factor $1/2$ follows from the reflection and permutation symmetries of the lattice. For a rational check replace $\exp(-2\pi^2 T)$ by $0.952$, sum over $\|j\|_\infty<20$ and bound the remaining sum by $8(0.952)^{400}/(20(1-0.952))$, counting $8k$ points on each square shell of radius $k$.
+
+For $c\ge\|\nabla f\|_\infty$ and $0\le b<1/c$, pair $(1,r_*\nabla X)$ with $(\sqrt{1-b^2|\nabla f|^2},b\nabla f)$. Integration on the square yields
+\[
+ \int_\Omega(y-1)\ge
+ \left(r_* b-\frac{b^2}{\pi^2(1+\sqrt{1-b^2 c^2})}\right)s^2.
+\]
+Here $\int\nabla X\cdot\nabla f=s^2$ follows by heat regularization, since the short-time bound gives uniform convergence of the gradients and $X\in W^{1,1}$. Maximizing in $b$ gives the coefficient $r_*^2\pi^2/(1+\sqrt{1+r_*^2\pi^4 c^2})$.
+
+For a parameter rectangle $[l,r]\times[u,v]$ in $(h,U)$ put $M=u/r\le m\le1$. Cauchy--Schwarz gives $N_2\le\sqrt m$, hence $s^2\le1.5(1-M)$. Moreover
+\[
+ 3(1-m)=\int_{(0,1)^2}(X-1)^2(X+2)\le3.862\int_{(0,1)^2}(X-1)^2 .
+\]
+Consequently
+\begin{align}
+ \int_\Omega(y-1)&\ge C\left(\int_\Omega(X-1)^2+1-U\right),\label{eq:rad5energy}\\
+ c&=0.053+0.723\sqrt{1.5(1-M)},\nonumber\\
+ C&\le \frac{0.537^2\cdot9.86}{1+\sqrt{1+0.537^2(9.86)^2 c^2}}
+     \big(1-1.288(1-M)\big).\nonumber
+\end{align}
+Here the displayed upper limit for the choice of $C$ uses $r_*>0.537$, $\pi^2>9.86$ and $s^2=\int(X-1)^2-(1-m)^2$. One may always take $C=0$.
+
+\subsection{Polynomial certificates}
+The file \texttt{cert.json} contains 41 parameter rectangles covering the part of $[1,9/8]\times[0.36,1]$ where $h\le1.086$ or $U\ge0.85$. On each rectangle set $A_h=\alpha+\eta(h-1)$ and use the given constants $\beta,\mu,d,c_1,\ldots,c_n$ with $\mu,d\ge0$, together with an admissible $C$ from \eqref{eq:rad5energy}. The certificate gives the pointwise inequality
+\begin{align*}
+ 0\le{}&x^3-A_h xt-\beta x^4t+\mu t^2
+       -d x\big(1-t-C(x-1)^2t\big)\\
+ &\quad-\sum_{k=1}^{n} c_k x^k\big(k+(2-k)t^2-2hxt\big)
+ \qquad (0\le x\le1.862,\ 0\le t\le1).
+\end{align*}
+Taking $x=X,t=1/y$, dividing by $xt$ and integrating yields, by \eqref{eq:rad5first}--\eqref{eq:rad5top} and \eqref{eq:rad5energy},
+\[
+ 1\ge p\ge (A_h-\mu h)U+\beta+0.476\mu\sqrt{1-U}+d C(1-U).
+\]
+The right side is affine in $h$ and concave in $U$. Its value at every rectangle corner exceeds one, apart from the already classified corner $(h,U)=(1,1)$, where it is one. Interpolation gives the strict contradiction at every other point. This proves Proposition~\ref{prop:radius5}.
+
+\paragraph{Exact verification.}
+The program \texttt{verify.py} uses only Python integer and rational arithmetic. Each data row has the form
+\[
+ (10^4l,10^4r,10^4u,10^4v,N,10^3C,\mathbf c),\qquad
+ \mathbf c=10^{12}(\alpha,\beta,\mu,d,\eta,c_1,\ldots,c_n).
+\] Square roots are rounded outwards at scale $10^{12}$. The pointwise polynomial is affine in $h$, so only its endpoint values are needed. Substitute $x=(i+w)/N$ on the intervals covering $[0,1.862]$. In degree $n+1$ the Bernstein coefficient of $x^k$ at index $j$ equals
+\[
+ N^{-k}\sum_{b=0}^{\min(j,k)}\binom{k}{b}i^{k-b}
+ \frac{\binom{j}{b}}{\binom{n+1}{b}}.
+\]
+This gives quadratics in $t$ for all coefficients of the certificate polynomial. The program checks each quadratic at its endpoints and at its vertex when convex with an interior minimum. Nonnegativity of the Bernstein basis proves the pointwise inequality. The smallest positive corner margin, rounded down at scale $10^{12}$, is $6233440$ units.
+
+\subsection{A weighted strip inequality for three-dimensional ball fibers}
+\label{sec:strip5}
+The next estimate retains the endpoint of a one-dimensional graph while allowing an anisotropic change in its area element. The two parameters in this estimate will account for an upper trace and a normal moment in the same direction.
+\begin{lemma}\label{lem:strip5}
+Let $f\ge0$ be absolutely continuous and nonincreasing on $[0,1]$, $z=\int_0^1 f$ and $\tau=9/(16\pi)$. For $L>0$ one has
+\begin{equation}\label{eq:strip5}
+ \int_0^1\sqrt{f^{4/3}+L^2\tau^2 f'^2}\,ds+K f(1)
+ \ge \min\{L^{1/4} z^{3/4},\ z^{2/3}+kz\}
+\end{equation}
+if $K=k=0$. It also holds for $(L,K,k)=(\sqrt{1.1},0.040,0.027)$.
+\end{lemma}
+\begin{proof}
+Assume $z>0$ and put $f(0)=d^3$, $f(1)=t^3 d^3$. Define
+\[
+ D=1+t+t^2,\qquad \sigma=D/(1+t),\qquad I=t^2/D .
+\]
+On the range of $f$, the chord of $x^{2/3}$ is $C(x)=x/(d\sigma)+Id^2$, with the tangent convention at $t=1$. Pair $(f^{2/3},L\tau|f'|)$ with
+$(C(f)/f^{2/3},\sqrt{1-C(f)^2/f^{4/3}})$ where $f>0$ and use $(1,0)$ elsewhere. Changing variables in the second term gives the lower bound
+\begin{equation}\label{eq:strip5cost}
+ \frac{z}{d\sigma}+Id^2+d^3 E,\qquad
+ E=L W(t)+Kt^3,\quad
+ W(t)=3\tau\int_t^1 \sqrt{x^4-(x^3/\sigma+I)^2}\,dx.
+\end{equation}
+We will prove the lower bound
+\begin{align}
+ D W(t)&\ge W_0(t):=\frac{27}{256}(1-t)^2(1+3t+b t^2+c t^3),\label{eq:strip5poly}\\
+ (b,c)&=(3.08,0.70)\ \ (0\le t\le1/4),\qquad
+ (b,c)=(3.55,0.90)\ \ (1/4\le t\le1).\nonumber
+\end{align}
+Either pair is valid at the joining point.
+
+\paragraph{The unweighted endpoint.}
+A polynomial comparison in \eqref{eq:strip5poly} gives
+\[
+ W(t)\ge\frac{27}{256}\sigma^3\left(1-\frac{27I}{4\sigma^2}\right).
+\]
+Indeed $\sigma^3-27I\sigma/4=(1-t)^2(t+2)^2(2t+1)^2/(4(1+t)^3)$, and clearing the denominators leaves a polynomial with nonnegative Bernstein coefficients on each subinterval. Since $0\le I\le4\sigma^2/27$, the resulting bound in \eqref{eq:strip5cost} for $K=0$ is bounded below by the smaller of its two endpoint values as a function of $I$, with $d\sigma$ fixed. The values are
+\[
+ z/(d\sigma)+(27/256)L(d\sigma)^3,\qquad
+ z/(d\sigma)+4(d\sigma)^2/27 .
+\]
+Minimizing separately in $d\sigma>0$ proves the first claim.
+
+\paragraph{The endpoint penalty.}
+Now use the specified positive $K,k$. Write $\lambda=z^{1/3}$ and $u=\lambda/d\in(0,1]$. After division by $z^{2/3}$ our bound becomes
+\[
+ A(u)+\lambda E/u^3,\qquad A(u)=u/\sigma+I/u^2 .
+\]
+Let $\lambda_0$ be the first positive root of $L\lambda_0=(1+k\lambda_0)^4$, and $\beta=1+k\lambda_0$. We have $\lambda_0<1.069$, $\beta^{-3}\ge0.918$, and $K/L\ge0.0381$. Two polynomial checks give, for $0\le s\le1$,
+\begin{align*}
+ W_1&=W_0+0.0381Dt^3,\qquad 1.0488 W_1\ge kD,\\
+ 0&\le(1+t)s^4-Ds^3+0.918t^2s+W_1 .
+\end{align*}
+The first gives $E\ge k$ since $L>1.0488$. In the second substitute $s=u/\beta$, use $DE/L\ge W_1$, and multiply by $\beta^4/(D u^3)$. This gives $A(u)+\lambda_0 E/u^3\ge\beta$. For $\lambda\ge\lambda_0$ the slope $E/u^3$ is at least $k$, as required.
+
+For $\lambda<\lambda_0$ and $A(u)\ge3\beta/4$, interpolate the lower bounds at zero and $\lambda_0$. The interpolant through $(0,3\beta/4)$ and $(\lambda_0,\beta)$ is tangent to the concave function $(L\lambda)^{1/4}$ at $\lambda_0$. For $A(u)<3\beta/4$, choose $u_0\in(u,1)$ with $A(u_0)=3\beta/4$, possible since $A(1)=1$. The bound at $\lambda_0$ gives
+\[
+ A(u)^3 E/u^3\ge A(u_0)^3 E/u_0^3\ge 27L/256 ,
+\]
+using that $A(u)/u$ is nonincreasing. Minimizing the sum with this product constraint gives $A(u)+\lambda E/u^3\ge(L\lambda)^{1/4}$.
+
+\paragraph{The integral estimate.}
+Set $x=t+(1-t)y$ and
+\[
+ H(t,y)=((1+t)x+t)\big(Dx^2+(1+t)x^3+t^2\big).
+\]
+Factoring the difference of squares in \eqref{eq:strip5cost} yields
+\[
+ DW(t)=3\tau(1-t)^2\int_0^1\sqrt{y(1-y)H(t,y)}\,dy .
+\]
+Near $t=0$ we need equality to first order. Put
+\begin{align*}
+ P(t,y)={}&y+y^2+t(2+2y-y^2)\\
+ &+t^2(0.7+4(1-y)+2(1-y)^3)+t^3(0.2+1-y).
+\end{align*}
+The polynomial $((1+y)H-yP^2)/t^2$ has nonnegative tensor Bernstein coefficients in degrees $(4,7)$ on the unit square. Thus $\sqrt H\ge\sqrt{y/(1+y)}P$. The resulting integral without its prefactor is
+\begin{align*}
+ \int_0^1 \frac{y(1-y)P(t,y)}{\sqrt{1-y^2}}\,dy
+ ={}&\frac{\pi}{16}(1+3t)+\left(\frac{553}{30}-\frac{227\pi}{40}\right)t^2\\
+ &+\left(\frac{28}{15}-\frac{11\pi}{20}\right)t^3 .
+\end{align*}
+This follows by $y=\sin\theta$ and gives the first choice in \eqref{eq:strip5poly}.
+
+For $1/4\le t\le1$, use the tensor Bernstein coefficients $H_{ij}$ of $H$ on $[1/4,1]\times[0,1]$ in degrees $(100,180)$. They are all nonnegative. Concavity of the square root gives a lower bound with coefficients $\sqrt{H_{ij}}$. Integration against the probability density $8\sqrt{y(1-y)}/\pi$ averages the coefficients in each row using weights proportional to
+\[
+ (2j+1)\binom{2j}{j}\,(2m-2j+1)\binom{2m-2j}{m-j},
+ \qquad m=180,
+\]
+by the beta integral. Each row average exceeds or equals the corresponding degree-100 Bernstein coefficient of $(1+3t+3.55t^2+0.90t^3)/2$. This proves the second choice in \eqref{eq:strip5poly}.
+
+The script \texttt{strip.py} checks all of the polynomial comparisons above using rational arithmetic, with the square roots of the $H_{ij}$ rounded down at scale $10^{11}$. It uses the monomial-to-Bernstein identity of the preceding subsection after affine substitution. For the endpoint penalty it uses degrees $(5,4)$ in $(t,s)$ and recursively bisects alternating coordinates by de Casteljau subdivision. The quartic checks close on 21 and 41 subrectangles, respectively.
+\end{proof}
+
+\subsection{The two remaining normal moments}
+For a nonconstant graph write $w$ for the smaller remaining moment in direction $j$ and $\gamma$ for the larger one in direction $i$. The three zero traces have moment $1-q$ each, so
+\[
+ 0.724<q\le0.75,\qquad w+\gamma=3q-2,\qquad w\le\gamma.
+\]
+
+Both are positive by full activity. The constant graph in
+Proposition~\ref{prop:radius5} is already impossible by the same
+assumption.
+
+Let $F=X^3$, $z(s)=\int_0^1 F(x_i,s)\,dx_i$, and set $l=z(1)$, $S=z(0)$, $\xi=\int_0^1F(1,s)\,ds$. Thus $z$ is the section volume divided by $V$ and has mean one. The graph integrals give
+\[
+ p=\int_{(0,1)^2}\sqrt{F^{4/3}+\tau^2|\nabla F|^2}\,dx.
+\]
+Lemma~\ref{lem:strip5} with $L=1$ applies to both end faces in each direction. The restrictions are absolutely continuous by the same monotonicity and graph argument as for interior lines, using reflection to extend the base. The endpoint flux and projection bounds give
+\begin{align}
+ l^{3/4}&\le1-w+q(l-1),\qquad
+ S^{2/3}\le1-w+q(S-1),\label{eq:strip5ends}\\
+ \xi^{3/4}&\le1-\gamma+q(\xi-1),\qquad
+ \tau(S-l)\le\sqrt{w},\qquad 0\le l<1<S.\nonumber
+\end{align}
+
+For $w\ge0.015$ we use $b=0.05$, $L=\sqrt{1+2b}$, $K=0.040$ and $k=0.027$. Let $Z(v)=\min\{L^{1/4}v^{3/4},v^{2/3}+kv\}$, and let $C_0$ be its chord on $[l,S]$. Increasing the weight of the $x_i$ derivative gives
+\[
+ \int_{(0,1)^2}\sqrt{F^{4/3}+\tau^2(L^2 F_i^2+F_j^2)}\,dx
+ \le p(1+b\gamma)\le1+b\gamma ,
+\]
+since the integrand is multiplied by $\sqrt{1+2b\nu_i^2}\le1+b\nu_i^2$. On each line at $x_j=s$, the integral triangle inequality bounds this modified cost from below by the norm of the vector with components
+\[
+ \int_0^1\sqrt{F^{4/3}+\tau^2 L^2 F_i^2}\,dx_i,\qquad
+ \tau|z'(s)|.
+\]
+By Lemma~\ref{lem:strip5}, adding $K F(1,s)$ to the first component makes it at least $Z(z(s))$. Integrating, using the triangle inequality again and testing with the unit vector whose first component is $C_0/Z$ and whose second component is nonnegative, gives
+\begin{equation}\label{eq:strip5target}
+ 1+K\xi+b\gamma\ge C_0(1)+
+ \tau\int_l^S\sqrt{1-(C_0(v)/Z(v))^2}\,dv .
+\end{equation}
+The integrand at a zero endpoint may be defined by its one-sided limit. Lemma~\ref{lem:chord5} below contradicts this necessary inequality.
+
+\subsection{Verification of the anisotropic chord bound}
+\label{sec:chord5}
+Here are the finite inequalities needed in the preceding reduction. We use
+\[
+ Z(z)=\min\{(1.1)^{1/8}z^{3/4},\ z^{2/3}+0.027z\},\qquad
+ \tau=9/(16\pi).
+\]
+Write $L_{l,S}$ for the chord of $Z$ on $[l,S]$. For a nonnegative concave function that is positive on $(0,\infty)$, the expression below uses the one-sided value at zero whenever necessary.
+
+\begin{lemma}\label{lem:chord5}
+Suppose $0.724\le q\le0.75$, $0.015\le w\le\gamma=3q-2-w$,
+$0\le l<1<S$, $0\le\xi\le1$, and
+\begin{align*}
+ \tau^2(S-l)^2&\le w,\qquad
+ l^{3/4}\le 1-w+q(l-1),\\
+ S^{2/3}&\le1-w+q(S-1),\qquad
+ \xi^{3/4}\le1-\gamma+q(\xi-1).
+\end{align*}
+Then
+\[
+ L_{l,S}(1)+\tau\int_l^S
+ \sqrt{1-\bigl(L_{l,S}(z)/Z(z)\bigr)^2}\,dz
+ >1+0.040\xi+0.050\gamma.
+\]
+\end{lemma}
+
+\begin{proof}
+We have $w\le1/8$, so $S\le1+\sqrt{1/8}/\tau<3$. The program
+\texttt{chord5.cpp} uses bisection of the endpoint rectangle $[0,1]\times[1,3]$. We explain how it eliminates $q,w,\xi$ and bounds the integral.
+
+\paragraph{Eliminating the three parameters.}
+Fix $l\in[a,b]$, $S\in[c,d]$, and $q\in[q_0,q_1]$. Write $\tau_0=0.17904931<\tau$. Then
+\begin{align*}
+ w_-&=\max\{0.015,\tau_0^2(c-b)^2\}\le w,\\
+ w_+&=\min\{(3q_1-2)/2,\ 1-a^{3/4}-q_0(1-a),\
+                  1-d^{2/3}+q_1(d-1)\}\ge w.
+\end{align*}
+Indeed the upper bounds from the two ends are nonincreasing in $l$ and nondecreasing in $S$, respectively. Intervals with $w_->w_+$ are discarded.
+For any remaining interval,
+\[
+ \xi^{3/4}-q_0\xi
+ \le 3-4q_0+w-(q-q_0)(4-\xi)\le3-4q_0+w.
+\]
+The function $z\mapsto z^{3/4}-q_0 z$ is increasing and concave on $[0,1]$. Its inverse is increasing and convex, and the right side is in its range since $0\le w\le1/8$ and $0.724\le q_0\le0.75$. Write $X(w)$ for the inverse at $3-4q_0+w$. Then
+\[
+ 0.040\xi+0.050\gamma
+ \le\max_{v\in\{w_-,w_+\}}
+ \{0.040X(v)+0.050(3q_1-2-v)\}
+\]
+by convexity. The code takes the largest of these upper bounds over the $104$ consecutive $q$-intervals of length $0.00025$. The inverse is bounded above by bisection, reducing each comparison to integer powers.
+
+\paragraph{A lower sum for the integral.}
+When $b<c$, concavity of $Z$ gives $L_{l,S}(1)\ge L_{a,d}(1)$ and $L_{l,S}\le L_{b,c}$ on $[b,c]$. We retain only this inner interval for the integral. The numerator
+\[
+ m(z)=\sqrt{Z(z)^2-L_{b,c}(z)^2}
+\]
+is concave on $[b,c]$. Indeed $(u,v)\mapsto\sqrt{u^2-v^2}$ is concave on $u\ge |v|$ and nondecreasing in $u$, as follows by differentiating in the interior and taking limits. On a mesh cell $[x,y]$ let $m_x,m_y$ be nonnegative lower bounds for the two endpoint values of $m$. The linear interpolant is a lower bound throughout. If $m_x+m_y>0$, Jensen's inequality for the convex function $1/Z$, using this interpolant as weight, gives
+\[
+ \int_x^y\frac{m(z)}{Z(z)}\,dz
+ \ge \frac{(y-x)(m_x+m_y)}{2Z(\bar z)},\qquad
+ \bar z=x+\frac{(y-x)(m_x+2m_y)}{3(m_x+m_y)}.
+\]
+A cell with two zero lower bounds contributes zero. This estimate retains the variation in the denominator even on cells close to either end of the chord.
+
+\paragraph{Arithmetic.}
+The integer scale is $10^8$. Use $1.01198502<(1.1)^{1/8}<1.01198503$ and outward rounding. In particular, the lower bound for $m$ uses a lower bound for $Z$ and an upper bound for $L_{b,c}$, with a negative radicand replaced by zero. The centroid $\bar z$ is rounded up since $Z$ is nondecreasing. All trial roots are checked by integer comparisons with signed 128-bit intermediates. The code uses $24$ to $192$ cells on accepted boxes. Each failure of the lower estimate triggers subdivision or an explicit failure at the prescribed depth limit. The run visited $17653$ boxes, discarded $303$ infeasible leaves and certified $8524$ leaves by the strict integral inequality. The smallest certified margin was $1010\cdot10^{-8}$.
+\end{proof}
+
+\subsection{The smaller base moment}\label{sec:anisotropic5}
+
+We continue at the crossing $V=a$, with $A=I_4(V)$, $\tau=V/A$
+and $P=\lambda A\le A$. Suppose exactly three upper traces vanish,
+so that the fibers over a square are octants of three-balls.
+Write $i,j$ for the two base directions with moments $\gamma,w$,
+respectively, where $\gamma\ge w$. The three other moments are all
+$1-q$, so
+\[
+ \gamma=3q-2-w,\qquad d=1-q-\gamma=3-4q+w.
+\]
+\begin{proposition}\label{prop:aniso5}
+Under these hypotheses, if $0.72\le q\le3/4$, then $w>0.015$.
+\end{proposition}
+
+\paragraph{Charging the perpendicular normal component.}
+In direction $i$ write $x=u(t)/V$ and $Q(x)=d+qx$. For $k\ge0$ put
+\[
+ Z_k(x)=\min\{(1+2k)^{1/8}x^{3/4},x^{2/3}\}.
+\]
+Consider a regular section $x_i=t$ with relative boundary $\Sigma_t$.
+Put $r=\sqrt{1-\nu_i^2}$ and abbreviate
+$\langle f\rangle=\int_{\Sigma_t} f\,d\mathcal H^3/r$.
+The four-dimensional unit normal of the section has $j$-component
+$\nu_j/r$. By the strip estimate of Lemma~\ref{lem:strip5} its weighted
+perimeter satisfies
+\[
+ p_k=\big\langle\sqrt{r^2+2k\nu_j^2}\big\rangle\ge A Z_k(x).
+\]
+Indeed if the three-dimensional fiber volume along $x_j$ is $Vf(x_j)$,
+the weighted perimeter divided by $A$ is the integral of
+$\sqrt{f^{4/3}+(1+2k)\tau^2(f')^2}$, with $L=\sqrt{1+2k}$ in the strip lemma. Absolute continuity follows
+from monotonicity and smoothness on the positive interval, together
+with continuity at its endpoints. The missing upper faces ensure that no part
+of a fiber is truncated. For $k=0$ the same inequality holds at the
+end sections by transversality.
+
+Write $F=\langle r^2\rangle=P Q(x)$,
+$W=\langle\nu_i^2\rangle$, $T=\langle\nu_j^2\rangle$ and
+$v=-u'=\langle\nu_i\rangle$. By Cauchy--Schwarz,
+\[
+ p_k^2\le(F+2kT)(F+W),\qquad v^2\le W(F+W).
+\]
+Since $F^2/(F+2kT)\ge F-2kT$, one has
+\[
+ \left[1-\left(\frac{Q(x)}{Z_k(x)}\right)^2\right]_+
+ \le 1-\frac{F^2}{p_k^2}\le\frac{W+2kT}{F+W}.
+\]
+Multiplying by $v^2$ and using $W(W+2kT)\le(W+kT)^2$ bounds
+the product by $(W+kT)^2$. Integrating the square root in $t$ gives
+\begin{equation}\label{eq:aniso5}
+ \gamma+k w\ge\lambda(\gamma+k w)\ge
+ \tau\int_{\{x\in[0,(4/3)^4]:\ Z_0(x)>Q(x)\}}
+ \sqrt{1-(Q(x)/Z_k(x))^2}\,dx .
+\end{equation}
+Here the change of variables uses the monotonicity of $u$.
+The concavity of $Z_0$ and the endpoint inequalities ensure that the
+whole indicated interval is crossed, since $Q(1)=1-\gamma<1$.
+It is important to use $Z_0$ in the integration domain. The face flux
+controls the ordinary perimeter at the two endpoints.
+
+\paragraph{Two parameter ranges.}
+Assume $w\le0.015$. For $0.72\le q\le0.7428$ take $k=1/8$.
+The first test in \texttt{anisotropic5.cpp} gives a lower bound on the
+right side of \eqref{eq:aniso5} strictly larger than $3q-2-7w/8$,
+a contradiction. For $0.7428\le q\le0.75$ the trace gap
+\eqref{eq:s5gap} gives $d>0.405-q/2\ge0.030$. Hence
+\[
+ 0.030<d\le 3.015-4q\le0.0438 .
+\]
+The cut and dilation argument of Section~\ref{sec:second5} now
+applies with $B=Z_0$, $U=2d$, $M=2.247$, $\theta=0.375$.
+The second test verifies the angular and height conditions there and
+the strict positivity of \eqref{eq:s5margin}. This excludes the
+remaining range.
+
+For clarity, both tests use the quadrature in Section~\ref{sec:second5}
+on $x=z^4$, with scale $10^8$ and
+$N\in\{480,1200,3600,9600\}$. The first test uses
+$(5/4)^{1/8}>1.02828559$, verifiable by taking eighth powers.
+On each rectangle in $(q,w)$ it selects only cells whose endpoints
+satisfy $Z_0>Q$ throughout the rectangle. Indeed $Q=3+w+q(x-4)$
+is largest at the smallest $q$ and largest $w$.
+The cells are fixed for this rectangle and lie inside the required
+domain by concavity of $Z_0$.
+For each of the four corners, use the same linear interpolation
+minorant against $4z^3$ as for the mass integral in
+Section~\ref{sec:second5}. The positive integrand on the selected cells
+is concave as a function of $(q,w)$ since $Q$ is affine. Thus the
+four corner tests suffice against the affine left side.
+In the second test use the rectangle in $(q,d)$ above, discarding
+a box only when $4q+d>3.015$ throughout. The two runs respectively
+visit $99$ and $51$ boxes. The leaf counts in increasing order of $N$
+are $(44,5,1,0)$ and $(9,7,3,2)$.
+This proves Proposition~\ref{prop:aniso5}.\hfill$\square$
+
+\begin{corollary}\label{cor:three-open}
+At $V=a$ a fully active contact cannot have three missing faces.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:radius5} and full activity, $q>.724$.
+Proposition~\ref{prop:aniso5} then gives $w>.015$, so
+\eqref{eq:strip5ends} and \eqref{eq:strip5target} hold simultaneously.
+This contradicts Lemma~\ref{lem:chord5}.
+\end{proof}
+

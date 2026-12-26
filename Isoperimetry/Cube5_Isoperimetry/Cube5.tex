@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\input{macros}
+\hypersetup{pdftitle={Relative Isoperimetry in the Five-Dimensional Cube},
+pdfauthor={Lei Yu},
+pdfsubject={A computer-assisted candidate proof of the profile and equality cases},
+pdfkeywords={relative isoperimetry, Euclidean cube, free boundary, flat torus, constant mean curvature}}
+\begin{document}
+\begin{center}
+{\color{ink}\LARGE\bfseries Relative Isoperimetry in the\\[3pt] Five-Dimensional Cube\par}
+\medskip
+{\large Lei Yu\par}
+{\small 26 December 2026\par}
+\end{center}
+\begin{abstract}
+We present a candidate proof of the relative Euclidean isoperimetric
+profile of the unit five-cube and of the classification of all its
+minimizers. On the lower half of the volume range the proposed
+minimizers are tubes about faces of successive codimensions five
+through one. The fifth coordinate first improves on the four-dimensional
+profile below $8\pi^2(96/625)^4$. The principal difficulty occurs later,
+at $4\pi/81$, where the three-ball and disk cylinders have equal
+perimeter. We retain directional variations and face traces in the
+sectional inequalities and impose simultaneous constraints on the
+sections of a single region. A variable compression compares different
+volumes on the same branch. When two faces are missed, a spectral
+estimate on the base of the circular fibers supplies a further
+restriction. The argument proceeds by induction from the interval.
+Integer and rational computations certify the finite inequalities.
+We also determine when the comparison with a cube is sharp for
+rectangular boxes.
+\end{abstract}
+\noindent{\small\textbf{Keywords.} Relative perimeter, Euclidean cube, flat torus, constant mean curvature, geometric measure theory, computer-assisted proof.\\
+\textbf{2020 Mathematics Subject Classification.} 49Q20, 49Q10, 53A10, 26B30.}
+\par\medskip
+\noindent{\small\textbf{AI disclosure.} ChatGPT (OpenAI) contributed to
+the proof arguments, verification code and writing of this manuscript.
+The candidate proof requires independent mathematical review.
+See the \hyperref[sec:ai]{full disclosure} on page~\pageref{sec:ai}.\par}
+\section{Introduction}\label{sec:intro}
+A corner of a cube offers five free walls to a small region in dimension
+five. A region spanning one coordinate can instead use the two opposite
+walls in that direction. How much volume is needed before it pays to
+span the cube? And if two constructions tie, can a third shape have
+the same perimeter?
+
+Let $Q_n=(0,1)^n$ carry the Euclidean metric and Lebesgue measure.
+For a measurable set $E$ of finite perimeter write
+\[
+ \Per(E;Q_n)=|D\one_E|(Q_n)
+ =\HH^{n-1}(\partial^*E\cap Q_n),\qquad
+ I_n(V)=\inf_{|E|=V,\ E\subset Q_n}\Per(E;Q_n).
+\]
+Here $\partial^*E$ is the reduced boundary. The perimeter is infinite
+outside the finite-perimeter class. The walls carry no charge.
+Complementation gives $I_n(V)=I_n(1-V)$, and taking a product with
+a unit interval gives $I_{n+1}(V)\le I_n(V)$. Write $v=\min(V,1-V)$.
+The issue is to determine exactly when the latter inequality is strict.
+
+There is a separate question even where the two profiles coincide.
+A product of a minimizing region in $Q_n$ with the unit interval
+then minimizes in $Q_{n+1}$. Must every minimizer arise this way
+after a permutation of the coordinates? In passing from four to five
+dimensions the answer is affirmative throughout the range of coincidence
+except at its two endpoints, where a corner ball or its complement
+ties with a product.
+\input{introduction}
+\input{background}
+\input{strategy}
+\clearpage
+\tableofcontents
+\clearpage
+\input{setup}
+\input{prices}
+\input{joint}
+\input{cap}
+\input{disk}
+\input{three}
+\input{last}
+\input{first}
+\input{four}
+\input{triple}
+\input{crossing}
+\input{closing}
+\input{consequences}
+\appendix
+\input{height}
+\input{rebuild}
+\input{references}
+\end{document}

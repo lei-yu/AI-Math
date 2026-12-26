@@ -1,0 +1,313 @@
+\section{Profiles, contact and the geometric data}\label{sec:common}
+We use the notation of Section~\ref{sec:intro}. Profiles are extended
+by symmetry to the upper half of the volume range and take value
+zero at the endpoints. For the induction we need both the contact
+volumes and the slopes of the powers there. Put
+$C_k=(k/2)^k\omega_k$, so that $B_k(v)^k=C_kv^{k-1}$.
+Raising $B_k=B_{k-1}$ to the power $k(k-1)$ gives the unique
+positive solution $v_k=C_{k-1}^k/C_k^{k-1}$. Thus
+\begin{equation}\label{eq:thresholds}
+ v_5=v_*=8\pi^2(96/625)^4,\quad
+ v_4=a=\frac{6561}{8192\pi^2},\quad v_3=b=\frac{4\pi}{81},\quad v_2=c=\frac1\pi .
+\end{equation}
+At a crossing present in $M_n$, the left and right derivatives are
+\[
+ M'_{n,-}(v_k)=\frac{k-1}{k}\frac{M_n(v_k)}{v_k},\qquad
+ M'_{n,+}(v_k)=\frac{k-2}{k-1}\frac{M_n(v_k)}{v_k}.
+\]
+In particular their difference is $M_n(v_k)/(k(k-1)v_k)$.
+The scale used repeatedly at the three-ball to disk transition is
+$A_0=B_3(b)=B_2(b)=2\pi/9$.
+
+\paragraph{Standing tools.}
+We use the usual structure, slicing, trace, coarea and compactness
+theorems for sets of finite perimeter, interior regularity for
+isoperimetric regions in dimensions at most seven, and elliptic
+regularity and unique continuation for the smooth Jacobi equation
+\cite{AFP,Maggi,Ros,MorganReg}.
+Our induction begins with the interval, where $I_1(V)=1$ for
+$0<V<1$ by counting jumps, with only end intervals attaining equality.
+The successive arguments derive the needed two-, three- and
+four-dimensional estimates as part of the induction. An algebraic
+profile $M_j$ always denotes the minimum of the powers $B_k$ for $1\le k\le j$,
+extended by symmetry, whether or not its identification with $I_j$
+has already been made. In particular once $I_l=M_l$ is known we may
+use $M_j$ as a lower bound for $I_l$ for any $j\ge l$. These algebraic
+profiles are concave, being minima of concave functions of the smaller
+volume.
+
+\subsection{Passing to a closed surface}
+Reflecting evenly into the flat torus of period two multiplies both
+volume and perimeter by $2^n$. The traces match on every reflecting
+face. This operation takes a minimizer to a minimizer. To see this,
+take any competitor in the torus and split the first circle into
+two semicircles, each carrying half the volume, using continuity of
+volume in the starting point. Keep the half with smaller interior
+perimeter. It costs at most half the original perimeter, including
+when some boundary has been discarded at the cut. Repeat on the other
+circles. The last piece, after translation, competes in the cube. This
+proves the claim. Existence follows by BV compactness. We use the
+smooth open representative of the reflected region. In our dimensions
+its free boundary is an embedded real analytic constant-mean-curvature
+hypersurface. Analyticity follows locally from the analytic graph
+equation \cite{Blatt}. Write $\nu$ for the outward unit normal and $H$ for the trace
+of $D\nu$ on the tangent space, positive on a sphere. We normalize
+torus volume and area integrals by $2^n$, so $P$ is the perimeter per
+cube. We use $\Sigma$ for the surface, also for its restriction to a
+cell when this is specified. Its shape operator is denoted by $\II$.
+
+Even reflection fixes the outward normal at a point on a seam. Thus
+$\nu_i=0$ there for the reflected coordinate $i$. This implies
+transversality, including at simultaneous seams by considering all
+their directions at once. In particular the induced boundary of a
+trace is smooth after the other reflections. If a trace at an upper
+face is empty in measure, the closed region misses that face, since an
+interior point or a transverse boundary point would give positive
+trace. There is then an empty collar by compactness.
+
+The second variation gives
+\begin{equation}\label{eq:stability}
+ \mathscr Q(\varphi)=\int_\Sigma
+ (|\nabla_\Sigma\varphi|^2-|\II|^2\varphi^2)\dd\mu\ge0,\qquad
+ \int_\Sigma\varphi\dd\mu=0,\quad \varphi\in H^1(\Sigma).
+\end{equation}
+Here $\mu$ is surface measure and $|\II|$ is the Hilbert--Schmidt norm.
+When $H>0$ the surface is connected, by considering functions constant
+on each component and using $|\II|^2\ge H^2/(n-1)$.
+We apply the coordinate graph argument of Ritor\'e, as presented
+in \cite[Proposition~2.3]{Ros} and \cite[Lemma~3.2]{OpenAI}.
+The normal component $N$ of a translation satisfies
+$\Delta_\Sigma N+|\II|^2 N=0$. For $N=\nu_i$ the traces on $x_i=0,1$
+vanish. If $N$ took both signs on the half with $0<x_i<1$, its positive
+and negative parts there, extended by zero, would have quadratic form
+zero by integration by parts. Their suitable nonzero linear combination
+of mean zero would have quadratic form zero as well. Such an equality
+test satisfies $\Delta_\Sigma\varphi+|\II|^2\varphi=\mathrm{constant}$
+weakly by polarization of \eqref{eq:stability}. The constant is zero on
+the opposite open half of the surface. Regularity and continuation
+would force $\varphi=0$ everywhere. This contradiction permits reversing
+each coordinate so that $\nu_i\ge0$ in the cube. The strong minimum
+principle and continuation give strict positivity wherever $0<x_i<1$
+on the surface, unless $\nu_i$ vanishes identically. We call this last
+case inactivity. Since $D_i\one_E=-\nu_i\,\mu$ in the cube, the set
+has a coordinatewise decreasing representative, and inactivity makes
+it a product of a set of the same volume with the unit interval.
+In particular its perimeter is at least $I_{n-1}(V)$ in that case.
+
+\paragraph{Concavity without any sign assumption.}
+For context on profile comparisons see \cite{HPRR,Bayle}.
+The profile is continuous by compactness, local smooth volume changes
+and the small ball competitors. For a parallel displacement, the area
+as a function $\mathcal A$ of enclosed volume is an upper support for
+$I_n$ with
+\begin{equation}\label{eq:support}
+ \mathcal A(V)=P,\qquad \mathcal A'(V)=H,\qquad
+ \mathcal A''(V)=-P^{-2}\int_\Sigma |\II|^2\dd\mu .
+\end{equation}
+In fact the first derivative is the mean of the curvature sum, whose
+normal derivative at distance zero is the mean of $-|\II|^2$ since the
+initial curvature sum is constant. Volume has derivative $P$ in distance.
+For $p=n/(n-1)$ the corresponding support of $I_n^p$ satisfies
+\[
+ (\mathcal A^p)''(V)=pP^{p-2}\left(\frac{H^2}{n-1}
+                  -\frac{1}{P}\int_\Sigma|\II|^2\dd\mu\right)\le0 .
+\]
+The sign follows from Cauchy--Schwarz on the principal curvatures.
+It implies concavity of $I_n^p$. A dip below a chord would give
+contact from below at an interior point with a strictly convex quadratic,
+by adding a small positive multiple of the product of the signed
+distances from the two endpoints to the chord and shifting down. This
+contradicts the upper support. Hence $I_n$ is concave and, by symmetry,
+nondecreasing on $[0,1/2]$.
+
+\paragraph{Flat and umbilic cases.}
+If $\II=0$, each connected component lifted to Euclidean space is a
+complete affine hyperplane. The planes are parallel by disjointness.
+Their normal line is invariant under all coordinate reflections,
+hence is a coordinate axis. A sheet crossing the open cube has area
+one, and a sheet on a seam is impossible by transversality.
+Consequently $P\le1$ implies exactly one sheet and the region is a
+slab. If $H>0$ and $\II=H\operatorname{Id}/(n-1)$ the connected
+surface is spherical. On each lifted component
+$x-(n-1)\nu/H$ has zero tangential derivative. Thus the component
+lies in a sphere and fills it by completeness. The lifts are
+translates of one another by the period lattice since the surface
+is connected. Disjointness forces radius less than one and the
+reflections fix the center modulo that lattice, so all its coordinates
+are integers. The sign of $H$ makes the region the ball side.
+The region in the original cell is a corner ball.
+
+\subsection{A single global minimum}
+In dimension $n$ it suffices to consider the minimum of $I_n/M_n$
+on the compact interval from the first crossing to $c$.
+Let $v_n$ denote the first crossing in dimension $n$,
+so $v_2=c$, $v_3=b$, $v_4=a$ and $v_5=v_*$. For $0<V\le v_n$,
+concavity and the value at zero give
+\[
+ I_n(V)^{n/(n-1)}\ge \frac{V}{v_n}I_n(v_n)^{n/(n-1)} .
+\]
+As $B_n^{n/(n-1)}$ is linear through the origin, the ratio on
+this interval is at least its value at $v_n$. On $[c,1/2]$ the
+denominator is one and $I_n$ is nondecreasing. Write $\lambda\le1$ for this minimum and choose a point of
+attainment $V$. At the first crossing the left comparison also holds
+in a neighborhood by concavity, and the right comparison at $c$ follows
+by monotonicity. Thus in every case
+\begin{equation}\label{eq:allcontact}
+ P=\lambda M_n(V),\qquad I_n(x)\ge\lambda M_n(x)\quad(0<x\le1/2).
+\end{equation}
+If $\lambda<1$, all coordinates are active by induction, since
+$M_n(V)=M_{n-1}(V)$ on this interval. To handle equality as well, we
+analyze \emph{fully active} contact points with $\lambda\le1$.
+Write $q=HV/P$. At a contact, the parallel variation satisfies
+$\mathcal A(W)\ge I_n(W)\ge\lambda M_n(W)$ locally with equality
+throughout at $W=V$. Thus
+$\lambda M'_{n,+}(V)\le H\le\lambda M'_{n,-}(V)$.
+At the crossing $B_{k+1}=B_k$,
+the one-sided slopes of \eqref{eq:allcontact} and \eqref{eq:support}
+give
+\begin{equation}\label{eq:one-sided}
+ 1-1/k\le q\le 1-1/(k+1).
+\end{equation}
+At an interior point of the $B_k$ branch with $k\ge2$ they give $q=1-1/k$ and
+\begin{equation}\label{eq:energy}
+ \int_\Sigma |\II|^2\dd\mu\le PH^2/(k-1).
+\end{equation}
+Indeed, on an open branch
+$\mathcal A''(V)\ge\lambda B_k''(V)=-H^2/(P(k-1))$.
+At a crossing the two one-sided derivatives are distinct, so only
+the first-order bounds are used. In particular $H>0$ except possibly at $c$.
+There, if $H=0$, the comparison with the constant $\lambda$ on the
+right gives $\mathcal A''\ge0$ at contact. Thus $\II=0$ by
+\eqref{eq:support} and the flat case above applies. This is incompatible
+with full activity. In dimension two the first and last crossings
+coincide at $c$, and a positive constant curvature already gives the
+umbilic case. This proves the contact assertion for the square.
+
+\subsection{Seams, flux and normal moments}\label{sec:flux}
+The projection estimates of \cite[Proposition~17]{HPRR},
+the sectional identities in \cite[Section~4]{OpenAI} and the normal
+moments in \cite[Sections~2--3]{Deng} motivate the following choice
+of variables. For each axis define
+\[
+ \gamma_i=P^{-1}\int_\Sigma\nu_i^2\dd\mu,\qquad d_i=1-q-\gamma_i,\qquad
+ \sum_i\gamma_i=1.
+\]
+The convention $d_i$ here is a flux constant. We use $V_i(D)$ for a
+directional variation of a set. For the remainder of this subsection take $H>0$ and use the
+decreasing orientation. On the slice $x_i=s$, let $X(s)$ be its
+volume and $p_s$ its relative perimeter. Write $S_i=X(0)$ and $r_i=X(1)$
+for the one-sided traces. Set $\dd\mu_s=\dd\HH^{n-2}/\sqrt{1-\nu_i^2}$
+on a regular slice of $\Sigma$ and write
+\[
+ M=\int\dd\mu_s,\quad W=\int\nu_i^2\dd\mu_s,\quad
+ F=M-W,\quad g=\int\nu_i\dd\mu_s .
+\]
+The exceptional set $\nu_i^2=1$ has area zero by analyticity and
+$H>0$. Coarea and the distributional derivative of $\one_E$ give
+absolute continuity and $-X'=g$. In particular $X$ decreases and
+$\int_0^1 X=V$. First variation with a compactly supported field
+$\phi(s)e_i$ gives $\int F\phi'=H\int X\phi'$. The integral of $F$
+determines the constant of integration, giving
+\begin{equation}\label{eq:flux0}
+ F=P d_i+HX,\qquad
+ \int_0^1 W=P\gamma_i,\qquad \int_0^1 F=P(1-\gamma_i).
+\end{equation}
+At both seams $p_s=F$ by transversality and $\nu_i=0$ there.
+The upper seam therefore satisfies
+$P d_i+Hr_i\ge I_{n-1}(r_i)\ge (r_i/V)P$ by concavity.
+Thus $d_i\ge0$, with equality precisely for a missing upper face
+($r_i=0$), since $q<1$. With $m$ such faces the other moments sum to
+$1-m(1-q)$.
+
+For orientation, on a model $E_{n,k}$ the normal is supported in
+the first $k$ coordinates. Symmetry gives $\gamma_i=1/k$ for
+$i\le k$ and zero otherwise. Since $q=1-1/k$, the flux constant
+$d_i$ vanishes exactly in the $k$ radial directions. The remaining
+directions are inactive. This illustrates why zero upper trace and
+zero normal moment play different roles.
+
+At a regular height, $p_s=\int\sqrt{1-\nu_i^2}\dd\mu_s$. The two
+components of the vector $(\sqrt{1-\nu_i^2},\nu_i)$ therefore
+integrate to $(p_s,g)$. Its norm is one, which proves
+$M\ge\sqrt{p_s^2+g^2}$. Keeping the two squared components separate
+gives the stronger estimates below. The following consequences of
+coarea and Cauchy--Schwarz will be used
+throughout.
+\begin{equation}\label{eq:basicineq}
+ S_i-r_i\le P\sqrt{\gamma_i},\qquad
+ p_s^2\le FM,\qquad g^2\le WM,\qquad
+ W\ge g\sqrt{[1-(F/J(X))^2]_+},
+\end{equation}
+where $J(X)\le p_s$ and the radical is set to zero if $J(X)=0$.
+For the last comparison use $W/M\ge1-(F/J)^2$ and $g\le\sqrt{WM}$.
+All substitutions $\int G(X)g\dd s=\int_{r_i}^{S_i}G(x)\dd x$ below
+are justified by the absolute continuity and monotonicity of $X$.
+At any volume with $I_{n-1}(x)>P d_i+Hx$, the slice volume must be
+traversed if this strict inequality holds also at $V$. Indeed it holds
+on the interval joining the two by concavity, and fails at both seams.
+For later use, $g\ge 3.33(p_s-F)$ follows pointwise from
+$\sqrt{1-u^2}\ge3.33\,u(1-u)$ for $u=\sqrt{1-\nu_i^2}$.
+The minimum ratio is $\sqrt{(11+5\sqrt5)/2}$ by differentiation.
+
+\subsection{Rotations at a missing face}\label{sec:rotations}
+If $y$ is a missing coordinate then on the reflected positive half
+its normal component is positive. Each line parallel to $y$ therefore
+meets the free surface at most once in $y>0$ on the part bounding the
+positive graph. Write $R(x)$ for its height over its support $\Omega$,
+extended by zero. It is analytic on the positive set and continuous up
+to its relative boundary. At the axis $y=0$ the boundary normal is
+horizontal and a local graph in that normal direction is even in $y$.
+The Hopf boundary point lemma for $\nu_y$ on $y>0$ gives a strictly
+positive inward derivative at $y=0$, since $\nu_y=0$ there and
+$\Delta_\Sigma\nu_y=-|\II|^2\nu_y\le0$. These facts give a smooth
+reflected support boundary, with the usual square-root behavior of
+the height at its edge. They apply also at other seams by reflection.
+
+For another coordinate $s$ we have the angular bound
+\begin{equation}\label{eq:angular0}
+ s\nu_y-y\nu_s\ge0\qquad(0<s,y<1).
+\end{equation}
+The left side is a rotation Jacobi field wherever the two coordinates
+are opened. It vanishes on $s=0$ and $y=0$, is nonnegative at $s=1$,
+and the surface misses a collar of $y=1$. Its negative part on the
+positive quadrant, reflected oddly across $s=0$ and extended by zero
+through $y=0$ to the other half, is an $H^1$ mean-zero test of
+quadratic form zero. This follows by integration by parts, using the
+zero traces of the negative part. The corners at the seams cause no
+additional term by transversality. Stability and continuation as
+above make the test zero. Equivalently $-R\partial_s R\le s$ wherever
+$R>0$, including on other faces by continuity. In particular
+\begin{equation}\label{eq:diskminor}
+ R(s)^2\ge [R(0)^2-s^2]_+ .
+\end{equation}
+If both coordinates are missing, exchange them in
+\eqref{eq:angular0}. The rotation fields then vanish. Opening the
+empty collars, the region is rotationally symmetric in the missing
+coordinates. Their fibers are balls centered at the origin, restricted
+to the positive orthant in the original cell.
+
+\subsection{A negative multiplier in the coarea inequality}\label{sec:negative}
+Write $a_0=\sqrt{1-\nu_i^2}$ on a regular section. Suppose its area
+$p_s$ and flux satisfy $F\le\alpha p_s$, $0\le\alpha<1$, and put
+$R=\sqrt{1-\alpha^2}$. If $\eta\ge0$ satisfies
+$\eta(\alpha^2+\alpha-1)\le R^2$, then
+\begin{equation}\label{eq:negative}
+ W-\eta F\ge g\big(R-\eta\alpha^2/R\big).
+\end{equation}
+To check this, set $e=\eta/R^2$ and $m_0=1+\eta+e$. Pointwise for
+$0\le r\le1$ we have
+\begin{equation}\label{eq:f5point}
+ 1-r^2-\eta r^2+m_0(r^2-\alpha r)
+ \ge (R-\eta\alpha^2/R)\sqrt{1-r^2}.
+\end{equation}
+For $r<1$ the derivative of the left side divided by
+$\sqrt{1-r^2}$ has the sign of
+$N(r)=(1+2e)r-er^3-m_0\alpha$.
+This is concave, vanishes at $\alpha$, and
+$N(1)=(1-\alpha)(1+e(1-\alpha-\alpha^2))\ge0$.
+Thus it is nonnegative on $[\alpha,1]$ and nonpositive to the left,
+the latter also following from the secant slope from $\alpha$ to
+one. The minimum occurs at $\alpha$, proving the assertion including
+$r=1$ by continuity. Integrate with $r=a_0$ against $\mu_s$, using
+$\int a_0^2\dd\mu_s=F$, $\int a_0\dd\mu_s=p_s$ and the sign of
+$\nu_i$. This proves \eqref{eq:negative}.

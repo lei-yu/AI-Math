@@ -1,0 +1,136 @@
+
+\clearpage
+\subsection{Scaling and the cubic flat torus}
+For a domain $D$ of finite positive volume or a compact flat torus
+write
+\[
+ \mathcal I_D(V)=\frac{1}{|D|}
+ \inf\{\Per(E;D): |E|=V|D|\},\qquad 0\le V\le1.
+\]
+Thus $V$ is a volume fraction and $\mathcal I_D$ has the units of
+inverse length. The distinction matters when passing from a cube
+to its reflected torus.
+
+\begin{corollary}\label{cor:torus}
+For $1\le n\le5$ and $L>0$,
+\[
+ \mathcal I_{(0,L)^n}(V)=\frac{I_n(V)}{L},\qquad
+ \mathcal I_{\R^n/(L\mathbb Z)^n}(V)=\frac{2I_n(V)}{L}.
+\]
+\end{corollary}
+\begin{proof}
+Under a dilation by $s$ volume is multiplied by $s^n$ and perimeter
+by $s^{n-1}$. Reflection of the unit cube into the period-two torus
+multiplies each by $2^n$. Conversely, successive equal-volume cuts
+as in Section~\ref{sec:common} give a cube competitor with perimeter
+at most the normalized perimeter of the torus competitor.
+Consequently the normalized profile of the period-two torus equals
+$I_n$. Dilate by $L/2$ to obtain the second formula.
+\end{proof}
+This proves the periodic profile and gives examples of minimizers
+by reflection. A classification of all torus minimizers would
+additionally require controlling equality in the choice of cuts.
+
+\subsection{Sharp comparison with rectangular boxes}
+The longest sides determine exactly when the linear change of
+variables from a cube gives the optimal bound. This extends the
+box comparison in \cite{FourCube} to the five-dimensional profile.
+
+\begin{corollary}\label{cor:boxes}
+Let $D=\prod_{i=1}^n(0,L_i)$ with $1\le n\le5$ and $L_i>0$.
+Let $L=\max_iL_i$ and let $j$ count the sides of length $L$.
+Then for $0<V<1$,
+\[
+ I_n(V)\le L\mathcal I_D(V)\le I_j(V).
+\]
+For $j=n$ equality holds throughout. For $j<n$ equality in the
+first inequality holds exactly when $v\ge d_j$, where
+\[
+ d_1=c,\qquad d_2=b,\qquad d_3=a,\qquad d_4=v_* .
+\]
+In this equality range, all minimizers are obtained by the diagonal
+map from the cube minimizers whose active coordinates have length $L$
+in $D$.
+\end{corollary}
+\begin{proof}
+Write $T=\operatorname{diag}(L_1,\ldots,L_n)$ and $E=T F$.
+The area formula on the reduced boundary gives
+\[
+ \frac{L\Per(E;D)}{|D|}
+ =\int_{\partial^*F\cap Q_n}
+    \left(\sum_i (L/L_i)^2\nu_i^2\right)^{1/2}\dd\HH^{n-1}
+ \ge \Per(F;Q_n)\ge I_n(V).
+\]
+Here $|F|=V$. Equality in the first step is equivalent to
+$\nu_i=0$ almost everywhere on the reduced boundary for each $L_i<L$.
+Equivalently $D_i\one_F=0$ in those directions, so slicing makes $F$
+a product over the shorter sides. Conversely, extending a minimizing
+set in $Q_j$ by those factors gives the upper bound.
+
+Existence follows from BV compactness in the box. If the lower bound
+is attained, the pullback of a minimizer must therefore be a cube
+minimizer independent of all short directions. Such a minimizer
+exists exactly when at least one minimizing index $k$ satisfies
+$k\le j$. The ordered crossings give the stated intervals, including
+the shared endpoint where the $j$-dimensional family is available.
+The same argument identifies all equality cases.
+\end{proof}
+
+For example, in a five-dimensional box with exactly three longest
+sides the comparison is sharp from $a$ onwards on the lower half.
+At $a$ the three-ball cylinder survives the change of scale.
+The tied four-ball cylinder in the cube needs a fourth long
+direction, so it cannot give equality in this box.
+
+\paragraph{Cost of varying along a shorter side.}
+One can also quantify the equality argument. Suppose $j<n$, let
+$S=\{i:L_i<L\}$, $\delta=\min_{i\in S}(L/L_i-1)$ and put
+$u=\sum_{i\in S}\nu_i^2$. The integrand in the area formula is at
+least $\sqrt{1+((1+\delta)^2-1)u}$. By concavity in $u\in[0,1]$
+this is bounded below by the chord $1+\delta u$. Hence
+\[
+ \frac{L\Per(E;D)}{|D|}-I_n(V)
+ \ge \Per(F;Q_n)-I_n(V)
+ +\delta\int_{\partial^*F\cap Q_n}u\,\dd\HH^{n-1}.
+\]
+For a fixed box and fixed volume fraction, if the left side tends
+to zero then the perimeters of the pullbacks stay bounded.
+Cauchy--Schwarz gives
+\[
+ \sum_{i\in S}|D_i\one_F|(Q_n)^2
+ \le \Per(F;Q_n)\int_{\partial^*F\cap Q_n}u\,\dd\HH^{n-1}.
+\]
+Thus the directional variations along all shorter sides tend to
+zero even before passing to a convergent subsequence.
+
+\paragraph{Stability at a change of branch.}
+The obstruction to a uniform stability estimate discussed in
+\cite{FourCube} can be seen directly at $v_*$. Let $\mathcal M_V$
+denote the minimizers in $Q_5$ at volume $V$. For $V>v_*$ close to
+$v_*$ the corner five-ball $E=E_{5,5}(V)$ still fits. Its deficit is
+\[
+ \Per(E;Q_5)-I_5(V)
+ = B_4(V)\big((V/v_*)^{1/20}-1\big)\longrightarrow0
+ \qquad(V\downarrow v_*).
+\]
+Yet $\min_{F\in\mathcal M_V}|E\mathbin{\triangle} F|$ stays bounded
+away from zero. Indeed each of the finitely many orientations of
+the four-ball cylinder converges in measure to a product at $v_*$.
+The limiting five-ball has positive directional variation in every
+coordinate, so it differs in measure from each such product.
+Thus a lower bound by a fixed positive constant times the squared
+distance to $\mathcal M_V$ cannot hold uniformly as $V\downarrow v_*$.
+A stability statement uniform near the transition would need to
+allow for both families.
+
+\subsection{Further questions}
+Below $d_j$ the two bounds in Corollary~\ref{cor:boxes} can differ.
+An exact profile there would have to account for the different
+costs of the normal components under the diagonal map. A second
+question is which of the joint sectional inequalities persist in
+dimension six. At the three-ball to disk crossing, two missing
+directions would leave a four-dimensional base. The estimate on
+the support of the gradient in Section~\ref{sec:disk} is specific
+to the dimensions treated here. Extending the induction would
+require a replacement for that estimate as well as control of the
+additional transition.

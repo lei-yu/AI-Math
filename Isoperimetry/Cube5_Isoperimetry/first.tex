@@ -1,0 +1,319 @@
+\section{First crossings in dimensions four and five}\label{sec:first}
+We examine the first crossing in each dimension. In dimension
+four we follow \cite{FourCube}. We then give the corresponding
+five-dimensional argument. The numerical tests are in \file{verification/first}.
+
+\begin{proposition}\label{prop:first}
+Suppose $n=4$ or $5$ and the lower-dimensional induction hypothesis
+holds. At a fully active contact \eqref{eq:allcontact} at the first
+crossing $V$, we have $\lambda=1$ and the set is a corner ball.
+\end{proposition}
+
+Write $A=B_n(V)=B_{n-1}(V)$ and $\rho=V/A$. Use the axis of smallest
+moment $x$, and let $C=1-x-q$. If $C=0$, the bounds $x\le1/n$ and
+$q\le1-1/n$ are both equalities. Every axis then has $d_i=0$. Reflect
+in all lower faces and extend by zero beyond the resulting box. The
+empty collars give volume $2^n V$ and perimeter $2^n P$ in Euclidean
+space. Euclidean isoperimetry forces $P=A$, and equality gives a ball
+centered at the origin by the reflections. Suppose henceforth $C>0$.
+In particular $0<x\le1/n$. Throughout, $u$ denotes the slice volume
+in the chosen direction and $z=u/V$. The flux is $P(C+qz)$ and
+$I_{n-1}(V)=A>P(1-x)$. Thus any lower bound $j(z)$ for
+$I_{n-1}(Vz)/A$ on $[0,Z]$ gives
+\begin{equation}\label{eq:first:mass}
+ \lambda x\ge\rho\int_0^Z\sqrt{\left[1-\left(
+ \frac{1-x+q(z-1)}{j(z)}\right)^2\right]_+}\dd z
+\end{equation}
+by \eqref{eq:basicineq} and traversal. Also, for either dimension,
+\begin{equation}\label{eq:first:concave}
+ I_n(V(1-y))\ge P(1-y)^{1-1/n}\quad(0\le y\le 1).
+\end{equation}
+
+\subsection{Dimension four}
+In this subsection write $v=V=a$, $\alpha=q$ and take
+$Z=(7/5)^3$. We have $A=729/(512\pi)$, $\rho=9/(16\pi)$ and
+\[
+ j(z)=I_3(vz)/A=\min\{z^{2/3},d\sqrt z\},\qquad d=4\sqrt{2\pi}/9>1.114
+ \quad(0\le z\le Z).
+\]
+
+Suppose first $0<x\le 0.0003$. For $|h|\le 1/10$,
+$f=j(1+h)=(1+h)^{2/3}$ satisfies
+$f\ge1+2h/3-kh^2$ by Taylor's theorem with $k=0.128$.
+For $g=1-x+\alpha h$,
+$(f+g)/f^2\ge1.75$ by $f\le 1+1/15$ and $g\ge0.9247$.
+Put $\eta=\sqrt{x/k}$, $\delta=2/3-\alpha$ and let $y$ be
+$\delta/(2k)$ clipped to $[-\eta,\eta]$. On $[y-\eta,y+\eta]\subset[-1/10,1/10]$
+we have
+\[
+ f-g\ge x+\delta h-kh^2\ge x-k(h-y)^2.
+\]
+The second inequality follows from
+$(\delta-2ky)h+ky^2\ge0$, since clipping forces the sign of $h$ on the
+interval. Thus \eqref{eq:first:mass} implies
+$\lambda x\ge \rho(\pi/2)\sqrt{1.75/k}\,x>x$, a contradiction.
+
+For the remaining parameters the checks \texttt{check\_mass()} and
+\texttt{check\_ratio()} detailed below show that \eqref{eq:first:mass} requires
+\begin{equation}
+ x\ge0.22,\qquad C\le0.08,\qquad\alpha\ge0.67,\qquad
+ \lambda>0.95.\label{eq:first:box}
+\end{equation}
+
+\paragraph{A cut at the thin end.}
+
+Set $k_0=3/5$, $s=k_0 C v$ and $B=41/20$. In the range
+\eqref{eq:first:box} the length check below proves
+$j(z)>C+\alpha z$ on $[k_0 C,B]$. Thus $u$ crosses $s$ strictly and the
+part with $u\le s$ has length $L$. Let $m$ denote the volume of that
+tail and $P_T$ the surface area lost in removing it. We have
+$m\le sL$, $P_T\ge PC L+Hm$ by \eqref{eq:flux0} and coarea.
+Cutting off the tail and using \eqref{eq:first:concave} gives
+\[
+ P-P_T+s\ge P(1-m/v)^{3/4}.
+\]
+This holds by approximation by regular cuts if necessary. As
+$m/v\le0.048$, $1-(1-m/v)^{3/4}\le0.76m/v$. Consequently
+\begin{equation}
+ L\le \frac{\rho k_0}{\lambda(1-k_0(0.76-\alpha))}
+ \le \frac{0.1791 k_0}{0.95(1-0.09 k_0)}=:L_*.
+ \label{eq:first:tail}
+\end{equation}
+On the rest of the interval integrate $1=u/(Bv)+(1-u/(Bv))$, dropping
+the negative part of the second term. By the speed bound $-u'\ge K(p_s-F)$ with $K=3.33$ and
+$\lambda\le1$ this yields
+\begin{equation}
+ 1\le L_*+\frac1B+
+ \frac{\rho}K\int_{k_0 C}^B
+ \frac{1-z/B}{j(z)-C-\alpha z}\,d z.
+ \label{eq:first:width}
+\end{equation}
+The right-hand side is bounded above by $0.982424$ in the length check.
+This contradicts the preceding lower bound and proves the assertion in dimension four.
+
+\subsubsection{Reproducible rational bounds in dimension four}
+
+All decimal constants are terminating rationals. Only
+$3.1415<\pi<3.1416$ is needed to check $0.179<\rho<0.1791$ and
+$d>1.114$. The following estimates are certified by \texttt{check\_first.py}.
+
+\paragraph{Mass.}
+Use a parameter box $x\in[l,h]$, $\alpha\in[a,b]$. The numerator in
+\eqref{eq:first:mass} is at most
+$1-l+w(z-1)$, where $w=a$ for $z<1$ and $w=b$ otherwise.
+Make the substitution $z=t^3$ and use $d_0=1.114$ instead of $d$.
+The quotient for this upper numerator and lower denominator is the maximum
+of the four convex functions
+\[
+ (1-l-w)t^{-2}+wt,\qquad
+ \big((1-l-w)t^{-3/2}+wt^{3/2}\big)/d_0,\qquad w\in\{a,b\}.
+\]
+In particular the square root in \eqref{eq:first:mass}, with these conservative
+replacements, is concave on every subinterval where the quotient is at most
+one, because $\sqrt{1-y^2}$ is concave and decreasing on $[0,1]$.
+Use the mesh $t=m/N$, $N=600$, $1\le m\le 840$.
+At each node round the denominator multiplied by $N^3$ down to an integer,
+round the quotient up to a multiple of $10^{-6}$ and clip at one, then
+round the square root down to a multiple of $10^{-6}$. Write $R_m$ for
+the resulting lower bound. Where both endpoint bounds are positive, the
+linear interpolant gives the lower contribution
+\[
+ \frac{(6m^2+4m+1)R_m+(6m^2+8m+3)R_{m+1}}{4N^3}
+\]
+after integrating against $3t^2\,d t$. Otherwise use zero.
+
+The first check bisects $[0.0003,0.25]\times[0,0.75]$ on a
+$10^{-6}$ grid, stopping when the box lies in $l\ge0.22$, $l+a\ge0.92$
+or when $0.179$ times the lower integral exceeds $h$. The latter test
+succeeds on 2038 terminal boxes. This proves the first two inequalities
+in \eqref{eq:first:box}, and $\alpha=1-C-x\ge0.67$ follows.
+The second check covers $[0.22,0.25]\times[0.67,0.75]$ with 96 squares
+of side $0.005$. In every case $0.179$ times the lower integral exceeds
+$0.95h$. All integer operations use arbitrary precision. Run the script with
+\texttt{python3 check\_first.py} using Python 3.8 or newer.
+\paragraph{Length.}
+Use the 18 intervals $[l,h]$ for $C$ with endpoints
+$0,0.001,0.002,0.005,0.010,\ldots,0.080$. A convex upper bound for
+$C+\alpha z$ on each interval is
+\[
+ q_*(z)=
+ \begin{cases}
+ 0.75z+h & h\le0.03,\\
+ 0.78z+\max\{l(1-z),h(1-z)\}&h>0.03.
+ \end{cases}
+\]
+The second bound uses $\alpha+C=1-x\le0.78$.
+When $l>0$ extend the integral down to $X=k_0l$.
+For $l=0$ set $X=k_0h$ and bound the contribution on $[k_0 C,X]$
+to the integral in \eqref{eq:first:width}, including its prefactor, by
+\[
+ \frac{3(0.1791)y}{K(1-(0.75+1/k_0)y)},\qquad y=0.085\ge X^{1/3}.
+\]
+Indeed $j(z)=z^{2/3}$ there and $C\le z/k_0$.
+
+On each of 1000 equal subintervals of $[X,B]$ the denominator is
+bounded below by the smaller endpoint value of the concave function
+$\min(z^{2/3},1.114\sqrt z)-q_*(z)$, rounding the minimum of the powers
+down at precision $10^{-11}$. The script verifies positivity, uses the
+left endpoint for $1-z/B$, replaces $\rho$ by $0.1791$, and rounds each
+contribution upward at precision $10^{-11}$. The resulting maximum upper
+bound for the right-hand side of \eqref{eq:first:width}, rounded upward to
+$10^{-6}$, is $0.982424$.
+
+\subsection{Dimension five}
+Here $V=v_*$, $\rho=96/625$. In this subsection alone use $c=C$
+for the positive flux constant and $J$ in place of $j$.
+
+With $Q(z)=c+qz$ the section flux is $P Q(z)$. For $0\le z\le(4/3)^4$
+the four-dimensional formula gives
+\[
+ \frac{I_4(Vz)}A=\min\{z^{3/4},(1875/(512\pi))^{1/3}z^{2/3}\}
+ \ge J(z):=\min\{z^{3/4},1.0524 z^{2/3}\}.
+\]
+Indeed $V(4/3)^4<4\pi/81$. Define
+\[
+ \alpha(z)=Q(z)/J(z),\quad
+ R(z)=\sqrt{[1-\alpha(z)^2]_+},\quad
+ D=\rho\int_0^{(4/3)^4}R(z)\,dz ,
+\]
+with $R(0)=0$. Extend $R$ by zero outside this interval. Then
+\begin{equation}\label{eq:f5mass}
+ \lambda x\ge D .
+\end{equation}
+
+This is \eqref{eq:first:mass} with $Z=(4/3)^4$.
+
+For $0<x\le0.00006$ and $|h|\le0.05$, set $f=J(1+h)=(1+h)^{3/4}$
+and $g=1-x+qh$. Taylor's theorem gives
+$f\ge1+3h/4-kh^2$, where $k=0.101$, and
+$(f+g)/f^2\ge1.85$ since $f\le1.0375$ and $g\ge0.959$.
+Let $a=\sqrt{x/k}$ and let $b$ be $(3/4-q)/(2k)$ clipped to $[-a,a]$.
+On $[b-a,b+a]\subset[-0.05,0.05]$,
+\[
+ f-g\ge x+(3/4-q)h-kh^2\ge x-k(h-b)^2.
+\]
+Indeed $((3/4-q)-2kb)h\ge0$ there.
+The semicircle integral gives $D\ge\rho(\pi/2)\sqrt{1.85/k}\,x>x$,
+contradicting \eqref{eq:f5mass}.
+
+\paragraph{A weighted height estimate and a tail cut.}
+
+The finite verification below shows that any remaining parameters
+satisfying $D\le x$ must have
+\begin{equation}\label{eq:f5range}
+ x\ge0.165,\qquad q\ge0.73,\qquad c\le0.07 .
+\end{equation}
+Choose
+\[
+ k_0=3/2,\quad U=k_0 c,\quad B=2.1,\quad \theta=0.1,\quad
+ h(z)=(1-z/B)\mathbf 1_{[U,B]}(z).
+\]
+For $D\le x$ the verification also proves, throughout $[U,B]$,
+\begin{equation}\label{eq:f5angle}
+ \alpha<1,\qquad
+ \theta h(\alpha^2+\alpha-1)\le Q R^2 .
+\end{equation}
+Consequently $u$ crosses $VU$ and $VB$. Cut at $t_0$ with
+$u(t_0)=VU$, and let $\ell=1-t_0$ and $y=V^{-1}\int_{t_0}^1u(t)\,dt$.
+In particular $y\le U\ell\le0.105$. Put
+\[
+ G=\rho\int_U^B\frac{h\alpha^2}{Q R}\,dz,\qquad
+ T=\rho\int_0^{k_0}(1-R(cz))\,dz .
+\]
+We show that
+\begin{equation}\label{eq:f5height}
+ 1\le\frac1B+G+\frac{x-D}{\theta}
+      +\frac{T}{1-k_0(0.82-q)} .
+\end{equation}
+
+On $[U,B]$ apply \eqref{eq:negative} with $\eta=\theta h/Q$,
+using $P Q\le \alpha p_s$ and \eqref{eq:f5angle}. The integral
+of $\eta F$ is $P\theta\int_0^1h(u/V)\dd t$. By the same change
+of variables as for \eqref{eq:first:mass}, using the ordinary
+estimate off $[U,B]$, we have
+\[
+ \lambda x-\lambda\theta\int_0^1 h(u/V)\dd t\ge D-\theta G.
+\]
+
+On $[0,t_0]$ one has $1\le u/(VB)+h(u/V)$, so
+\[
+ \lambda(x-\theta(1-1/B))\ge D-\theta G-\lambda\theta\ell.
+\]
+
+Next let $P_T$ denote the boundary area above the cut. The flux
+and the restricted coarea estimate give
+\[
+ P_T\ge P(c\ell+qy)+V\int_0^U R(z)\,dz .
+\]
+The actual area consists of the integrals of $1-\nu_i^2$ and $\nu_i^2$,
+respectively. The section at the cut costs $VU$.
+By \eqref{eq:first:concave},
+$P-P_T+VU\ge P(1-y)^{4/5}$. One may take limits from regular cuts.
+Since $1-(1-y)^{4/5}\le0.82y$ for $y\le0.105$, we obtain
+\[
+ \lambda c\ell\le c T+\lambda(0.82-q)y,\qquad
+ \lambda\ell\le\frac{T}{1-k_0(0.82-q)}.
+\]
+Substitution and $\lambda\le1$ give \eqref{eq:f5height}, since
+$x>\theta(1-1/B)$ by \eqref{eq:f5range}.
+In particular this comparison needs no separate lower estimate on $\lambda$.
+
+\subsubsection{Reproducible rational bounds in dimension five}
+
+The supplied script \texttt{check\_first5.py} proves that every box
+either satisfies $D>x$ or has \eqref{eq:f5range}, \eqref{eq:f5angle}
+and a right side of \eqref{eq:f5height} strictly below $0.998$.
+It uses Python integers, integer roots and rational arithmetic.
+We give details to specify all rounding directions.
+
+Bisect the closed rectangle $[0.00006,0.2]\times[0,0.8]$ in $(x,q)$
+on the grid of step $10^{-6}$. Write a subrectangle as
+$[l,h_1]\times[a,b]$, set $c_-=1-h_1-b$, $c_+=1-l-a$, and
+$d_0=1.0524$. Put $z=t^4$ and use a uniform mesh of step $1/N$ on
+$[0,4/3]$. The values of $N$ are $300,900,1200,1800$.
+
+\paragraph{Mass integral.}
+An upper bound for $\alpha(t^4)$ is the maximum for $w\in\{a,b\}$ of
+\[
+ (1-l-w)t^{-3}+wt,\qquad
+ ((1-l-w)t^{-8/3}+wt^{4/3})/d_0 .
+\]
+All four functions are convex. At $t=i/N$ round $N^4J(t^4)$
+down to an integer, and round the resulting upper quotient up at
+scale $10^6$. Use this in $R$, taking the square root down at that
+scale. Where both endpoint bounds are positive, the resulting linear
+interpolant bounds $R$ from below by concavity of the square root
+as a decreasing function of the quotient. Its integral against
+$4t^3\,dt$ on $[(i-1)/N,i/N]$ uses the weights
+\[
+ \frac{10i^3-20i^2+15i-4}{5N^4},\qquad
+ \frac{10i^3-10i^2+5i-1}{5N^4}.
+\]
+Use zero on other intervals.
+
+\paragraph{Angular and height estimates.}
+For $[s,t]=[(i-1)/N,i/N]$ whose fourth powers meet $[k_0 c_-,B]$,
+bound $\alpha$ above by the larger of the two endpoint upper bounds.
+When $t\le1$ take also the minimum with $(1/k_0+b)t$, valid since
+$c\le z/k_0$ on the range in question. This last bound suffices
+on the first interval. Check \eqref{eq:f5angle} with this upper
+bound, $h\le 1-s^4/B$ and $Q\ge c_-+as^4$. If the parenthesis
+on the left in \eqref{eq:f5angle} is negative the test is automatic.
+After substitution the integrand of $G$, excluding $\rho$, is
+\[
+ 4 h(t^4)\frac{\alpha(t^4)}{R(t^4)}
+ \max\{1,t^{1/3}/d_0\}.
+\]
+Use the same upper bounds on the entire cell, with the last factor
+evaluated at its right endpoint. Extra parts of the endpoint cells
+are retained. For $T$ the quotient at $cz$ equals
+$c^{1/4}(1+qz)z^{-3/4}$ for $0<z\le3/2$. It decreases in $z$
+and increases in $c$ and $q$. Use $c_+,b$ and a left sum of step
+$1/N$ for $1-R(cz)$, with value one at zero. All these upper
+estimates round positive factors up at scale $10^6$ and denominators
+down. The final comparison uses the upper moment $h_1$ and lower
+curvature $a$.
+
+The subdivision ended in $10563$ leaves. Of these, $9563$ were excluded by the mass integral and $1000$ by the height comparison. The maximum upper bound in the latter test was at most $0.997997350$.
+This excludes $x>0$, $c>0$ and proves the assertion at $v_*$.
+

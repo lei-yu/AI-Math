@@ -1,0 +1,399 @@
+\section{One or two missing faces at the second crossing}\label{sec:round}
+We now treat $V=a$. The files are in \file{verification/crossing}.
+By Proposition~\ref{prop:elastic4}, Corollary~\ref{cor:three-open}
+and the moment sum, only $m=1,2$ remain. We have
+$2/3\le q<.736$, $\lambda>.993$, and every nonmissing moment
+is below $.2$. Use $A=B_4(a)$, $\tau=a/A$.
+
+\begin{proposition}\label{prop:onea}
+At $a$ a fully active contact as in \eqref{eq:allcontact}
+is impossible for $m=1$ and also for $m=2$ if $q\ge.7245$.
+\end{proposition}
+
+Select the largest nonmissing moment. With the notation of
+Section~\ref{sec:elastic4} we now use
+\eqref{eq:maincomp} with the cap gain \eqref{eq:capgain},
+$F=f$ and $W=w$ in the notation of that estimate. The height
+profile is fixed on each parameter box before varying $p$.
+For $m=1$ write $\gamma=q/4+e$ with $e\ge0$.
+
+\paragraph{Two slicing facts.}
+In a decreasing set $D$ in $Q_k$ with volume $v$, perimeter $P_D$,
+let $l,m$ be the two extreme section volumes on a chosen axis.
+In this paragraph $m$ denotes the larger of these. If $J$ is a
+sectional lower bound for perimeter and $0\le L\le J$ is affine on
+$[l,m]$, then, with normalized normal moment $\delta$ on the axis,
+\begin{equation}\label{eq:vertical}
+ m-l\le P_D\sqrt{\delta},\qquad
+ P_D\sqrt{1+(h^2-1)\delta}\ge
+ L(v)+h\int_l^m\sqrt{1-(L/J)^2}\dd x,\quad h\ge0 .
+\end{equation}
+Use projection and Cauchy--Schwarz for the first, and
+\eqref{eq:layercalc} with $c_0=1$, $c=L/J$, $h_0=h$ and zero
+charges, followed by Jensen on the weighted area, for the second.
+Extend to $h=0$ by continuity. We apply these bounds to sets
+of positive perimeter.
+
+\paragraph{A lower bound for integrals on a cell.}
+If $j_0,j_1>0$ are two endpoint lower denominators and the denominator is at least their linear interpolation, while the nonnegative numerator is bounded above by the interpolation of two numerators not exceeding $j_0,j_1$, let $d_i$ bound the corresponding endpoint values of $\sqrt{1-(\mathrm{numerator}/j_i)^2}$ from below. The mean of this radical on the cell is at least
+\begin{equation}\label{eq:quad}
+ \max\left\{0,\frac{d_0+d_1}{2}
+       -\frac{|d_0-d_1|\,|j_0-j_1|}{6\min(j_0,j_1)}\right\}.
+\end{equation}
+The ratio is bounded by a weighted average, with weights $(1-t)j_0,tj_1$ at fraction $t$. Use concavity of the radical and compare the resulting weighted average of $d_i$ with its ordinary linear interpolation, integrating $t(1-t)$.
+
+\subsection{Extra sectional perimeter in the narrow range}
+For $0.69\le q\le0.715$ and $0\le e\le0.0045$, all remaining positive moments are at least $q/4-3e$. Each upper trace of each four-dimensional slice in the selected direction has volume bounded by
+\[
+ C_* = 0.0672+0.70(0.70-q)+2e .
+\]
+To verify this, apply the following test to an original nonmissing upper trace in one of the other directions. Its four-dimensional volume $v$ and perimeter $P_0$ satisfy
+\[
+ I_4(v)\le P_0\le D+H_+v,\qquad
+ D=0.45321857(1-5q_-/4+3e_+),\qquad H_+=q_+/0.179049310 .
+\]
+The subscripts are box endpoints. An upper bound $U$ for $v$ follows by bisection on $[0,0.049]$, retaining an upper endpoint with $I_4(U)>D+H_+U$. Indeed $v\le a$
+and $I_4(a)>D+H_+a$ in this range (use $D\le.069$ and
+$H_+\le4$). Concavity therefore excludes all of $[U,a]$. By projection the largest three-dimensional section $m$ in the chosen direction is at most $U+D+H_+ U\le0.145$. Write $l$ for the smallest section volume, $J=I_3$, and $k=\min(H_+,J(0.145)/0.145)$, using a rounded lower value of $J$ in the second argument. For $l$ in a cell $[l_-,l_+]$ use the nonnegative intercept
+\[
+ c_0=\min\{J(0.145)-0.145k,\ 2l_-,\ J(l_-)-kl_-\}.
+\]
+Then $c_0+kx\le J(x)$ between $l$ and $m$ by concavity. If $m\ge C_*$, \eqref{eq:vertical} with $h=1$ gives
+\[
+ D+(H_+-k)U\ge c_0+
+ \int_{l_+}^{C_{*,-}}\sqrt{1-((c_0+kx)/J(x))^2}\,dx
+\]
+with empty intervals omitted. The test in \texttt{capsingle.cpp} contradicts this on $11250$ boxes of width $0.0001$ in each parameter. The $l$ mesh is $0.0001$ and each integral uses 256 equal cells with the lesser endpoint value, valid by convexity of the sublevel sets of the ratio. For almost every interior height the inherited trace is bounded
+by $m$ by monotonicity and Fubini. For the end traces we also use
+transversality at simultaneous seams from Section~\ref{sec:common}.
+On their intersection the reflected boundary has codimension one
+relative to that intersection, if nonempty. Away from this null set
+both orders of taking the traces give the same indicator. Hence the
+bound also holds for the traces of the two end sections.
+
+For a four-dimensional slice of physical volume $v\in[0.168,0.180]$ and upper traces at most $C\in[0.054,0.085]$, the following affine lower bound on perimeter is used.
+\begin{equation}\label{eq:lift}
+ p\ge 0.74352+2.565(v-0.175)-0.143(C-0.065).
+\end{equation}
+Indeed choose the direction of least normal moment as in \eqref{eq:vertical}, now with zero face penalty and $K_3=I_3$. If $p\ge0.78$ the result follows directly. Otherwise $l\le0.085$, $m\ge0.168$, $m-l\le p/2<0.39$, whence $m\le0.475$. The program \texttt{chord.cpp} covers this rectangle in $(l,m)$. It uses a chord on the enlarged interval with endpoint values rounded down, and the integral for the chord on the inner interval $[l_+,m_-]$ rounded down. This latter chord is higher by concavity. For each box select a single $h\ge1$ in \eqref{eq:vertical} by the midpoint $v=0.174$. Both bounds are affine in $v$, so compare them at the two endpoints using $C=\max(0.054,l_-)$. The chord can be evaluated outside the actual section range in this affine test. For the inner integral the substitution $x=z^3$ is used. The ratio of a nonnegative chord through nondecreasing
+endpoint values to $I_3(z^3)$ is convex in $z$ on the interval,
+because the chord has nonnegative intercept and slope and the three
+powers in the denominator give the same convexity as in
+Section~\ref{sec:first}. For the chord through the exact inner
+endpoint values its ratio is at most one throughout. Thus at the
+mesh nodes one can use lower bounds on the radical, including zero,
+and integrate their linear interpolants against $3z^2$. The limits
+in $z$ are rounded inward, the upper endpoint values for computing
+the ratio are rounded outward, and the mesh of 24 to 256 intervals
+is clustered quadratically at both ends. The program visits $577344$ nodes and accepts $288657$ leaves.
+
+\subsection{The two compression tests with a rounded cap}
+The programs \texttt{singlefast.cpp} and \texttt{doubleall.cpp} test the following ranges. Here $m$ counts missing faces, and the chosen moment is the maximum among the positive-trace directions.
+\[
+\begin{array}{ccccc}
+m&q&\gamma&d&e\text{ range before clipping}\\\hline
+1 &[2/3,0.736]& q/4+e &1-5q/4-e &[0,0.034]\\
+2 &[0.7245,0.736]& (2q-1)/3+e &(4-5q)/3-e &[0,0.052]
+\end{array}
+\]
+In the second row the three remaining moments sum to $2q-1$. Thus the two rows include all possible excesses above the average in the indicated ranges, since $\gamma<0.2$. In both rows discard boxes where the lower moment bound is greater than $0.2$. Only the first row uses \eqref{eq:lift}. The second row for $0.7245\le q\le0.7248$ may additionally use the following improvement.
+
+\paragraph{A small reserve of height.}
+In the two-missing-face case, for $0.7245\le q\le0.725$,
+$0\le e\le0.005$ and $s\ge1.99$, one may increase the
+first upper bound on $h$ in \eqref{eq:fits} by $0.010$.
+Appendix~\ref{app:height} gives a second proof with eight intervals.
+To see this let $I=[0.16,1.99]$. Subtract the tangent at $x=1$
+from $d(1-x/s)_+^2/F(x)$. By convexity the remainder is nonnegative.
+On $I$ it is exactly
+\[
+ \frac{d(q+d/s)^2}{(q+d)^2}\frac{(x-1)^2}{F(x)}
+ \ge 0.08\,\frac{(x-1)^2}{F(x)}
+\]
+since $0.12\le d\le0.12584$.
+Set $a(x)=\min(1/2,0.08(x-1)^2/F(x)^2)$ on $I$.
+The original profile $J$ exceeds $F$ throughout this interval, so
+all these volumes are traversed. By \eqref{eq:rescaled},
+\[
+ W+a(x)F\ \ge\ \frac{\tau}{\lambda}(-x')\,
+ \min_{R\le y\le1}\{(1-a(x))y+a(x)/y\},
+ \qquad R=\sqrt{1-(F/J)^2}.
+\]
+Indeed one may use $y=\sqrt{W/(F+W)}$ as the intermediate value.
+Integrate, use $\lambda\le1$, and subtract at most
+$\gamma=(2q-1)/3+e\le0.155$ for the moment term.
+The resulting lower bound on the integrated remainder exceeds
+$0.010$. The function \texttt{extra\_height} checks that the integral
+of the minimum over $I$, multiplied by $0.17904931$, exceeds $0.165$.
+On each of 64 cells use $F\le0.12584+0.725x$, the larger of the two
+endpoint upper ratios for $F/J$, and the minimum distance to $1$
+and upper flux at the right endpoint to bound $a$ below. The scalar
+minimum is increasing in $R$ and $a$, and occurs at
+$\max(R,\sqrt{a/(1-a)})$.
+
+\paragraph{Implementation.} The programs bisect in $(q,e)$ and apply the deformation of Section~\ref{sec:elastic4}. Use the upper bound for $F(x)$ obtained by taking $e_-$ and maximizing in $q$ at fixed $x$. In the first row the coefficient of $q$ is $x-5/4$, and in the second it is $x-5/3$. The upper flux is convex. Use $\tau\in[0.17904931,0.17904932]$ and multiply the trial right endpoint by $0.99993$ for $s$. In the first row one may replace the normalized sectional lower bound on a cell by the affine bound \eqref{eq:lift} divided by $A$ if the cell lies in its range of validity. Use the same choice at both endpoints of a cell and check strict separation on every cell. This also forces the end volumes outside $[u,s]$ since the bounds hold on the end traces.
+Only one lower function is interpolated on each cell. This avoids
+assuming that the maximum of the two lower functions is concave.
+The condition $\tau r\ge .1536(q+d/s)$ of Section~\ref{sec:elastic4}
+is retained in both tests. The coefficient $C$ of the compression inequality is $0.462+0.9(d_-+d_+)$, rounded down.
+
+For \eqref{eq:capgain} take $H_-=.993q_-/\tau_+$, and
+$\Delta=.0002$ except for $m=2$, $.7245\le q\le.7248$,
+where complete intervals of length $.00006$ within $[0,.2]$ are
+used. Apply the extra height only in this last test and only for
+$e_+\le.005$, $s\ge1.99$. The program computes $V_i$ by the
+upper costs through cell $i$, uses rounded lower bounds on
+$q_-+d_-/s$ and $q_-+p_-d_-/s$ for $k_1,k_p$, and computes $v_i$
+by rounding down $k_1/\tau_+$ and then its product with $V_i$.
+Stop before $V_i\le0$, $v_i\ge b_i$, a zero rounded denominator
+or a violation of the first height constraint. The second height
+constraint is checked directly. Use $G_0$ rounded down and $C_0$
+rounded up.
+
+For the loss apply Section~\ref{sec:loss}. The stationary point in
+$v$ is below ten when positive since $c_1\ge.23$. For the refinement
+\eqref{eq:tangentloss} the program chooses $T\ge1$ near
+$\sqrt{1+(2D-D^2)(1-\overline R_E^2)/\overline R_E^2}$,
+limited by $B/(2c_1)$ when that ratio exceeds one. It may omit
+the refinement on any cell. In forming quadratic coefficients,
+the middle coefficients are stored doubled. A lower bound on
+the minimum denominator coefficient uses the integer part after
+division by two. The positive part of the middle numerator coefficient
+is rounded up. In \eqref{eq:maincomp} use lower $d$, upper $\gamma$,
+and the lower $\kappa$ in $H_p$. Check the endpoints in $\tau$ and
+in $\lambda\in[.9914,1]$, as in Section~\ref{sec:elastic4}.
+The prior bound $\lambda>.993$ is used in $H_-$ even though the final
+affine estimate is checked on a larger range.
+
+\paragraph{Verification counts.}
+The cap test and the affine sectional comparison use integer scale $10^9$
+and $3.141592653<\pi<3.141592654$. The compression tests use
+scale $10^8$ with $104\le N\le256$ mesh cells in $x$, or up to
+$512$ in the first line for two missing faces below. On every
+accepted box the certified lower bound in the modified
+\eqref{eq:maincomp} is at least $26\cdot10^{-8}$.
+The counts below omit discarded boxes from the certified leaves.
+\[
+\begin{array}{c|c|rrr}
+ m&q&\text{nodes}&\text{certified leaves}&\text{integration cells}\\\hline
+ 1 &[2/3,0.736] &189410&94562&172810619\\
+ 2 &[0.7245,0.7248]&32830&16403&197288212\\
+ 2 &[0.7248,0.725]&18612&9300&131598839\\
+ 2 &[0.725,0.736]&64594&32216&135259077
+\end{array}
+\]
+This proves Proposition~\ref{prop:onea} and excludes $q\ge0.7245$
+also for two missing upper faces.\hfill$\square$
+
+\subsection{Projection of the circular fibers}
+\label{sec:omega}
+We next obtain a bound from the opposite end of the curvature interval. The argument uses the support of the fibers and keeps track of the fact that all three of its upper traces must be substantial.
+
+\begin{proposition}\label{prop:omega}
+At $a$, a fully active contact with exactly two missing faces has $q>0.7245$.
+\end{proposition}
+\begin{proof}
+Assume $2/3\le q\le0.7245$. By the rotational Jacobi comparison in Section~\ref{sec:rotations}, the region has fibers $|z|<R(x)$ in the two missing coordinates $z$, with $x\in Q_3$. Write $\Omega=\{R>0\}$, $U=|\Omega|$, $p=\Per(\Omega;Q_3)$, $w=81/(32\pi)$ and $Z=U/w$. The function $f=R^2/2$, extended by zero, is Lipschitz and satisfies
+\[
+ -x_i\le\partial_i f\le0
+\]
+including the corresponding restrictions on coordinate faces. In particular the region contains the corner five-ball of radius $R(0)$, since $R^2+|x|^2$ is coordinatewise nondecreasing. Thus $R\le(60a/\pi^2)^{1/5}<0.87$.
+
+\paragraph{Lower bounds on all three upper traces.}
+Fix a base direction $i$. On its upper face write $r$ for the four-dimensional trace volume, $p_0$ for the trace perimeter and $\ell$ for the area of the upper trace of $\Omega$. The two remaining base variables are denoted by $x\in Q_2$. Put $J_R=(R^2+|\nabla f|^2)^{1/2}$. The graph formulas of Section~\ref{sec:disk} restricted to the face give
+\[
+ r=\frac\pi4\int_{Q_2}R^2,\qquad p_0=\frac\pi2\int_{Q_2}J_R .
+\]
+Both agree with the one-sided traces by transversality. The support of $J_R$ up to null sets has measure at most $\ell$. The angular estimate implies
+\[
+ J_R^2\le R^2-x\cdot\nabla f,\qquad
+ \int_{Q_2}J_R^2\le2\int_{Q_2}R^2 ,
+\]
+by integration by parts, as the upper-face term is nonpositive. Consequently
+\[
+ 2\pi r\ell\ \ge\ p_0^2=(Pd_i+Hr)^2\ \ge\ 4PHd_i r .
+\]
+Here $r>0$ and $d_i>0.8-q$ by Proposition~\ref{prop:elastic4}. With $A=729/(512\pi)$ and $\tau=9/(16\pi)$,
+\begin{equation}\label{eq:traceomega}
+ \ell\ge\frac{2PHd_i}{\pi}>
+ \frac{2(0.993)^2 A}{\pi\tau}\,q(0.8-q)>0.0855 .
+\end{equation}
+
+\paragraph{Upper bounds on the perimeter of the support.}
+Set $h=2q$ and $h_{\rm act}=\lambda h$. The radial projection identities in \eqref{eq:diskmom}, with the actual curvature $h_{\rm act}$, give
+\begin{equation}\label{eq:parabola}
+ p\le\frac94(h_{\rm act} Z-Z^2/\lambda)
+       \le\frac94(1.449Z-Z^2).
+\end{equation}
+The identity behind the first bound is
+$(4/9)p=h_{\rm act}Z-\langle 1/(X y)\rangle$,
+where $X=R/(4w/9)$, $y=(1+|\nabla R|^2)^{1/2}$,
+$\langle g\rangle=w^{-1}\int_\Omega g$ and $\langle Xy\rangle=\lambda$.
+
+The radial moment test of \eqref{eq:priorD}--\eqref{eq:dualD} allows a family of upper bounds at once. We use new coefficient vectors chosen for this volume. Each row $(\alpha,\beta,\mu,c_1,\ldots,c_n)$ verifies
+\[
+ z^2-\alpha zt-\beta z^3t+\mu t^2
+ -\sum_{j=1}^{n} c_j z^j(j-(j-1)t^2-zt)\ge0
+ \qquad(0\le z\le 3.750075,\ 0\le t\le1).
+\]
+The radial variables are $z=HR<3.75$ by $R<0.87$, and $t=1/y$. Divide by $zt$, integrate and use the identities $\langle z^{j-1}(jy-(j-1)/y-z)\rangle=0$ and $\langle X^2\rangle=1$. This gives
+\[
+ h_{\rm act}\lambda\ge(\alpha-\mu)Z+\beta h_{\rm act}^2+
+                       \frac{4\mu}{9h_{\rm act}}p.
+\]
+Every row used has $\mu>0$ and $0\le\beta<1/1.449$. Thus
+\[
+ p\le\frac{9\lambda h}{4\mu}
+ \left[\lambda^2h(1-\beta h)-(\alpha-\mu)Z\right]
+ \le\frac{9h}{4\mu}\left[h(1-\beta h)-(\alpha-\mu)\frac{U}{w'}\right]
+ =:P_{\alpha,\beta,\mu}(h,U).
+\]
+Indeed the first bracket is nonnegative. In the second step increase $\lambda$ to one and put $w'=0.80572191$ if $\alpha>\mu$, $w'=0.80572189$ otherwise. These choices bound the term with $Z$ from above for either sign.
+
+The fourth, fifth and sixth rows of \texttt{bank1450.json} give
+\begin{equation}\label{eq:lines}
+ \begin{aligned}
+ p&\le1.4015-0.566U&& (0.35\le U\le0.58),\\
+ p&\le1.793-1.345U&& (0.35\le U\le0.58),\\
+ p&\le2.423-2.455U&& (0.58\le U\le1).
+ \end{aligned}
+\end{equation}
+The script \texttt{envelope.py} checks these affine majorants at both endpoints of each stated $U$ range. For $4/3\le h\le 1.449$, use the four Bernstein coefficients of each cubic difference on each of 64 equal subintervals. The initial polynomial tests use the exact arithmetic verifier of Section~\ref{sec:diskrange}, checking nonnegativity of each quadratic in $t$ obtained as a Bernstein coefficient in $z$. The rows in \texttt{bank1450.json} use $n=8$ and 320 subintervals for $z$.
+
+We obtain $0.35<U<0.58$. For $U\le0.3184$, split the range at $0.18,0.22,0.25,0.30$. On each subinterval $[x,y]$ use
+\[
+ p/U\le K_x=\frac9{4(0.80572189)}
+                  \left(1.449-\frac{x}{0.80572191}\right).
+\]
+The checks $K_xy<1$, $K_x^2y<3.14159265$ and $K_x^3y<9(3.14159265)/2$ contradict $I_3(U)\le p$. Up to $U=0.35$ the parabola is increasing and below one. On $[0.58,1]$ the third line in \eqref{eq:lines} lies strictly below $I_3$ at both endpoints, hence throughout by concavity. In the remaining range $p\ge1$.
+
+\paragraph{Upper envelope used in the comparison.}
+To retain accuracy when $0.45\le U\le0.50$, we use additional rows from \texttt{bank1450.json} and \texttt{sharp1450.json}. The latter have $n=12$ and use 640 subintervals for the polynomial test in $z$. Retain a row for this step only if
+\[
+ 2h-3\beta h^2-(\alpha-\mu)U/w'\ge0
+\]
+at the four corners of $[4/3,1.449]\times[0.345,0.58]$. This quantity is concave in $h$ and affine in $U$. The corresponding $P_{\alpha,\beta,\mu}$ is therefore bounded above by its value at $1.449$. Round both the intercept and slope of the resulting affine function of $U$ upwards in units of $10^{-9}$. This gives 15 lines in \texttt{upper.hpp}, generated by the script. On any interval $[u,v]\subset[0.35,0.58]$ take the minimum of the following upper bounds for $p$.
+\[
+ \frac94 Z_+(1.449-Z_+),\qquad 1.793-1.345u,\qquad
+ \max\{L(u),L(v)\}\quad\text{for each retained line }L.
+\]
+Here $Z_+=v/0.80572189$ rounded up at scale $10^8$, which remains below $1.449/2$.
+
+
+\paragraph{A shared width for the nested planar sections.}
+We derive a lower bound for $p$ to compare with these upper bounds. The set $\Omega$ is decreasing. Choose as vertical direction an axis with largest normal moment on its reduced boundary. Its moment is at least $1/3$. Write $D_y$ for the planar sections and $l,m$ for the essential infimum and supremum of their areas. The trace estimate \eqref{eq:traceomega} and projection give
+\[
+ l\ge0.0855,\qquad l\le U\le m,\qquad
+ m-l=\int_{\partial^*\Omega\cap Q_3}|\nu_{\rm vert}|\,dS\ge p/3\ge1/3 .
+\]
+We use $\pi_-=3.14159265$ and the concave lower bound
+$J(v)=\min\{1,\sqrt{\pi_-\min(v,1-v)}\}$ for the relative perimeter in the square.
+
+Each decreasing planar section of finite perimeter has zero, one or two positive upper traces. Call a section with just one positive upper trace a strip. In a nested family, all strips have their positive trace on the same upper face, since inclusion preserves the order of the traces. Label this face $x_1=1$ and put
+\[
+ d=\inf_{\text{strips }D}\left|\operatorname{Tr}_{x_1=0}D\right|.
+\]
+Here $d$ is a planar width, unrelated to the earlier flux constants. If there are no strips set $d=1$ and use either orientation. Ignore exceptional heights in the slicing theorem. A section with no positive upper traces must be contained in every strip, so its extent in $x_2$ is at most $d$. This observation is the only sharing of geometric information required among the sections.
+
+For $0<v<1$ define
+\[
+ A_d(v)=
+ \begin{cases}
+ \sqrt{\pi_-v},&v\le\pi_-d^2/4,\\
+ v/d+\pi_-d/4,&v>\pi_-d^2/4,
+ \end{cases}
+ \quad
+ S_d(v)=\max_{0\le t\le0.6}
+ \left(1-\frac{t^2}{6}-\frac{t^4}{40}-\frac{t^6}{56}+t(d-v)\right).
+\]
+For $d=0$ set $A_0(v)=+\infty$. Every section of area $v$ has perimeter at least
+\[
+ T_d(v)=\min\left\{A_d(v),S_d(v),\sqrt{\pi_-(1-v)}\right\}.
+\]
+Here is the verification in the three cases.
+\begin{enumerate}
+\item For a section with no positive upper traces let $D_0\le d$ be its extent in $x_2$. Integrate the divergence of the field
+\[
+ \left(\sqrt{1-(x_2/D_0)^2},x_2/D_0\right)\qquad(0\le x_2\le D_0)
+\]
+extended by $(0,1)$ above that height. The flux through $x_1=0$ is $-\pi D_0/4$ by monotonicity, and the other faces contribute zero. Thus the perimeter is at least $v/D_0+\pi D_0/4$. One may smooth the field, since the singular derivative is integrable and the field continuous. Replacing $\pi$ by $\pi_-$ and minimizing over $0<D_0\le d$ gives $A_d(v)$.
+\item For a strip use the field
+\[
+ \left(t(1-x_1),\sqrt{1-t^2(1-x_1)^2}\right).
+\]
+Its divergence is $-t$. The lower $x_2$ trace has length one since the upper $x_1$ trace is positive. The lower $x_1$ trace has length at least $d$. The upper faces contribute zero flux, so the perimeter is at least
+$\int_0^1\sqrt{1-t^2u^2}\,du+t(d-v)$.
+For $0\le z\le0.36$ squaring gives
+$\sqrt{1-z}\ge1-z/2-z^2/8-z^3/8$.
+After integration this gives $S_d(v)$.
+\item When both upper traces are positive, both lower traces are full. The reflected complement therefore has zero upper traces, giving the last term by the first calculation without a width constraint.
+\end{enumerate}
+Apply the same argument to the family obtained by taking complements and reflecting both coordinates. This reverses the order of the family and gives another common parameter $d'$. Consequently we may use the bound
+\[
+ K(v)=\max\{J(v),T_d(v),T_{d'}(1-v)\},\quad 0<v<1,
+ \qquad K(0)=K(1)=0.
+\]
+It is continuous in the open interval and Borel on the closed interval.
+No endpoint continuity is needed. At zeros of $K$ put $L/K=0$ in
+the slicing argument, since the admissible chord vanishes there.
+Changing the radical at those endpoints leaves its $1$-Lipschitz
+primitive unchanged. In particular the parameters may be optimized independently in the two halves of the calculation.
+
+\paragraph{Projection and a gain over the ordinary chord.}
+Let $L$ be the chord of $J$ on $[l,m]$, and put
+\[
+ D_K=\int_l^m\sqrt{1-(L(v)/K(v))^2}\,dv .
+\]
+Values at endpoints with zero denominator may be disregarded. Use \eqref{eq:vertical} with the sectional bound $K$, taking $0\le h\le1$ because this time the largest normal moment was selected. Indeed Jensen's inequality bounds the weighted area above by $p\sqrt{(2+h^2)/3}$, and the primitive of the radical is still $1$-Lipschitz across jumps. Thus, with $C=L(U)$,
+\begin{equation}\label{eq:largest}
+ p\ge\max_{0\le h\le1}\frac{C+hD_K}{\sqrt{(2+h^2)/3}}
+ =\begin{cases}
+ \sqrt{3C^2/2+3D_K^2},&2D_K\le C,\\
+ C+D_K,&2D_K>C .
+ \end{cases}
+\end{equation}
+The expression is nondecreasing in $C,D_K$. To estimate $D_K$ write its integrand as the ordinary radical for $J$ plus
+\[
+ f_\beta(r)=\sqrt{1-\beta^2r^2}-\sqrt{1-r^2},
+ \qquad r=L/J,\quad \beta=J/K .
+\]
+This increment is nonnegative, decreases in $\beta$ and is increasing and convex in $r$ on $[0,1]$. For instance its second derivative on the interior is
+$(1-r^2)^{-3/2}-\beta^2(1-\beta^2r^2)^{-3/2}\ge0$.
+This allows a higher chord for the ordinary radical and a lower chord for the increment.
+
+\paragraph{Verification of strict separation.}
+Here are details of \texttt{nested.cpp} in its default mode. All real bounds are rounded outwards in units of $10^{-8}$, with integer products and integer square roots. The program starts with
+$[0.0855,0.58]\times[0.35,1]$ for $(l,m)$ and bisects a longer side. Write a box as $[l_0,l_1]\times[m_0,m_1]$. Discard it if $3(m_1-l_0)<1$. The chord $L_-$ on $[l_0,m_1]$ through downward rounded $J$ values lies below $L$ by concavity. For the ordinary radical use only $[l_1,m_0]$ if nonempty and raise the chord to the one through upper endpoint bounds there. Apply \eqref{eq:quad} with lower endpoint bounds on $J$ on each cell, using zero if a comparison fails. Nodes are obtained by rescaling $3x^2-2x^3$ at $x=i/N$ and rounding down, with $N$ between 32 and 1024.
+
+For the gain on the lower half use only full intervals of length $0.001$ in $[l_1,m_0]\cap[0.08,0.5]$, each subdivided in four. Partition $d$ at the nodes
+\[
+ 0,\ 0.35,\ 0.40,\ 0.401,\ \ldots,\ 0.60,\ 0.70,\ 1 .
+\]
+On a cell $[x,u]$ and for $d\in[z,y]$, bound $\beta$ above by the minimum of one and the maximum of
+\[
+ \frac{J(x)}{A_y(x)},\qquad
+ \frac{J(u)}{1-t^2/6-t^4/40-t^6/56+t(z-u)},\qquad
+ \frac{J(u)}{\sqrt{\pi_-(1-u)}}
+\]
+with $t=\min\{0.6,2.9(z-u)_+\}$. Indeed $A_d$ decreases with $d$, and $J(v)/A_y(v)$ is nonincreasing for $v\le1/2$ by the two formulas for $A_y$. At a cell where the linear formula at $x$ cannot be confirmed by rounding, the square-root lower bound suffices.
+
+Use the resulting upper bound $\bar\beta$ and a tangent at any trial $0\le r_0\le0.94$. On this cell the increment is at least
+\[
+ f_{\bar\beta}(r_0)-r_0 f_{\bar\beta}'(r_0)
+   +\frac{f_{\bar\beta}'(r_0)}{J_+(u)}L_-(v),
+\]
+where $J_+(u)$ is an upper endpoint bound. The program chooses $r_0$ using a trial affine numerator, with the stated cap. Round the intercept and slope down and integrate the affine term by its midpoint. For efficiency the program stores sums of the coefficients of $1,L_-(0),L_-(1)$, using $L_-(v)=(1-v)L_-(0)+vL_-(1)$. If either extrapolated ordinate has a negative lower bound the gain is omitted. Take the minimum of the summed bounds over the width cells, then the positive part. Repeat with $v$ replaced by $1-v$ and the chord endpoints reversed, using $d'$.
+
+Finally bisect the admissible $U$ interval inside $[0.35,0.58]\cap[l_0,m_1]$ as needed, using the lesser endpoint value of $L_-$ for $C$ in \eqref{eq:largest}. A box is certified only when this lower bound for $p$ exceeds the upper bound from the radial inequalities on every retained $U$ interval. Failure triggers further subdivision in $(l,m)$ or an error exit at the depth limit. The run visits $26327$ boxes after the initial exclusions, accepts $13164$ leaves and uses $6523744$ ordinary quadrature cells. This contradicts the existence of the support $\Omega$ throughout $2/3\le q\le0.7245$, as required.
+\end{proof}
+
+\begin{theorem}\label{thm:second}
+There is no fully active contact \eqref{eq:allcontact} at $a$ in
+dimension five.
+\end{theorem}
+\begin{proof}
+The count at the beginning of this section leaves only $m=1,2$.
+Proposition~\ref{prop:onea} excludes $m=1$ and forces $q<.7245$ for
+$m=2$, whereas Proposition~\ref{prop:omega} gives $q>.7245$.
+\end{proof}
+

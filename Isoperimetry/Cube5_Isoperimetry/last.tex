@@ -1,0 +1,575 @@
+\section{The open disk branch and the disk--slab crossing}\label{sec:last}
+
+\begin{theorem}\label{thm:last}
+In dimensions $3\le n\le5$ a fully active minimizer cannot satisfy
+\eqref{eq:allcontact} with $b<V\le c$.
+\end{theorem}
+We adapt the single-direction and nested section comparisons
+of \cite{FourCube}, using the induction
+hypothesis and a shorter contraction argument at the last crossing.
+The finite tests are in \file{verification/last}.
+
+\subsection{An interior contact with \texorpdfstring{$q=1/2$}{q=1/2}}\label{sec:five-half}
+Here $b\le V\le c$, $P\le U=\sqrt{\pi V}$ and we suppose $q=1/2$.
+Choose an axis minimizing the normal moment
+$x=P^{-1}\int_\Sigma\nu_i^2\dd\mu$, so $0<x\le1/n$.
+
+Write $u(t)$ for the decreasing section volume in this direction and put
+\[
+ z=u/V,\quad a=u(1)/V,\quad B=u(0)/V,\quad
+ Q(z)=\tfrac12(1+z)-x,\; j(z)=I_{n-1}(Vz)/U,\quad \rho=U/\pi.
+\]
+The section flux is $PQ(z)$. At each end of the range $j\le Q$, whereas $j(1)=1>Q(1)$. Hence $[a,B]$ contains the interval where $j>Q$, by concavity. Projection gives $B-a\le\sqrt{x}/\rho$.
+
+Define $R(z)=\sqrt{[1-(Q(z)/j(z))^2]_+}$, taken as zero at zeros of $j$. For $t\ge0$ and $0\le r\le1$, set
+\[
+ G(r,t)=\inf_{r\le y\le1,\ y>0}\{y+(1/y-y)t\}
+ =\begin{cases}
+ 1,&t\ge1/2,\\
+ 2\sqrt{t(1-t)},&t<1/2,\ (1-t)r^2\le t,\\
+ (1-t)r+t/r,&\text{otherwise}.
+ \end{cases}
+\]
+This is nondecreasing in both arguments and concave in $t$. For every affine $\psi\ge0$ on $[a,B]$,
+\begin{equation}\label{eq:five-angle}
+ x+\psi(1)\ge\rho\int_a^B G\left(R(z),\frac{\psi(z)}{Q(z)}\right)\,dz.
+\end{equation}
+Indeed, at a regular level, write $F=PQ(z)$, $w=-u'$ and $W$ for the density in height of the boundary measure weighted by $\nu_i^2$. Writing $p_t$ for the section perimeter, coarea and Cauchy--Schwarz give
+$I_{n-1}(u)^2\le p_t^2\le F(F+W)$ and $w^2\le W(F+W)$.
+For $w>0$, set $y=\sqrt{W/(F+W)}$. If $j(z)>0$, then
+\[
+ 1-y^2=\frac{F}{F+W}\le
+ \frac{F^2}{I_{n-1}(u)^2}
+ =\left(\frac{P}{U}\frac{Q(z)}{j(z)}\right)^2
+ \le\left(\frac{Q(z)}{j(z)}\right)^2.
+\]
+Thus $y\ge R(z)$, also when $j(z)=0$ by convention, and $w\le y(F+W)$. Thus $W+P\psi(z)\ge w G(R(z),\psi(z)/Q(z))$, also valid at $w=0$. Integration gives \eqref{eq:five-angle} by $\int_0^1z\,dt=1$ and $V/P\ge\rho$.
+
+\paragraph{Small moments.}
+Put $e=\sqrt{x}\le1/10$. Let $\sigma=1$ for $U\le0.84$ and $\sigma=-1$ otherwise. In the variable $Y=\sigma(z-1)/e$ the actual range has left endpoint $-d\le0$ and contains $[0,h]$ for $h=2\sqrt2+2\sigma e$. Indeed $(2\pi/9)^2\le U^2z\le1$ on that segment, so $j(z)=\sqrt{z}$, and the roots of $\sqrt{z}=Q(z)$ are $(1\pm\sqrt2 e)^2$. By projection $d+h\le1/\rho\le4.5$. The following simultaneous bounds hold on $[-d,h]$ by $Q=1-e^2+\sigma eY/2$.
+\[
+\begin{array}{c|ccc}
+ & h\ge h_0 & Q\le m &\rho\ge\rho_0\\\hline
+ \sigma=1,\ e\le0.05 &2.82&1.08&2/9\\
+ \sigma=1,\ e\ge0.05 &2.92&1.16&2/9\\
+ \sigma=-1 &2.62&1.19&0.267
+\end{array}
+\]
+Take $k=4/5$, $r=k/m$ and $\psi=ke^2(Y+d)$. The lower bound $G(0,re^2(Y+d))$ on this segment and $e^2(Y+d)\le0.045$ in \eqref{eq:five-angle} give
+\[
+ 1+kd\ge L(d+h_0)^{3/2},\qquad L=\tfrac43\rho_0\sqrt{r(1-0.045r)}.
+\]
+Each row satisfies $kh_0-1-4k^3/(27L^2)>0$ by direct substitution. Minimizing $Ls^{3/2}-ks$ over $s\ge0$ gives a contradiction.
+
+\paragraph{The remaining rectangle.}
+The certificate \texttt{check\_B2.cpp} covers $0.6981\le U\le1$, $0.01\le x\le1/n$. For each box $[u_0,u_1]\times[x_0,x_1]$, the following bounds hold when $0\le z\le\min(3,2.1415/u_1^2)$.
+\begin{align*}
+ j(z)&\ge j_0(z):=\min\left\{
+ \left(\frac{8u_0^2z^3}{3.1416}\right)^{1/4},
+ \left(\frac{u_0z^2}{0.6982}\right)^{1/3},
+ \sqrt{z},1/u_1\right\},\\
+ Q(z)&\le Q_0(z):=(1+z)/2-x_0 .
+\end{align*}
+Indeed $Vz\le1-1/\pi$ on this domain, so the increasing branches and the plateau suffice. For $n=4$ omit the fourth-root term in $j_0$ and for $n=3$
+omit both the fourth-root and the cube-root terms. These are lower
+bounds by the separate induction hypotheses in dimensions $3$ and
+$2$. Bisection finds $l\le1\le h$ such that $j_0>Q_0$ at both endpoints, giving $[l,h]\subset[a,B]$. Set $D=(3.1416/u_0)\sqrt{x_1}-(h-l)$, rounded up. If $D<0$, projection excludes the box. Otherwise take either
+\[
+ f(z)=z-l,\quad d=l-a\in[0,\min(l,D)],\qquad\text{or}\qquad
+ f(z)=h-z,\quad d=B-h\in[0,D].
+\]
+The choice $\psi=k(f+d)$, $k\ge0$, is nonnegative on $[a,B]$. Retaining only the integral on $[l,h]$ gives
+\[
+ x_1+k(f(1)+d)\ge\frac{u_0}{3.1416}\int_l^h
+ G\left(\sqrt{1-(Q_0/j_0)^2},\frac{k(f(z)+d)}{Q_0(z)}\right)\,dz .
+\]
+The right side minus the left side is concave in $d$. It suffices to show strict positivity at both endpoints of its interval.
+
+The program uses between 64 and 2048 cells on $[l,h]$. The minimum of the first argument of $G$ is at a cell endpoint since $Q_0$ is affine and $j_0$ is concave. For the second argument use the smaller endpoint value of $f$ and the larger one of $Q_0$. The integer scale is $10^7$. Round $j_0$ and the integrand down, and $Q_0$, $D$ and the left side up. Trial roots of degrees two, three and four are corrected by integer comparisons. The fourth-power numerator is at most $8(10^7)^2(3\cdot10^7)^3$, within signed 128-bit range. Bisection is triggered if the tests fail, and a depth limit causes nonzero exit status on any unresolved box. The
+results for the three dimensions are
+\[
+\begin{array}{c|rrrrr}
+ n&\text{visited}&\text{leaves}&\text{projection}& k=0& k>0\\\hline
+ 3&677&339&39&208&92\\
+ 4&18425&9213&36&2675&6502\\
+ 5&30303&15152&26&2532&12594
+\end{array}
+\]
+The upper endpoints for $1/n$ are rounded up. Thus each positive
+minimum moment is excluded. The constants in the small-moment argument
+are checked in \file{constants.py}.
+
+\subsection{The last crossing}\label{sec:f5last}
+Take $V=c=1/\pi$. We have $P=\lambda\le1$ and $0<q\le1/2$
+by the common reduction. We first show that exactly one upper face is
+missing and $q>.33$. Write $t_i=\gamma_i$. The following comparisons
+use $M_4$ for sections orthogonal to one coordinate and $M_3$ for
+those orthogonal to two. They are lower bounds, since
+$I_{n-1}=M_{n-1}\ge M_4$ and $I_{n-2}=M_{n-2}\ge M_3$. For ease of
+description, lower-dimensional sections may be multiplied by unit
+factors up to dimensions four and three, respectively. Every direction
+chosen for slicing is an original axis. All choices based on a largest
+normal moment are valid in the original directions, since additional
+factors have zero moment.
+
+\subsection{An integral with a height constraint}
+
+Fix an axis, drop its index and write $u(y)$ for the four-dimensional section volume at height $y$, $s=u(0+)$, $r=u(1-)$ and $t=t_i$. In this section put
+\[
+ F(x)=1-t+q(\pi x-1),\qquad J(x)=M_4(x).
+\]
+The section flux is $PF(u)$ and $r<V<s$, $J(r)\le PF(r)$, $J(s)\le PF(s)$, $s-r\le P\sqrt{t}$. Also $d=1-q-t\ge0$, with equality precisely at $r=0$. We have $t<.99$. Indeed, writing $e=1-t\le.01$ would give $J(r)\le e$, $J(s)\le\pi e$, and thus
+\[
+ e/2\le 1-\sqrt{1-e}\le r+1-s
+ \le\frac{1+\pi^{4/3}}{(8\pi^2)^{1/3}}e^{4/3}<e/2.
+\]
+Here we used the smallest-volume branch of $J$ at the two ends.
+
+For $z\ge0$ and $a\ge0$ define
+\[
+ \mathcal G(z,a)=\inf_{0<y\le1,\ y\ge\sqrt{[1-z^2]_+}}
+                  \big((1-a)y+a/y\big).
+\]
+It is nonincreasing in $z$, nondecreasing and concave in $a$, and equals one for $a\ge1/2$. Write $W$ for the density in the height variable of the measure $\nu_i^2\,dS$ on $\Sigma$, so $\int W=Pt$. If $K(x)$ bounds the perimeter of sections of volume $x$ from below, then at almost every height
+\begin{equation}\label{eq:f5weight}
+ W+aPF(u)\ge -u'\,\mathcal G(F(u)/K(u),a).
+\end{equation}
+Indeed with $w=-u'>0$, the section Cauchy--Schwarz bounds are $w^2\le W(W+PF)$ and $K^2\le PF(W+PF)$. Thus $y=W/w$ is at least $\sqrt{[1-(F/K)^2]_+}$, while $y\le1$ by coarea. The first bound gives $PF/w\ge1/y-y$. Heights with $w=0$ are immediate.
+
+For $[R,S]\subset[r,s]$ and $a\in[0,1/2]$, integrating with a constant multiplier gives
+\begin{equation}\label{eq:f5slack}
+ 2\sqrt{a(1-a)}\big((R-r)+(s-S)\big)
+ \le t+a(1-t)-\int_R^S\mathcal G(F/K,a)\,dx .
+\end{equation}
+We use also $(R-r)+(s-S)\le\sqrt{t}-(S-R)$. Inner endpoints are found by requiring $J>F$ there and using concavity. For $x_0\in[R,S]$ and $k>0$ let
+\[
+ D_k(x_0)=\int_R^{x_0}\mathcal G(F/J,kx/F)\,dx
+          +\int_{x_0}^S\mathcal G(F/J,0)\,dx .
+\]
+For every $y$ with $u(y)\ge x_0$,
+\begin{equation}\label{eq:f5time}
+ y\le \frac{V+(t-D_k(x_0))/k}{x_0}.
+\end{equation}
+To see this, take $a=k u/F(u)$ on $u<x_0$ and zero elsewhere in \eqref{eq:f5weight}. The volume in heights with $u<x_0$ is at most $V-y x_0$. Integrate and use $P\le1$. This improves on the estimate $y\le V/x_0$ precisely when the weighted integral exceeds $t$.
+
+\subsection{Large moments and a cut}
+The following implications will be used.
+\begin{align}
+ q\le.33&\ \Longrightarrow\ t<.465,\label{eq:f5low}\\
+ .33\le q\le.5,\quad t\ge T(q)&\ \Longrightarrow\ d=0,
+ \qquad T(q)=\begin{cases}
+ .465&q<.450,\\
+ .457&.450\le q<.470,\\
+ .453&q\ge.470.
+ \end{cases}\label{eq:f5cut}
+\end{align}
+The first bound is an integral test detailed below. To prove \eqref{eq:f5cut}, suppose $d>0$. In normalized volume $x=u/V$ put
+\[
+ Q(x)=d+qx,\quad B(x)=\min\{(8/\pi)^{1/4}x^{3/4},
+ (9/(2\pi))^{1/3}x^{2/3},\sqrt{x},1\}.
+\]
+Then $B(x)=M_4(Vx)$ up to $x=2.13$. Set $\alpha=Q/B$, $R_0=\sqrt{[1-\alpha^2]_+}$ and $D=V\int_0^{2.13}R_0\,dx$. The mass bound gives $Pt\ge D$. For a cut at volume $VU$, let $\ell$ be the length of the tail, $Vy$ its mass, $Z$ its perimeter contribution less $VU$, and $C=P(d\ell+qy)$. We have $y\le U\ell$ and
+\[
+ C-Z\le V\int_0^U(1-R_0)\,dx .
+\]
+Indeed $C$ integrates the flux over the tail and its remaining perimeter is the integral of $W$. The positive set of $R_0$ is crossed, by the two endpoint conditions.
+
+For $d\ge.015$ use the weighted height calculation of Section~\ref{sec:negative}. Choose $U=\rho d\le1/2$, $M>1$ with $R_0>0$ on $[U,M]$. Set $h=1-x/M$ there and zero elsewhere. With $\theta=1.55$ require
+\[
+ \theta h[\alpha^2+\alpha-1]_+\le Q R_0^2,qquad
+ G=V\int_U^M \frac{h\alpha^2}{Q R_0}\,dx .
+\]
+Apply \eqref{eq:negative} with $\eta=\theta h/Q$ and $F=PQ$,
+using $F\le\alpha p_y$. Outside this interval use \eqref{eq:basicineq}.
+After integration this gives
+$Pt-P\theta\int h(u/V)\,dy'\ge D-\theta G$, with $y'$ the height. Indeed $\int h(u/V)\dd y'\ge1-\ell-(1-y)/M$ on using the
+retained mass. Consequently
+\[
+ \ell\ge L+y/M,\quad
+ L=1-1/M-\max\{tG/D,\ G+(t-D)/\theta\}.
+\]
+The maximum accounts for both signs of $D-\theta G$, using $D/t\le P\le1$.
+The verified cut factors below satisfy $U\le1.95\cdot0.205<0.4$. Since $y\le U$, we get $V(1-y)\ge0.6/\pi>0.1795$. This is above $b$. The global minimum property \eqref{eq:allcontact} gives $P-Z\ge P\sqrt{1-y}$. Consequently
+\[
+ \ell-\frac{1-\sqrt{1-y}-qy}{d}\le
+ K_0:=\frac{Vt}{Dd}\int_0^U(1-R_0)\,dx .
+\]
+The left side is nonincreasing in $y$. Substitute $y=\min(U\ell,M(\ell-L))$. The result is concave up to $E_0=L/(1-U/M)$ and increasing thereafter if $\rho(1/(2\sqrt{1-U})-q)<1$. Hence it suffices to show
+\[
+ L>0,\qquad \min\left\{L,E_0-\frac{1-\sqrt{1-UE_0}-qUE_0}{d}\right\}>K_0.
+\]
+The program \file{final5/cuts.cpp} covers $q\in[.33,.5]$, $d\in[.015,.205]$, retaining $q+d\le1-T(q)$. It verifies $D>t$ or the stated tests, using $M=\min(2.12,(.99-d_+)/q_+)$ rounded down, and trial values of $\rho$ in $[1,1.95]$. Here a subscript $+$ denotes a box upper endpoint. The grid consists of the rounded-down points $2.13(j/n)^4$ with $180\le n\le18000$. It uses cellwise upper bounds on $\alpha$ from the larger endpoint ratio, lower bounds on $R_0$ and upper sums for $G$. It enlarges the integration interval for $G$ to full intersecting cells. A lower bound for $E_0$ is used in the increasing expression, then the loss is bounded above at this argument by increasing $U$ and decreasing $q,d$. The run visits $14910$ boxes.
+
+For $0<d\le.015$, set $\delta=Pd$, $U=1.3\delta$, $M=1.9$. The speed estimate with constant $3.33$ in Section~\ref{sec:flux}, using $PF(Vx)\le\delta+x/2$, yields
+\[
+ \ell\ge L=1-1/M-\frac{V}{3.33}\int_U^M\frac{1-x/M}{B(x)-\delta-x/2}\,dx .
+\]
+In this estimate the denominator is positive. Repeating the tail estimate with the actual flux gives
+\[
+ \frac{C-Z}{Pd}\le K_1=V\int_0^{1.3}
+ \left(1-\sqrt{\left[1-\left(\frac{\delta^{1/4}(1+z/2)}
+ {(8/\pi)^{1/4}z^{3/4}}\right)^2\right]_+}\right)dz.
+\]
+The cut and axial dilation comparison in Section~\ref{sec:tiny} gives
+$Pd(\ell-y)\le Pt y^2/2+(1-y+y^2/2)(C-Z)$.
+Since $t\le.67$, this would imply $(1-1.3\delta)L-.5662\delta\le K_1$.
+The test \file{final5/small.py} contradicts this by more than $.010$ on the whole interval. It takes $x=z^4$, bounds $B(z^4)/z^3$ below at the right endpoint, and bounds $\delta/z^3$ above by the smaller of $z/1.3$ and the bound from the parameter box. The other integral uses a left sum since $(1+z/2)/z^{3/4}$ decreases here. Both meshes have step $10^{-4}$.
+
+\subsection{Separating the remaining moments}
+
+The program \file{final5/project.cpp} verifies \eqref{eq:f5low} and the following auxiliary bounds on a single active direction. Each row gives an excluded interval $[a_0,b_0]$ for its moment. The first four columns are in units of $10^{-3}$.
+\[
+\begin{array}{c|c|r|r|r}
+ q_-&q_+&a_0&b_0& h_0\\\hline
+456&460&27&112&11000\\
+460&465&21&125&8500\\
+465&470&16&138&9300\\
+470&475&14&150&8500\\
+475&480&11&170&8000\\
+480&485&8&187&7600\\
+485&490&6&198&6900\\
+490&495&5&209&6500\\
+495&500&3&221&6000
+\end{array}
+\]
+The additional lower bound $r\ge R_*(j)$ for $t\le j/1000$ is evaluated for $j=310,315,\ldots,445$. For $j\le410$ set $w=400-j$ and take
+\[
+ 10^8R_*(j)=100h_0+
+ \begin{cases}15500w&w<0,\\18200w&w\ge0\end{cases}
+ +1500(w-35)_+ .
+\]
+For $410<j\le435$ take $R_*=.002$ when $h_0\ge8000$. For $435<j\le445$ take $R_*=.0012$ when $h_0\in\{11000,8500,9300\}$. In all other cases take zero. The tests in \file{final5/threshold.hpp} use the stated decreasing sequence, testing each consecutive interval with the lower bound at its right endpoint. For $t\le.310$ the first interval starts at zero.
+
+Here is the single-direction test, which also supplies a refinement used below. If testing $r\ge L$, assume $r<L$ and set $\delta_0=(R-L)_+$, for inner endpoints $R,S$ as in \eqref{eq:f5slack}. Use $\delta_0=0$ for unconditional exclusion. Let $e=s-S\in[0,D_*]$ with $D_*$ any upper bound on $\sqrt{t}-(S-R)$. For a parameter $k\ge0$ use $a=k(s-x)/F(x)$ in \eqref{eq:f5weight}. Define
+\begin{align*}
+ A(e)={}&\int_R^S\mathcal G(F/J,k(S+e-x)/F(x))\,dx-t-k(S+e-V)\\
+ &\quad +\delta_0\mathcal G(1,k(S-R)/F(R)).
+\end{align*}
+The last term counts a portion of $[r,R]$. Put $a_*=\min(1/2,kD_*/F(S+D_*))$ and $C_*=(2D_*/3)\mathcal G(1,a_*)$. On $[S,S+e]$ the clipped multiplier is at least $a_*(S+e-x)/D_*$. Integration on this interval gives at least $C_*(e/D_*)^{3/2}$. Since $A$ is concave, a necessary condition with $z=e/D_*$ is
+\[
+ 0\ge(1-z)A(0)+zA(D_*)+C_*z^{3/2}.
+\]
+When $D_*=0$ or $k=0$ we only need $A(0)\le0$. Otherwise the minimum on $[0,1]$ is computed by the endpoints and the possible interior critical point, as follows. Write the lower expression as $l-vz+C_*z^{3/2}$.
+For $2v\ge3C_*$ test $z=1$. For $0<2v<3C_*$ test
+$27lC_*^2>4v^3$. For $v\le0$ the value at zero suffices. The simpler test $r\ge V-\sqrt t$ or $r\ge R-D_*$ often suffices.
+
+\subsection{Transporting a face bound to an intermediate section}
+
+For a monotone four-dimensional set $Y$ of volume $x$ and perimeter $p$, let $[l,m]$ be the range of its three-dimensional section volumes in a chosen direction $j$. Write $C$ for the chord of the three-dimensional profile $J_3$ on $[l,m]$ and
+\[
+ D(l,m)=\int_l^m\sqrt{1-(C(z)/J_3(z))^2}\,dz .
+\]
+One may use the profile with $\pi$ decreased to $3.14159265$. The chord inequality gives $p\ge C(x)+D(l,m)$, by pairing the perimeter integrand with the unit vector having horizontal component $C/J_3$. This works for monotone BV section functions by integrating the primitive of the vertical component, whose Lipschitz constant is at most one. When $x\in[.4,.66]$ we have $p\ge1$. If $j$ is a direction of largest normal moment, then
+\begin{equation}\label{eq:f5ch}
+ m-l\ge1/4,\qquad C(x)\le\sqrt{3/4}\,p,\qquad
+ p\ge C(x)+D(l,m)+\frac{(1-4D(l,m))_+^2}{8}.
+\end{equation}
+Indeed the normal component $n$ in direction $j$ has $\int n^2\ge p/4$. The span is $\int |n|$ and the chord is bounded by $\int\sqrt{1-n^2}$. Scaling the vertical component of the perimeter integrand by $w\in[0,1]$ yields
+$C(x)+wD\le p-(1-w^2)p/8$ as in \cite[Section~10]{FourCube}. Choose $w=\min(1,4D)$.
+
+We need two finite consequences, verified by \file{final5/faces.hpp}.
+\begin{enumerate}
+\item If a direction of largest moment has $m\le.92$, use \eqref{eq:f5ch} to bound $p$ below. For $x\in[.40+.01j,.41+.01j]$, $0\le j\le25$, the bounds multiplied by $1000$ are, in order,
+\[
+\begin{gathered}
+1050,1056,1060,1064,1070,1075,1080,1084,1088,1093,1095,1092,1091,\\
+1086,1082,1078,1072,1067,1061,1055,1048,1040,1033,1024,1014,1005.
+\end{gathered}
+\]
+On $[.640,.645]$ we also use $1.019$. Write $A_0(x)$ for this lower bound, taking either adjacent value at a shared endpoint.
+\item For \emph{any} direction with $m\ge.92$ put $L_j=j/4000$, $1\le j\le210$, where $j$ now indexes the grid. There are certified affine lower bounds
+\begin{equation}\label{eq:f5plane}
+ l\ge L_j,\quad .4\le x\le S_j
+ \quad\Longrightarrow\quad p\ge D_j+\beta_j(1-x).
+\end{equation}
+Here $S_j$ equals $.660,.650,.645,.640$ for successive groups with last indices $8,32,100,210$. The slope $\beta_j$ is a lower rounding of $J_3(L_j)/(1-L_j)$ and $D_j$ is the lower sum for $D(L_j,1)$ on the specified $800$ cells, less $.0003$. The actual validity over the entire range is checked directly with the chord inequality. It does not rely on any extremum occurring at $m=1$.
+\end{enumerate}
+The two tests use subdivisions in $l,m$. On a box $[a,b']\times[x',y']$, the outer chord over $[a,y']$ bounds the chord term below. On the inner interval $[b',x']$ the chord over that interval bounds $C$ above. Thus it gives a lower bound for the integral. For \eqref{eq:f5plane} the comparison between two affine functions only needs the endpoint at which their difference is smallest.
+
+Return to the original set and write $B_i$ for its bottom trace normal to $i$. Let $Y$ be its section at height $y$ along $i$ with volume $x\in[.42,.61]$. For $j\ne i$, write $l_{ij}$ for the volume of the upper $j$-trace of $B_i$, and $w_j(y)$ for the volume of the upper $j$-trace of $Y$. By monotonicity $w_j$ decreases, $w_j\le l_{ij}$, and $\int_0^1 w_j=r_j$. These statements follow by Fubini and one-sided monotone limits. In particular $l_{ij}\ge r_j$. Suppose all $r_j$ for $j\ne i$ are at least $L$ and every direction of $B_i$ with maximum section volume at least $.92$ has minimum below $U$. If a direction of largest moment of $Y$ has maximum at least $.92$, then so does the same direction in $B_i$, since $Y\subset B_i$. Hence
+\[
+ L\le r_j\le y U+(1-y)w_j(y).
+\]
+Thus if $y\le T_*<1$, the minimum section volume of $Y$ in this direction is at least
+\begin{equation}\label{eq:f5prop}
+ \frac{(L-T_*U)_+}{1-T_*}.
+\end{equation}
+If $L>U$ this alternative is impossible. The other alternative has $p\ge A_0(x)$. Taking the smaller of this bound and the available affine bound \eqref{eq:f5plane} at \eqref{eq:f5prop} improves the section profile in \eqref{eq:f5slack}. In this way the time estimate \eqref{eq:f5time} provides additional information even for sections very close to the slab branch.
+
+\subsection{Excluding the case of all positive upper traces}
+
+Suppose first that all $r_i>0$. Then $t_i<T(q)$ by \eqref{eq:f5low}--\eqref{eq:f5cut}, extending $T$ by $.465$ below $.33$. In any row of the moment table, $2T(q)+3a_0<1$. Hence, after selecting any two coordinates, one of the at most three remaining moments must exceed $b_0$. Any two moments therefore sum to at most $1-b_0$.
+
+The following procedure specifies the test in \file{final5/endpoint.cpp}.
+\begin{enumerate}
+\item If $\min_j r_j\ge.05$, select an axis $i$ with largest moment $t\ge.2$ and take $.05$ as the common lower trace bound. Otherwise select an axis $i$ with smallest $r=r_i\le.05$. All other $r_j$ are now at least $r$. In either case the table can also be used to bound $r$ from below using $t$, and the other $r_j$ using $t_j\le1-b_0-t$.
+\item On a box of $(q,t)$ find $R,S$ with $J>F$ throughout the box at both points. The projection inequality and \eqref{eq:f5slack} with $K=J$ give an upper bound $e$ on $(R-r)+(s-S)$. Intersect $[0,e]$ with the available constraints on $R-r$ and split the resulting interval. For a subinterval $[a',b']$ put
+\[
+ s_+=S+e-a',\qquad p_+=F_+(s_+).
+\]
+Here $F_+$ is an upper envelope of $F$ on the box. The perimeter of $B_i$ is at most $p_+$. In the smallest-trace case the lower bound on every other $r_j$ is at least $R-\min(b',e)$. Write $L$ for the best available common lower bound.
+\item The inequalities for $B_i$ in the preceding subsection exclude the box whenever $p_+$ is below both the first test on $[S,s_+]$ and an available bound \eqref{eq:f5plane} with $L_j\le L$, $s_+\le S_j$. Otherwise, any $L_j$ for which $s_+\le S_j$ and $D_j+\beta_j(1-s_+)>p_+$ is a valid $U$ in \eqref{eq:f5prop}. If none is available use $U=1$.
+\item Bound the height on each integration cell in $[.42,.61]$ by \eqref{eq:f5time} at the left endpoint, using $k$ from $.05$ to $3$. Apply \eqref{eq:f5prop} and the resulting improved perimeter bound in \eqref{eq:f5slack}. A smaller $e$ improves $s_+$ and the estimates for $B_i$. Iterate up to six times. A bound $e<a'$ excludes the subinterval. If any subinterval is left undecided, subdivide the $(q,t)$ box.
+\end{enumerate}
+
+For the first case the program covers $[0,.5]\times[.2,.465]$. For the second case it covers $0\le t\le.2$ first, then $t\ge.2$ up to the relevant threshold for $q$ in $[0,.410]$, $[.410,.450]$, $[.450,.456]$ and the nine rows of the moment table. The run visits $20930$ boxes, with $7538$ successful applications of the procedure involving the height computation. There are no unresolved boxes. In the implementation of
+\eqref{eq:f5slack} the upper bound on the real endpoint displacement
+is rounded \emph{up} even in the last division by
+$2\sqrt{k(1-k)}$ for positive multiplier $k$.
+Thus some $r_i=0$.
+
+\paragraph{Integration details.}
+Both \file{final5/project.cpp} and \file{final5/endpoint.cpp} use scale $10^8$, $3.14159265<\pi<3.14159266$ and $.31830988<V<.31830989$. For the lower profiles replace $\pi$ by $3.14159265$ and round the coefficient $8\pi^2$ down at scale $10^8$. The lower profiles are concave. Use the smallest moment and the larger of the two endpoint choices for $q$ to bound $F$ above. For the endpoint searches use grids of steps $10^{-6}$ and $10^{-5}$ respectively, requiring strict inequalities at the chosen endpoints. The flux bound is formed with $\pi$ increased. Projected lengths and upper bounds on perimeters are rounded up. The code uses integer arithmetic with root guesses checked or corrected by integer comparisons.
+
+We detail a cellwise bound used to make the checks economical. Let $J_-$ be the lower profile and suppose the endpoint lower bounds for $Y=\sqrt{[1-(F/J_-)^2]_+}$ on a cell are $y_0,y_1$, with $F\le J_-$ there. If $h_0,h_1$ are the endpoint values of $J_-$, then the average of $Y$ over this cell is at least
+\[
+ y_*=\min(y_0,y_1)+\frac{|y_1-y_0|\min(h_0,h_1)}{2\max(h_0,h_1)}.
+\]
+Indeed $F$ is affine and $J_-$ concave. Thus at fractional position $u$ the ratio is at most the average of the endpoint ratios with weights $(1-u)h_0,u h_1$. Concavity of $z\mapsto\sqrt{1-z^2}$ gives the same weighted lower bound for $Y$, which implies the display on integration. For fixed $a$ the expression $\mathcal G$ as a function of $Y$ is convex nondecreasing. It is the function $(1-a)Y+a/Y$ made constant to the left of its minimum for $a<1/2$, and is constant if $a\ge1/2$. Jensen's inequality therefore gives the lower bound $\mathcal G(\sqrt{1-y_*^2},a)$ on the cell average. For a variable multiplier take its cellwise lower bound. Ratios of affine functions with positive denominators take their extremes at endpoints. In the height refinement a second bound comes from dividing the upper flux at the right endpoint by a uniform improved section bound on the cell. Take the better of the two. The same weighted-average estimate is used for the chord integrals.
+
+\subsection{Contraction using the global comparison}\label{sec:contractionc}
+The missing coordinate $i$ has $t_i=1-q\ge1/2$, so $q>.33$ by
+\eqref{eq:f5low}. Two such directions would leave zero moment for
+the other coordinates. Thus this coordinate is unique.
+
+Suppose $.475\le q\le.5$. By \eqref{eq:f5cut}, every other moment is
+less than $.453$. On $[.475,.480]$ the file \file{final5/project.cpp}
+also excludes the closed interval $[.007,.170]$ by the same single-axis
+test, in 277 additional boxes. In each of the four higher rows of the
+table the excluded interval is $[a_0,b_0]$ with $b_0\ge.170$ and
+$.453+3a_0<q_-$. This holds with $a_0=.007$ also for the first
+range. Since the remaining at most four moments sum to $q$, at least
+two exceed $.170$. We can therefore choose $j\ne i$ with
+$.170\le t=t_j\le.250$.
+
+Set $L=.7$, $d=.84$. Contract in directions $i,j$ by $L/d,Ld$.
+The new volume is $L^2 c$, with $b<L^2c<c$. Hence by
+\eqref{eq:allcontact} the new perimeter is at least $PL$.
+Only the exposed $j$-trace costs area, namely $Lr_j/d$.
+The area formula followed by Jensen's inequality gives
+\[
+ P\le r_j/d+P\sqrt{d^2(1-q)+t/d^2+L^2(q-t)} .
+\]
+The radicand decreases with $q$. The upper tangent
+$\sqrt X\le.45+X/1.8$ yields $r_j\ge P R(t)$, where
+\[
+ R(t)=d\left(.55-\frac{.525d^2+t/d^2+L^2(.475-t)}{1.8}\right).
+\]
+At both endpoints of the $t$ interval, $0<R(t)<c$ and
+\[
+ M_4(R(t))>.525-t+.475\pi R(t)+.02 .
+\]
+This follows by testing the four powers in \file{constants.py}.
+Concavity gives the same strict inequality throughout. In particular
+\[
+ M_4(PR(t))\ge P M_4(R(t))>P(1-q-t+\pi q P R(t)).
+\]
+The same strict lower bound over the affine flux holds at $c$,
+since $M_4(c)=1>P(1-t)$. Concavity on $[P R(t),c]$ contradicts
+the upper-seam inequality at $r_j$. Thus $q<.475$.
+
+\subsection{Geometry inherited from the missing direction}\label{sec:cgeom}
+Write $B_i$ for the bottom trace in direction $i$, $s=|B_i|$.
+For $j\ne i$ let $l_{ij}$ be the upper $j$-trace volume of $B_i$,
+equivalently the projection of the upper $j$-trace along $i$.
+Transversality justifies commuting these traces. The geometric
+argument for \eqref{eq:faceangle}, applied to the graph in direction
+$i$ and with at most three transverse coordinates, gives
+\begin{equation}\label{eq:edgeprojection}
+ P(1-q-t_j)+Hr_j\le(3\pi/2-2)l_{ij}.
+\end{equation}
+Only \eqref{eq:angular0}, the line integral and the graph area
+formula in that argument are used here. If $.45\le q\le.475$, then
+$1-q-t_j>.072$ by \eqref{eq:f5cut}. Also $M_4(.60)=1>\pi q(.60)$,
+so $s>.60$ by the seam flux. Projection gives
+$P\ge s/\sqrt{1-q}>.60/\sqrt{.55}>.8$. It follows that
+$l_{ij}>.02$ for every such $j$.
+
+\subsection{A lower bound for the height and an enlarged section}
+\label{sec:lowerheight}
+Suppose $V=1/\pi$, $0.33\le q\le0.475$ and the $i$th upper face has zero trace. Write $u(y)$ for the section volume in direction $i$, $s=u(0)$, $J=M_4$, and
+\[
+ \alpha(z)=\frac{\pi qz}{J(z)},\qquad R(z)=\sqrt{[1-\alpha(z)^2]_+}.
+\]
+Values at zero can be assigned by continuity. We write $\mathcal G$ as in \eqref{eq:f5weight}. We have $F(z)=\pi qz$, $H=P\pi q$, $t_i=1-q$. Choose bounds $S_-\le s\le S_+$ such that $\alpha(S_-)<1$. The following test controls the heights of sections even when $s$ itself is barely above $S_-$.
+
+\begin{lemma}\label{lem:lowerheight}
+Let $0<X\le S_-$, $\theta>0$, and assume
+\[
+ \theta(\alpha(X)^2+\alpha(X)-1)\le 1-\alpha(X)^2.
+\]
+Define
+\begin{align*}
+ D_\theta={}&\int_0^X\left(R(z)-\theta\frac{\alpha(z)^2}{R(z)}\right)\,dz\\
+ &+\int_X^{S_-}\mathcal G\left(\alpha(z),\theta(S_+-z)/z\right)\,dz .
+\end{align*}
+If $D_\theta\ge0$ and $u(y)\le X$, then
+\begin{equation}\label{eq:lowtime5}
+ y\ge \frac{D_\theta-1+q+\theta q}{\theta\pi q S_+}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On levels where $u\le X$ we use a negative coefficient for the flux. The hypothesis on $\theta$ holds throughout $[0,X]$ by monotonicity of $\alpha$, which follows from concavity of $J$. The angular comparison \eqref{eq:f5point}, with $\eta=\theta$ and $\alpha=\alpha(u)$, gives
+\[
+ W-\theta Hu\ge -u'\left(R(u)-\theta\frac{\alpha(u)^2}{R(u)}\right).
+\]
+Indeed the section flux $Hu$ is at most $\alpha(u)$ times the section perimeter. On levels where $u>X$ apply \eqref{eq:f5weight} with nonnegative multiplier $\theta(S_+-u)/u$. Its left side is $W-\theta Hu+\theta H S_+$. Integrate over all levels and use $|\{u>X\}|\le y$ and $\int u=1/\pi$. The nonnegative contribution on $[S_-,s]$ can be discarded. Thus
+\[
+ P(1-q-\theta q+\theta\pi q S_+ y)\ge D_\theta.
+\]
+Since $0<P\le1$ and $D_\theta\ge0$, this gives \eqref{eq:lowtime5}.
+\end{proof}
+
+\paragraph{Verification of the heights.}
+The program \texttt{height.cpp} verifies \texttt{height.hpp} for $32$ consecutive closed $q$ intervals of length $0.005$ starting at $0.33$ and $57$ volume thresholds $X=0.400,0.405,\ldots,0.680$. The arguments of \texttt{lower\_h} are the left endpoint in $q$ and the threshold $X$, and its output bounds the height below whenever $u(y)\le X$. The two arguments and the output are in units of $10^{-7}$. For example $y\ge0.36958$ holds for $u(y)\le0.50$ over the whole range of $q$.
+
+For the calculation split each $q$ interval into twenty equal subintervals $[q_0,q_1]$. Use scale $10^8$ and mesh step $1/5000$ in $z$. With $3.14159265<\pi<3.14159266$ and $q_1$ round $\alpha$ up, using lower profile values. Take consecutive mesh cells from zero on which the right endpoint upper bound is strictly below one, and let $S_-$ be the last right endpoint. This is valid because $J(s)\le Hs\le\pi q s$ and $J(z)/z$ is nonincreasing. Begin with $S_+=\sqrt{1-q_0}$ rounded up by projection. Decrease it using the constant multipliers $a$ in \eqref{eq:f5slack} on $[0,S_-]$, with upper budget $1-q_0+a q_0$ and the minimum value $2\sqrt{a(1-a)}$ on $[S_-,s]$. A negative slack rules out the subinterval. The nonnegative multipliers used here are $0,.0005,.0015,.005,.01,.02,.04,.08,.12,.20,.30$.
+
+For \eqref{eq:lowtime5}, try the positive values $\theta$ specified in the program between $0.01$ and $12$. Both integrands are nonincreasing on their respective intervals, so right sums with outward rounding suffice. Use lower bounds for $R,\mathcal G$ and an upper bound for $\alpha^2/R$. Monotonicity of $\mathcal G$ permits use of the upper ratio and lower multiplier. Use the resulting lower sum only when it is nonnegative, $X\le S_-$, and the condition of Lemma~\ref{lem:lowerheight} holds with the upper ratio at $X$. In the numerator of \eqref{eq:lowtime5} use $q_0$, and in the denominator use $q_1$ and the upper bound on $\pi$. Zero is always a valid lower bound. Take the largest bound over tested multipliers and thresholds no smaller than $X$, then take the smallest across the twenty subintervals. All square, cube and fourth roots are checked by integer powers.
+
+\paragraph{The angular enlargement.}
+Write $Y_y$ for the section perpendicular to the missing axis at height $y$, and $B_i=Y_0$. Along any remaining direction $j$ let $a$ and $b$ denote the widths of corresponding fibers of $Y_y$ and $B_i$ over the same point in the three remaining coordinates. Then
+\begin{equation}\label{eq:angexpand}
+ a>0\quad\Longrightarrow\quad b\ge\min\{1,\sqrt{a^2+y^2}\}.
+\end{equation}
+Indeed the half-height $f$ in the opened direction satisfies $f^2+x_j^2$ nondecreasing in $x_j$ by \eqref{eq:angular0}. For $x_j<a$ one has $f\ge y$. If $b<1$, continuity gives $f=0$ at $x_j=b$, so $b^2\ge x_j^2+y^2$. Let $x_j$ increase to $a$. Consequently if $A(t)$ and $B(t)$ denote the decreasing three-dimensional section volumes of $Y_y$ and $B_i$ in that direction, then
+\[
+ B(t)\ge A\big(\sqrt{[t^2-y^2]_+}\big)\qquad (0<t<1)
+\]
+at points of continuity, using the upper limit of $A$ at zero from within the cube. A lower bound on $y$ can be substituted on the right. The stronger inclusion here exploits the opening of the missing direction.
+
+
+\subsection{Nested four-dimensional sections at the missing face}\label{sec:pair5}
+
+We now exclude $0.33\le q\le0.475$ at $V=1/\pi$ when the $i$th upper trace vanishes. Write $B_i$ for the opposite trace, $s=|B_i|$, and $H_y$ for the section at height $y$ with volume $x$. Set
+\[
+ D=Q_4\setminus B_i,\qquad Y=Q_4\setminus H_y.
+\]
+Then $D\subset Y$, $|D|=1-s$, $|Y|=1-x$ and the face flux gives $P(D)\le\pi q s$. We strengthen the coupled calibration of the four-dimensional argument \cite{FourCube} by using the angular enlargement \eqref{eq:angexpand}. Its effect in the final estimate is to replace $x$ by $\sqrt{x^2+h^2}$, where $h$ is a lower bound on $y$. This change is important even for volume $x$ at which the four-dimensional isoperimetric profile is constant.
+
+\paragraph{Endpoint control.}
+Assume $0.5\le x\le0.665$ and choose a coordinate $j$ along which the normal moment of $Y$ is at least $1/4$. Write $[\ell,m]$ for the range between the essential extreme section volumes of $Y$ in that direction. Let
+\[
+ C_x=\begin{cases}
+ 13&0.50\le x<0.55,\\
+ 9&0.55\le x<0.60,\\
+ 8&0.60\le x\le0.665 .
+ \end{cases}
+\]
+We use the following implication for $0<g\le\min\{0.04,0.75(0.665-x)\}$:
+\begin{equation}\label{eq:pair5ends}
+ P(Y)<1+g\quad\Longrightarrow\quad
+ 7.5\ell+1-m\le0.00003+C_x g^{3/2}.
+\end{equation}
+Indeed, $P(Y)\ge1$ since $|Y|\in[0.335,0.5]$. Put $J$ equal to the three-dimensional profile with $\pi$ reduced to $3.14159265$. For any $[a,b]\subset[0,1]$ of positive length let $L_{a,b}$ be the chord of $J$ and
+\[
+ T(a,b)=\int_a^b\sqrt{1-(L_{a,b}(z)/J(z))^2}\,dz .
+\]
+By the argument of \eqref{eq:f5ch}, which only uses $P(Y)\ge1$ and the moment lower bound, we have $m-\ell\ge1/4$ and
+\[
+ P(Y)\ge L_{\ell,m}(1-x)+T(\ell,m)+\tfrac18(1-4T(\ell,m))_+^2 .
+\]
+To see the last term directly, multiply the vertical component in the perimeter slicing comparison by $w\in[0,1]$. The resulting norm is at most $1-(1-w^2)\nu_j^2/2$ on the boundary, whereas the chord test gives the lower bound $L_{\ell,m}(1-x)+wT(\ell,m)$. Taking $w=\min(1,4T(\ell,m))$ gives the claim.
+
+Here are details of the finite check of \eqref{eq:pair5ends} in \texttt{pair/ends.cpp}. On a box $\ell\in[a,b]$, $1-m\in[c,d]$, discard $a+c>3/4$ and restrict $c\le x\le1-a$. A violation would imply $7.5b+d>0.00003$ and
+\[
+ g\le\min\{0.04,\ 0.75(0.665-x),\
+ ((7.5b+d-0.00003)/C_x)^{2/3}\}.
+\]
+Replace the chord by the lower outer chord $L_{a,1-c}$ and $T$ by the lower bound $T(b,1-d)$, or by zero if the inner interval is empty. These replacements follow from concavity of $J$ and monotonicity of $t+(1-4t)_+^2/8$ for $t\ge0$. On each of the three $x$ ranges check that the resulting bound on $P(Y)$ is at least one plus the displayed upper bound on $g$. The difference is piecewise affine, so one tests the two endpoints and the possible breakpoint. The integer scale is $10^8$, with the cube root rounded up and the chord rounded down. At the breakpoint the code checks both neighboring grid points with a two-unit margin. This covers interpolation between them since the change of the upper bound on $g$ across a grid cell is at most one unit. The integral uses the lower sums in \texttt{final5/faces.hpp}, with between $24$ and $6000$ cells clustered quadratically at both ends. Bisect a longest side if needed. The three checks visit $1071$, $2159$ and $14677$ rectangles, respectively.
+
+\paragraph{A calibration using the enlargement.}
+In direction $j$ let $u(t)$ and $v(t)$ be the increasing section volumes of $D$ and $Y$ at $t$. Denote the extreme values for $D$ by $d,M$. Then $d\le\ell$. Use $0\le h\le\min(y,0.4)$, and put
+\[
+ \xi=\sqrt{x^2+h^2},\qquad \sigma=x/\xi,\qquad
+ \delta=h^2/\xi .
+\]
+Here $\sigma x+\delta=\xi$ and $\delta\le0.25$ on our domain. If the widths in the $j$ direction of the decreasing sets $H_y,B_i$ over the same base point are $a_1,a_2$, then
+\begin{equation}\label{eq:pair5widths}
+ a_1>0\quad\Longrightarrow\quad
+ a_2\ge\min(1,\sigma a_1+\delta).
+\end{equation}
+This follows from \eqref{eq:angexpand} and the scalar product with the unit vector $(x,h)/\xi$. For $0\le R\le M$ the integrated version is
+\begin{equation}\label{eq:pair5ranks}
+ \sigma\int_0^1\min(v,R)\,dt
+ \ \ge\ \int_0^1\min(u,R)\,dt
+             +(\sigma-1+\delta)R-\delta\ell .
+\end{equation}
+For a proof write $a_1^*,a_2^*$ for the nondecreasing quantile functions of the two widths. The functions $v,u$ are their distribution functions up to negligible sets. In particular
+\[
+ \int_0^1\min(v(t),R)\,dt=\int_0^R(1-a_1^*(z))\,dz
+\]
+by layer cake, and the analogous identity holds for $u$. The lower function of $a_1$ in \eqref{eq:pair5widths}, defined as zero at $a_1=0$, is nondecreasing. Consequently \eqref{eq:pair5widths} holds also for the ordered quantiles almost everywhere on $a_1^*>0$. For $0<z<R$ one has $a_2^*(z)<1$ almost everywhere since $\Pr(a_2<1)=M$. The measure of $\{a_1^*=0\}$ is $\ell$. Hence
+\[
+ \int_0^R(a_2^*-\sigma a_1^*)\,dz\ge\delta(R-\ell),
+\]
+which proves \eqref{eq:pair5ranks}.
+
+For the calibration take $J$ to be the three-dimensional profile with $\pi$ decreased further to $3.1415926$. Use $0<\theta\le5$, $k,b\ge0$, $k+b\le5.6$, $R=b/(k+b)\le M$ with $R=0$ for $k=b=0$. Define
+\begin{align*}
+ f(v)&=\min\{kv,b(1-v)\}=(k+b)\min(v,R)-bv,\\
+ e(u)&=\max\{ku,\ ((1+\theta)ku+bu-b)/\theta\}.
+\end{align*}
+Require $f\le J$ on $[0,1]$ and $e\le J$ on $[0,M]$. Since
+$\theta e(u)=((1+\theta)k+b)u-(k+b)\min(u,R)$,
+\eqref{eq:pair5ranks} implies
+\begin{equation}\label{eq:pair5horiz}
+ \int_0^1(\sigma f(v)+\theta e(u))\,dt
+ \ge ((1+\theta)k+b)(1-s)-b(1-\xi)-(k+b)\delta\ell .
+\end{equation}
+For $0\le a\le J$ on $[0,z]$ let $W(a,z)=\int_0^z\sqrt{1-(a/J)^2}$. With the horizontal component $\sigma f/J$ for $Y$ and $e/J$ for $D$, the usual BV slicing test gives
+\[
+\begin{aligned}
+ P(Y)+\theta P(D)\ \ge\ &
+ \int_0^1(\sigma f(v)+\theta e(u))\,dt\\
+ &+W(f,1)+\theta W(e,M)-(1-m)-\ell-\theta d .
+\end{aligned}
+\]
+Here $W(\sigma f,1)\ge W(f,1)$. To justify the test on a monotone section function $w$, pair $(J(w),|w'|)$ with the vector whose first component is the prescribed horizontal component and whose second is the nonnegative complementary component. The primitive of the latter is $1$-Lipschitz, so the singular part of the variation of $w$ covers the remaining variation of the primitive. Endpoint errors in $W$ are bounded by interval lengths.
+
+Thus the total endpoint loss is at most $1-m+7.5\ell$, since $1+\theta+(k+b)\delta\le7.4$. If $1-s\ge U$ and $P(D)\le p$, then \eqref{eq:pair5ends} and \eqref{eq:pair5horiz} give the following test. We have $P(H_y)\ge1+g$ whenever $0<g\le\min\{0.04,0.75(0.665-x)\}$ and for every possible $M$ there is an admissible choice with
+\begin{equation}\label{eq:pair5gain}
+\begin{aligned}
+ &((1+\theta)k+b)U-b(1-\xi)-\theta p+W(f,1)+\theta W(e,M)\\
+ &\hspace{35mm}\ge 1+g+0.00003+C_xg^{3/2}.
+\end{aligned}
+\end{equation}
+Indeed the contrary strict perimeter inequality yields a contradiction on applying this comparison at the actual $M$.
+
+\paragraph{Certifying the gains.}
+For $q\ge0.45$, \eqref{eq:edgeprojection} and the bound on $l_{ij}$ give $M\le0.98$. Otherwise use $M\le1$. The routine \texttt{pair/gains.hpp} returns zero if $U<0.2$. For $U\ge0.2$ it covers $U\le M\le M_{\max}$ by groups whose widths are $0.1,0.05,0.02,0.01,0.001$ on the successive ranges with endpoints $0.2,0.4,0.5,0.8,0.98,1$. In each group try $b=0,0.1,\ldots,1.6$ and
+\[
+ \theta\in\{1/4,1/2,3/4,1,5/4,3/2,2,5/2,3,4,5\}.
+\]
+Keep only $b(1-z)\le J(z)$ at the left group endpoint $z$. Split the group into intervals $[L,T]$ of length $0.00005$. Choose
+\[
+ k=\min\left\{\frac{J(T)}{T},\
+     \frac{\theta J(T)+b(1-T)}{(1+\theta)T}\right\}
+\]
+rounded down with integer scale $10^7$. Thus $k+b\le J(0.2)/0.2+1.6<5.6$. Require $R<L$ using the grid value just above $R$, discarding any group option that fails. Concavity of $J$ proves admissibility: both affine pieces of $e$ are below $J$ at $0,T$, and the two pieces giving $f$ are bounded using $[0,T]$ and $[T,1]$ respectively.
+
+Use $W(e,L)$ as the lower bound for the second integral. Integrate each affine piece separately, omitting a grid interval around $R$, and use symmetry for $b(1-v)$. On each piece use $128$ cells with the quadratically clustered mesh and the weighted endpoint correction used for \eqref{eq:f5ch}. For given $(b,\theta)$ the bounds are affine in $U$. The program takes the minimum over subintervals of a group by storing the lower envelope in decreasing order of slope. A middle line is removed if its intersection with the previous line lies at or to the right of its intersection with the next, using integer cross products. Equal slopes retain the smaller intercept. Take the maximum over options in each group and then the minimum over groups. A bisection computes $g$ using \eqref{eq:pair5gain}, with $\xi$ rounded down and $\sqrt g$ rounded up. The volume-dependent cap is imposed in the outer integration.
+
+\subsection{The flux comparison for the lower curvature range}\label{sec:pair5flux}
+For $0.33\le q\le0.475$ let $K(x)$ be the four-dimensional profile with $\pi$ decreased to $3.1415926$, improved to $1+g$ whenever certified by \eqref{eq:pair5gain}. As $t_i=1-q$ and $F(x)=\pi qx$, integration of \eqref{eq:f5weight} with a constant multiplier $\alpha\in[0,1/2]$ gives
+\begin{equation}\label{eq:pair5last}
+ 1-(1-\alpha)q\ge\int_0^s
+   \mathcal G\left(\frac{\pi q x}{K(x)},\alpha\right)\,dx .
+\end{equation}
+Here $P\le1$ and the upper trace volume is zero. The program \texttt{pair/last\_flux.cpp} contradicts this necessary inequality. We give details of the final computation.
+
+On a $q$ interval $[q_0,q_1]$ use $H_+=3.1415927q_1$ rounded up at scale $10^7$. Bisection finds $s_0>1/2$ at which the unimproved lower profile exceeds $H_+s_0$. Since $M_4(s)\le\pi q s$, concavity gives $s>s_0$. Try the multipliers
+\[
+\begin{gathered}
+ 0,\ 0.002,\ 0.005,\ 0.009,\ 0.014,\ 0.021,\ 0.030,\ 0.041,\\
+ 0.056,\ 0.075,\ 0.010,\ 0.115,\ 0.140,\ 0.165,\ 0.195 .
+\end{gathered}
+\]
+For each multiplier integrate up to $s_0$ using the unimproved lower profile and subtract $1-(1-\alpha)q_0$. The remaining integral is at least $2\sqrt{\alpha(1-\alpha)}(s-s_0)$. This excludes the $q$ interval or gives an upper bound for $s$.
+
+For each remaining $s$ interval $[L,T]$ use $U=1-T$ and $p=H_+T$ rounded up. Recompute the integral from $1/2$ to $\min(L,0.665)$ using the gains, retaining the unimproved estimate elsewhere up to $s_0$ and allowing the constant lower integrand $2\sqrt{\alpha(1-\alpha)}$ on the uncovered part of $[s_0,L]$. In a block of volumes $[x_0,x_1]$ use $x_0$ in $\xi$ and $C_x$ and take $h$ to be the smaller of $0.4$ and the height bound of Lemma~\ref{lem:lowerheight} at $x_1$ rounded to the next table threshold. Each $q$ interval lies within a single height-table bin. On each cell ending at $w$ in the block, decrease the gain to at most $0.75(0.665-w)$ and use the upper ratio $H_+w/(1+g)$ rounded up. Without a gain the ratio is bounded at the right endpoint by concavity. All square, cube and fourth roots are corrected by integer comparisons. The formula for $\mathcal G$ is evaluated with the same outward rounding as in \eqref{eq:f5slack}.
+
+Start with $q$ intervals of length $0.00025$. The integration mesh is $0.00005$ and the volume block width is $0.00025$, decreased to $0.000025$ and $0.0001$ when $q_1-q_0\le0.00005$. Bisect $[L,T]$ whenever no strict contradiction is verified. At width at most the larger of the integration mesh and $2(q_1-q_0)$, instead bisect the $q$ interval and restart. An unresolved box at $q$ width at most $0.000025$ would cause failure. The run visited $616$ intervals in $q$ and $5175$ in $s$, with $2658$ accepted $s$ leaves on completed branches and no unresolved boxes. This excludes the full range $0.33\le q\le0.475$.
+
+The two ranges of $q$ exhaust the possibilities at $c$. Together
+with the interior comparison this proves Theorem~\ref{thm:last}.

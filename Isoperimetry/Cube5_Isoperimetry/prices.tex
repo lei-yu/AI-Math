@@ -1,0 +1,401 @@
+\section{Paying jointly for traces and directional variations}\label{sec:prices}
+The estimates of this section concern arbitrary decreasing sets, including
+sections of a minimizing set. We use two distinct freedoms. First, when
+the cost of one coordinate differs from the others, we can place it in a
+specified position by polarization. Second, we can change the coefficients
+of the perimeter in the slicing inequality while keeping the desired
+trace and variation coefficients fixed. Both operations retain the
+volume of the section that is being estimated.
+
+For a decreasing set $D\subset Q_d$ put
+\[
+ S_i(D)=|D_{x_i=0}|,\qquad T_i(D)=|D_{x_i=1}|,\qquad
+ V_i(D)=S_i(D)-T_i(D)=\int_{\partial^* D\cap Q_d} \nu_i\dd\HH^{d-1}.
+\]
+All traces in this definition are one-sided BV traces. In particular
+$V_i\ge0$ and $\sum V_i^2\le\Per(D)^2$. Write $V_\Sigma,T_\Sigma$
+for the respective sums over the indicated axes. We seek lower bounds
+depending only on $x=|D|$ for
+\begin{equation}\label{eq:jointcost}
+ \Per(D)-a V_\Sigma(D)+b' T_\Sigma(D)-w V_j(D)+v' T_j(D).
+\end{equation}
+Here the sums omit $j$ and all four coefficients are nonnegative.
+Letters for prices in this section are local. In particular the price
+$b'$ is unrelated to the crossing $b$.
+
+\subsection{Polarization without a comparison of normal moments}
+\begin{lemma}\label{lem:ordered}
+If $w\le a$ and $w+v'\le a+b'$, the infimum of \eqref{eq:jointcost}
+at fixed volume can be taken over decreasing sets with $S_j$ smallest
+and $T_j$ largest. With the two price inequalities reversed we may
+take $S_j$ largest and $T_j$ smallest.
+\end{lemma}
+\begin{proof}
+For a second coordinate $i$ write $\sigma$ for the transposition and
+on $x_j>x_i$ take the union of $D$ and $\sigma D$. On $x_j<x_i$ take
+the intersection. Volume is preserved and perimeter does not increase.
+Indeed apply submodularity of perimeter in the first open half and
+reflect the intersection back to the second. On the diagonal the two
+traces change from $A,B$ to $\max(A,B),\min(A,B)$, preserving the
+absolute jump. Each half is decreasing separately. On lines crossing
+the diagonal, the two prescriptions change in the correct order for
+monotonicity, since both original functions are decreasing and the
+larger value is assigned on the side $x_j>x_i$. More explicitly,
+increasing $x_i$ crosses from union to intersection, where monotonicity
+is immediate. When increasing $x_j$ across the diagonal from $s<x_i$
+to $t>x_i$, each of $(s,x_i),(x_i,s)$ is coordinatewise below each
+of $(t,x_i),(x_i,t)$ in the ordered pair of coordinates. Thus the
+smaller of the two old indicators at $s$ dominates the larger at $t$.
+The other directions present no crossing.
+
+Traces in all other directions retain their volumes by the same
+pairing. On the two upper faces the operation takes union toward $j$
+and intersection toward $i$, and on the two lower faces it takes
+intersection toward $j$ and union toward $i$. The sums in each pair
+are preserved. The change in \eqref{eq:jointcost} apart from perimeter
+is
+\[
+ (a-w)\Delta S_j+(w+v'-a-b')\Delta T_j\le0 .
+\]
+Applying the operation to $j$ and each of the other axes in turn
+preserves all previously obtained inequalities because $S_j$ can only
+decrease and $T_j$ can only increase. Interchanging the halves proves
+the reverse assertion.
+\end{proof}
+
+In the first ordering, $V_i\ge V_j$ and $T_i\le T_j$ for $i\ne j$.
+For any $a'\ge a,\ b''\ge b'$, this gives the lower bound
+\begin{align}
+ \Per(D)-a' V_\Sigma+b''T_\Sigma
+ +\big((d-1)(a'-a)-w\big)V_j
+ +\big(v'+(d-1)(b'-b'')\big)T_j .\label{eq:changeprice}
+\end{align}
+In the reverse ordering it holds with $a'\le a,\ b''\le b'$.
+The ordering here is applied anew when proving an inequality for one
+set. It implies no ordering of normal moments of the original surface
+and requires no simultaneous rearrangement of a nested family.
+
+\subsection{The square}
+\begin{lemma}\label{lem:squarecost}
+For $0\le\sqrt2\,a\le c_0$, let
+\[
+ B_{c_0}(a)=\frac{\pi c_0^2}4-c_0^2\arcsin(a/c_0)
+             -a\sqrt{c_0^2-a^2}+a^2 .
+\]
+Take $0\le d_1,d_2\le b'$ with $a+d_i\le c_0/\sqrt2$.
+For $D\subset Q_2$ decreasing, $x=|D|$, the expression
+$c_0\Per(D)-a\sum_i V_i+b'\sum_i T_i$ is at least the minimum of
+\begin{equation}\label{eq:squarecost}
+ \begin{split}
+ &2\sqrt{B_{c_0}(a)x},\\
+ &-a+d_1x+\int_0^1\sqrt{c_0^2-(a+d_1s)^2}\dd s,\\
+ &2d_2+2\sqrt{B_{c_0}(a+d_2)(1-x)} .
+ \end{split}
+\end{equation}
+At $c_0=0$ the zero bound suffices. The minimum is concave in $x$.
+\end{lemma}
+\begin{proof}
+When both upper traces vanish, reflect across the two lower sides,
+extend by zero, and use the planar anisotropic isoperimetric inequality
+with the convex body
+\[
+ K=\{(x_1,x_2): (|x_1|+a)^2+(|x_2|+a)^2\le c_0^2\}.
+\]
+Its area is $4B_{c_0}(a)$ by integrating in the positive quadrant, and
+its support function is bounded above on unit vectors by
+$c_0-a(|\nu_1|+|\nu_2|)$. There is no extra perimeter at the upper
+faces. The anisotropic inequality
+$\int h_K(\nu)\ge2\sqrt{|K|\,|D_{\rm refl}|}$ follows for smooth sets
+by Brunn--Minkowski applied to the outer sum with $\epsilon K$ and
+the first derivative of volume. It extends by strict BV approximation
+and continuity of the normal integral for a continuous homogeneous
+integrand \cite{AFP}. Dividing by four gives the first entry. The
+degenerate zero-area case also follows directly from Cauchy--Schwarz.
+
+With precisely one positive upper trace, say in the first coordinate,
+the lower trace in the second is full. Use the field
+$(a+d_1s,\sqrt{c_0^2-(a+d_1s)^2})$, where $s$ is the first coordinate.
+Its divergence is $d_1$. The flux on the free boundary is at most
+$c_0\Per(D)$ and the wall flux is
+$(a+d_1)T_1-a S_1-\int_0^1\sqrt{c_0^2-(a+d_1s)^2}\dd s$.
+Subtract the variation costs and add the trace costs to obtain the
+second entry. If both upper traces are positive, both lower traces are
+full. Reduce $b'$ to $d_2$, complement and reverse both coordinates.
+The new upper traces vanish, the variation sums are unchanged, and
+the old upper trace sum is $2-\sum V_i$. Apply the first comparison at
+$a+d_2$. This proves the third entry. Concavity follows from concavity
+of all three functions.
+\end{proof}
+
+\subsection{An anisotropic section lemma}\label{sec:pricelayer}
+Slice a decreasing set along $j$. Denote the decreasing volume function
+by $u(s)$, and its end values by $m=u(0)$, $\ell=u(1)$.
+For positive $c_0,h_0$ the perimeter with integrand
+$\sqrt{c_0^2(1-\nu_j^2)+h_0^2\nu_j^2}$ dominates
+\begin{equation}\label{eq:bvpair}
+ \int_0^1\!\sqrt{c_0^2 P_s^2+h_0^2|u'|^2}\dd s
+       +h_0 |D^s u|((0,1)).
+\end{equation}
+Here $P_s$ is the perimeter in the section and $D^s u$ the singular
+part of $D u$. Indeed the two nonnegative components
+$\sqrt{1-\nu_j^2}$ and $\nu_j$ of free area push forward to
+$P_s\dd s$ and $-D u$ by slicing and monotonicity. Taking the norm
+after pushing forward can only decrease total variation.
+Variation and upper-trace charges in the other directions integrate
+exactly, by Fubini and the one-sided limits of decreasing functions.
+
+Suppose a lower bound $K(c,x)$ for $c P_s-a' V_\Sigma+b''T_\Sigma$
+is available for every relevant section of volume $x$. If $L$ is
+affine and there is a Borel function $c:[\ell,m]\to[0,c_0]$
+with $K(c(x),x)\ge L(x)$ throughout $[\ell,m]$, the anisotropic perimeter less the variation
+charges plus the trace charges is bounded below by
+\begin{equation}\label{eq:layercalc}
+ L(|D|)+h_0\int_\ell^m\sqrt{1-(c(x)/c_0)^2}\dd x .
+\end{equation}
+Indeed pair the norm in \eqref{eq:bvpair} with components
+$c(u)/c_0,\sqrt{1-(c(u)/c_0)^2}$. The second component is in $[0,1]$.
+For the substitution, a monotone function carries its total variation
+through all values between its limits, with an atom at a jump accounting
+for the skipped interval. More precisely, apply the BV chain rule to
+a primitive of the second component, of Lipschitz constant one. On
+the singular part its variation is bounded by $|D^s u|$, and on the
+absolutely continuous part the ordinary substitution holds. The
+piecewise continuous choices here can also be approximated from below,
+ignoring finitely many breakpoints on which $u'=0$ almost everywhere
+on their preimages. This proves \eqref{eq:layercalc}. We use it also
+with $K(c,x)=c I_{d-1}(x)$.
+
+For endpoints enclosed by $l\le\ell\le L_1$ and $m_0\le m\le M_1$,
+use a valid line on $[l,M_1]$ and retain only the integral on
+$[L_1,m_0]$, taken as zero if $L_1\ge m_0$. Concavity of a known
+bound at $c_0$ permits every line joining heights at $l,M_1$ at most
+that bound. In the ordered comparison use $c_0=h_0=1$ and add the last
+two terms in \eqref{eq:changeprice}, bounded below by the minimum of
+that linear function of $\ell,m$ over the rectangle.
+
+For the equal-price problem in dimension three there is a second
+choice. Take $j$ with smallest normal second moment for the set itself,
+so $\int\nu_j^2\le\Per(D)/3$. For $0<c_0\le1$ take
+$h_0=\sqrt{3-2c_0^2}$. Jensen's inequality gives anisotropic
+perimeter at most $\Per(D)$. Use \eqref{eq:layercalc} and add
+$-a(m-\ell)+b'\ell$. This argument includes the constant sets by
+continuity or direct evaluation.
+
+\subsection{Two auxiliary estimates}
+In the three-dimensional ordered problem the following test can
+dispense with endpoint subdivision in a middle interval. Put
+$d(s)=w+v's\le1$, $c(s)=\sqrt{1-d(s)^2}$. Use
+$c(s),d(s)$ as the dual components of \eqref{eq:bvpair}, pairing
+$d(s)$ also with the singular part. Integration by parts gives
+$\int d(s)(-D u)=w(m-\ell)+v'(|D|-\ell)$.
+Consequently if $\ell,m\in[l,M_1]$, the cost in
+\eqref{eq:jointcost} is at least
+\begin{equation}\label{eq:window}
+ (v'+b')|D|+\int_0^1\min_{x\in\{l,M_1\}}
+       \{K(c(s),x)-b'x\}\dd s .
+\end{equation}
+Concavity on $[l,M_1]$ supplies this minimum. On each subinterval in
+$s$ we may take the smaller coefficient $c$ at the right end, rounded
+down, since $P_s\ge0$. We use the test only where $c\ge\sqrt2\,a$.
+
+We also use elementary estimates on an entire endpoint rectangle.
+Write $\Delta=m-\ell$. In the first ordering of
+Lemma~\ref{lem:ordered}, $\Per(D)\ge\sqrt d\,\Delta$ and
+$\sum_{i\ne j} V_i\le\sqrt{d-1}\sqrt{\Per(D)^2-\Delta^2}$.
+For $a\le1/\sqrt d$, minimizing their combined bound gives
+\[
+ \text{cost}\ge(\sqrt d-(d-1)a-w)\Delta+v'\ell.
+\]
+Indeed the function of perimeter is nondecreasing above
+$\sqrt d\,\Delta$. In the reverse ordering use instead
+$(1-\sqrt{d-1}\,a-w)\Delta+v'\ell$.
+If the coefficient of $\Delta$ is negative one can use zero in its
+place whenever $(d-1)a^2+w^2\le1$, by Cauchy--Schwarz.
+In the least-moment test the bound
+$(\sqrt3-3a)\Delta+b'\ell$ follows from
+$\Per(D)\ge\sqrt3\,\Delta$ and $\sum V_i\le\sqrt3\Per(D)$.
+
+Finally, when all prices are the same in dimension three, let
+$\eta=1-\sqrt3\,a\ge0$ and $e=\min(\eta,b')$.
+Reflection across all three lower faces followed by extension by zero
+gives $\Per(D)+\sum T_i\ge B_3(|D|)$ by Euclidean isoperimetry.
+Consequently the cost is at least
+\begin{equation}\label{eq:extra3}
+ (\eta-e) I_3(|D|)+e B_3(|D|).
+\end{equation}
+In this formula $B_3$ uses the actual volume without complementation.
+
+\subsection{From lower polygons to new lower polygons}\label{sec:certpolygons}
+Here and below a lower polygon is a continuous piecewise linear
+function bounded above by the cost under consideration. To make the
+calculation reproducible we describe how it proves inequalities on
+intervals, including at changes of the active formula. Computations
+in this and the next sections are in \file{verification/joint}.
+
+\paragraph{Interpolation with unequal denominators.}
+Let $D$ be concave on an interval. If two affine interpolants $N,F$
+have $F(0)=p>0,F(1)=q'>0$, the quotient $N/F$ at $t\in[0,1]$
+is the weighted average of its end values with weights $(1-t)p,tq'$.
+If $u,v$ are respective lower bounds on the endpoint values of
+$D(N/F)$, then a lower bound for its average is
+\begin{equation}\label{eq:meanlower}
+ \mathcal M(u,v;p,q')=
+ \frac{u+v}{2}-\frac{|u-v|\,|p-q'|}{6\min(p,q')}.
+\end{equation}
+Indeed the weight of the second value differs from $t$ by at most
+$t(1-t)|p-q'|/\min(p,q')$. The endpoint lower bounds can be inserted
+before this estimate because the weights are nonnegative. The minimum
+of $u,v$ is also a pointwise lower bound. A negative result may be
+replaced by zero for a nonnegative integrand.
+
+For \eqref{eq:layercalc} one may use two lower-cost certificates
+at $c_-<c_+\le c_0$. Suppose their linear interpolants on a small
+integration interval are $K_-,K_+$, with $K_+\ge L$, and
+$K_+-K_->0$ at both ends. Taking a convex combination of the
+certificates permits the coefficient
+\[
+ c=c_-+(c_+-c_-)\frac{(L-K_-)_+}{K_+-K_-}.
+\]
+The numerator can be replaced by its chord from above. Thus $c$ is
+bounded above by an interpolation of the two required endpoint
+coefficients, with denominators $K_+-K_-$. Apply \eqref{eq:meanlower}
+to $\sqrt{c_0^2-c^2}$ and divide by $c_0$. The rounded-up coefficient
+at an endpoint is always at most $c_+$ because feasibility there was
+checked. The choice $c_+$ alone gives an alternative, and zero is an
+unconditional lower bound on the gain from a cell when the outer line
+is valid at $c_0$. The searches for indices only propose coefficients.
+The final endpoint tests certify them. For a constant charge and
+coefficient, every interpolant used here comes from a concave lower
+bound, or from zero at a coefficient at least $\sqrt{d-1}\,a'$.
+
+\paragraph{Arithmetic.}
+The unit is $1/Q$ with $Q=10^8$. The bounds on $\pi$ are
+$3.14159265<\pi<3.14159266$ and the more precise lower bound on
+$\pi/4$ is $0.785398163397$. For example these follow by the
+alternating arctangent series in Machin's identity, through powers
+$21$ and $23$ at $1/5$ and $1/239$. In \file{arith.hpp}, \file{lo}
+and \file{up} are floor and ceiling divisions with a positive
+denominator, including signed numerators. Integer roots use an initial
+estimate corrected in both directions by integer power comparisons.
+In particular \file{profile} applies downward rounding also to the
+inner root in $\sqrt{2x\sqrt{2\pi^2 x}}$. The programs require
+assertions and are built with nonrecovering undefined-behavior checks,
+including signed integer overflow. Integer products with wider range
+use signed 128-bit intermediates.
+
+The lower constants for \eqref{eq:squarecost} are formed in
+\file{planar.hpp}. We use $d_1=\min(b',(.70 c_0-a)_+)$ and
+$d_2=\min(b',(.68 c_0-a)_+)$ with the products rounded down, setting
+$d_1$ to zero below $10^{-4}$. For the integral use the primitive
+$\frac12(x\sqrt{c_0^2-x^2}+c_0^2\arcsin(x/c_0))$ at the two ends,
+or the constant value when $d_1=0$. The arcsine is evaluated at scale
+$10^{12}$ by summing $z_j/(2j+1)$, $j=0,\ldots,52$,
+where $z_0=t$, $z_{j+1}=z_j t^2(2j+1)/(2j+2)$. The arguments are
+at most $0.71$. The error in the state from rounding down each step
+is less than $1/(1-.71^2)<2.02$ units. Thus the sum, including the
+division errors, loses less than $53(1+2.02)$ units. The tail is
+bounded by $.71^{107}/(1-.71^2)$, and shifting the argument by one
+unit costs less than two units by the derivative bound. Adding 300
+units suffices for an upper enclosure. For the lower area in the
+first and third entries of \eqref{eq:squarecost} subtract upper
+bounds for the two subtracted terms and truncate at zero.
+
+\paragraph{Three dimensions.}
+We use two families of price pairs
+\begin{equation}\label{eq:pricesq3}
+ (a_k,b_k)=\frac{k}{24}(.32,.32)
+ \quad\text{or}\quad \frac{k}{24}(.24,.48),\qquad
+ k\in\{2,4,6,8,10,12,14,16,20,24\}.
+\end{equation}
+Their family numbers are 2 and 3. Round each charge to the nearest
+unit. All lower polygons have 400 intervals of length $1/400$.
+The program \file{gen3.cpp} uses the least-moment test, and
+\file{genord.cpp} uses both choices in Lemma~\ref{lem:ordered}
+for $k=4,6,8,10,12,14$. The latter also uses \eqref{eq:window},
+with 256 intervals and a direct comparison against the largest nodal
+value of the proposed target minus $(v'+b')x$.
+
+Here is how the endpoint recursion in both programs works.
+Start with the unit square for $(\ell,m)$ and a list of trial
+ordinates. On a rectangle $[l,L_1]\times[m_0,M_1]$ only volume
+segments meeting $[l,M_1]$ matter. For each such segment certify both
+of its endpoint ordinates with the \emph{same} affine estimate from
+\eqref{eq:layercalc} or the same elementary estimate. The affine
+estimate need only be valid on $[l,M_1]$. Comparing the affine
+extensions at both grid points proves the claim even on a partially
+covered segment. Different segments may use different estimates.
+If this does not work, bisect a longest edge of the rectangle. At
+the terminal width retain a valid affine estimate on each remaining
+segment, decreasing the two target values to at most its endpoint
+values. Every earlier successful comparison remains valid. The
+terminal widths in units $1/Q$ are 30000 and 22000 respectively.
+Rectangles with $l\ge M_1$ may be skipped. Indeed the recursion covers
+$\ell<m$ and every diagonal point is in the closure of the strictly
+ordered part of at least one retained rectangle. All the same bounds
+on that rectangle apply at the diagonal point itself. The empty and
+full sets also have explicit bounds $0$ and the sum of the trace
+coefficients.
+The last step of \file{gen3.cpp} may replace the bound on a segment
+by the chord of \eqref{eq:extra3}, taking the smaller of the two
+assigned values at shared nodes.
+
+Finally \file{tables.py} checks that the polygon supplied in
+\file{data/p3} is nonnegative and concave, is zero at zero, and
+on each segment has both endpoints below a single certified pair of
+endpoints. No assertion about the optimization used to find the
+trial data is required.
+
+\paragraph{Four dimensions.}
+For a slice in $Q_3$ let $K_k$ be a certified polygon for
+\eqref{eq:pricesq3}. In \file{layers.hpp} a bound at the price pair
+$(a_k,b_k)$ and perimeter coefficient $c_1$ can be obtained from the
+polygon for $j\ge k$ by
+\begin{equation}\label{eq:pricerounding}
+ c_1 K_j(x)-3(c_1 b_j-b_k)_+,\qquad c_1a_j\ge a_k .
+\end{equation}
+This follows by multiplying the known bound by $c_1$ and using
+$\sum T_i\le3$. The code takes $c_1$ rounded up from $a_k/a_j$.
+A zero bound is also available at $c_1\ge\sqrt3\,a_k$.
+The same interpolation and endpoint recursion now prove
+\eqref{eq:jointcost} on $Q_4$. Specifically,
+\file{gen4.cpp} uses the first ordering of Lemma~\ref{lem:ordered}.
+The choices are labeled by a three-digit index $fij$,
+\[
+ (a,b')=(a_k,b_k)\text{ in family } f,\qquad
+ w=i a/4,\qquad v'=j b'/4,\qquad k=4,6,8 .
+\]
+The last two charges are rounded to nearest, with ties to even.
+The indices are
+\[
+ 224,\ 203,\ 232,\ 344,\ 324,\ 225,\ 242,\ 214,\ 304,\ 213,\ 303,\ 315 .
+\]
+All required price orders are checked on the rounded values. The
+terminal width is $6600/Q$ for trials from \file{ask4} and $8200/Q$
+for trials from \file{tar4}. These folders contain proposed ordinates
+only. The file \file{prices.tab} is built directly from the 36 outputs.
+If a first ordinate is negative it may be raised to zero after the
+second ordinate is checked to be no greater than
+$(1-\sqrt{3a^2+w^2})I_4(1/400)$. Indeed Cauchy--Schwarz and concavity
+give this alternative lower chord on the whole first segment.
+The program checks nonnegativity thereafter. No concavity of these
+four-dimensional polygons is assumed.
+
+\paragraph{A second four-dimensional bound.}
+Suppose the fourth coordinate $y$ has zero upper trace. For $0<h\le1$
+let $p_h$ denote the perimeter of $D\subset Q_4$ with integrand
+$\sqrt{1+(h^2-1)\nu_y^2}$. For family 3, prepare bounds for
+\begin{equation}\label{eq:tiltprice}
+ p_h-a_k\sum_{i\ne y}V_i+b_k\sum_{i\ne y}T_i .
+\end{equation}
+On a box $m\in[m_0,M_1]$ for the bottom $y$-trace, use the line
+$L(x)=K_k(M_1)x/M_1$ on $[0,M_1]$. Equations
+\eqref{eq:layercalc} and \eqref{eq:pricerounding} yield a bound
+$L(x)+hD$ where $D$ is the integral gain computed at unit vertical
+weight on $[0,m_0]$. The program \file{linesy.cpp} uses 3200 equal
+boxes and 160 quadrature intervals with endpoints given by the
+rescaled map $t\mapsto3t^2-2t^3$ on a uniform grid, rounded down.
+The minimum of all these lines, extended to the full volume axis,
+is a lower bound since it is no larger than the valid line for the
+actual box. It is concave and nonnegative. For each $h$ in use,
+\file{tilt_setup.hpp} samples this minimum from below on the grid
+of step $1/400$ through $0.45$ and joins the samples linearly.
